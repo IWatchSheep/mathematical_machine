@@ -1,0 +1,27 @@
+............................................F...F..
+======================================================================
+FAIL: test_unknown_positions_are_unknown_not_invented (machine_exchange.tests.test_review4.TestD2CompleteReports.test_unknown_positions_are_unknown_not_invented)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\machine_exchange\tests\test_review4.py", line 110, in test_unknown_positions_are_unknown_not_invented
+    self.assertIsNone(rows[0].line)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 1 is not None
+
+======================================================================
+FAIL: test_surrogate_key_with_float (machine_exchange.tests.test_review4.TestD3SafeDiagnostics.test_surrogate_key_with_float)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\machine_exchange\tests\test_review4.py", line 131, in test_surrogate_key_with_float
+    self.assertEqual(exc.location, '$["\\ud800"]')  # escaped spelling, plain ASCII
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '$["\\\\ud800"]' != '$["\\ud800"]'
+- $["\\ud800"]
+?    -
++ $["\ud800"]
+
+
+----------------------------------------------------------------------
+Ran 51 tests in 0.413s
+
+FAILED (failures=2)

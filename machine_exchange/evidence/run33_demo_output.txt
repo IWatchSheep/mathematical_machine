@@ -1,0 +1,32 @@
+INFRA-01 demonstration: exact exchange documents
+
+canonical document bytes:
+  {"format":"machine-exchange","format_version":"1.0.0","payload":{"end":"13/2","start":"4","type":"Interval"},"provenance":{"inputs":[{"name":"input","sha256":"9737768160e6ca816cc1ae9169218836dcfa54240f3d97af5325d78a387e7395","type":"InputFile"}],"producer":{"artifact_version":"source","component":"demo","interface_version":"1.0.0","type":"Producer"},"type":"Provenance"},"schema":"demo.interval","schema_version":"1.0.0","type":"Document"}
+
+decoded payload: start=Fraction(4, 1), end=Fraction(13, 2)
+fingerprint = SHA-256 of the file bytes: True
+  a840f3ef57462ca95bd18808014c690acfab25ecbb82f3de6e2a039ee3d33a91
+
+rejected inputs (each becomes a structured error, never a rounded value):
+  a float                    UnsupportedNumber      $.payload.end: floating-point number '6.5' is not allowed (line 1, column 72)
+  a non-canonical fraction   NonCanonicalFraction   $.payload.end: '26/4' is not in lowest terms
+  a zero denominator         InvalidFraction        $.payload.end: zero denominator in '13/0'
+  a duplicate key            DuplicateKey           $.payload.start: duplicate key 'start' (line 1, column 91)
+  an unknown field           SchemaError            $.payload: unknown field(s) ['width'] in Interval
+  a wrong schema version     SchemaVersionError     $.schema_version: schema_version '2.0.0' is not '1.0.0'
+
+error document for the float case:
+  {"format":"machine-exchange","format_version":"1.0.0","payload":{"category":"UnsupportedInput","column":72,"kind":"float","line":1,"location":"$.payload.end","message":"floating-point number '6.5' is not allowed (line 1, column 72)","type":"Error"},"schema":"machine-exchange.error","schema_version":"1.0.0","type":"Document"}
+
+CSV problem report for a file with several problems
+(first row: the parser's own rejection; then the other raw-JSON problems in file order):
+role,kind,line,column,path,text,message
+rejection,float,1,72,$.payload.end,6.5,"floating-point number '6.5' is not allowed (line 1, column 72)"
+additional,duplicate-key,1,88,$.payload.start,"""start""",duplicate key 'start'
+additional,minus-zero,1,96,$.payload.start,'-0,'-0' is not canonical; write 0
+additional,nan-or-infinity,1,121,$.payload.w,NaN,NaN is not allowed
+
+CSV problem report for a schema-level rejection (value placed at its position):
+role,kind,line,column,path,text,message
+rejection,rational,1,72,$.payload.end,,'26/4' is not in lowest terms
+

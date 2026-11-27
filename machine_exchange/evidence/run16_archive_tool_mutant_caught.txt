@@ -1,0 +1,6 @@
+Mutant tools/make_review_archive.py (index from pre-test bytes, archive from post-test bytes = original defect)
+running the real tool tests against the mutant:
+FAIL: test_a_test_that_modifies_a_fixture_is_archived_consistently (tools.tests.test_make_review_archive.TestArchiveTool.test_a_test_that_modifies_a_fixture_is_archived_consistently)
+AssertionError: 1 != 0 : error: archive verification failed, previous archive kept: index mismatch for fakecomp/fixture.txt
+Ran 4 tests in 0.731s
+FAILED (failures=1)

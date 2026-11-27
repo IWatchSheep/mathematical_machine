@@ -1,0 +1,5 @@
+real parser: 0 mismatches (expected 0)
+mutant 'accepts unreduced fractions': 1132 mismatches (expected > 0)
+mutant 'accepts -0': 1 mismatches (expected > 0)
+mutant 'accepts leading zeros': 780 mismatches (expected > 0)
+MUTATION CHECK: PASS

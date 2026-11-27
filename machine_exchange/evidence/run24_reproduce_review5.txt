@@ -1,0 +1,4 @@
+triple key, raw locator : [('duplicate-key', 8), ('duplicate-key', 14)]
+triple key, explain     : [('rejection', 'duplicate-key', 8)]
+surrogate key input     : b'{"\\ud800":1}'
+surrogate key, explain  : [('rejection', 'lone-surrogate', '$', None, None), ('additional', 'lone-surrogate', '$["\\ud800"]', 1, 2)]

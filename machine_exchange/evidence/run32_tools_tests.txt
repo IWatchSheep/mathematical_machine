@@ -1,0 +1,9 @@
+test_a_test_that_modifies_a_fixture_is_archived_consistently (tools.tests.test_make_review_archive.TestArchiveTool.test_a_test_that_modifies_a_fixture_is_archived_consistently) ... ok
+test_changes_between_archives (tools.tests.test_make_review_archive.TestArchiveTool.test_changes_between_archives) ... ok
+test_failures_are_reported_and_the_archive_still_built (tools.tests.test_make_review_archive.TestArchiveTool.test_failures_are_reported_and_the_archive_still_built) ... ok
+test_spreadsheet_formula_neutralization (tools.tests.test_make_review_archive.TestArchiveTool.test_spreadsheet_formula_neutralization) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.723s
+
+OK

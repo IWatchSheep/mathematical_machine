@@ -1,0 +1,25 @@
+...................................F..
+======================================================================
+FAIL: test_csv_rows_round_trip (machine_exchange.tests.test_locate.TestProblemCSV.test_csv_rows_round_trip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\machine_exchange\tests\test_locate.py", line 140, in test_csv_rows_round_trip
+    self.assertEqual(rows[1][:5], ["float", "1", "10", '$["a,b"]', "0.5"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['float', '1', '9', '$["a,b"]', '0.5'] != ['float', '1', '10', '$["a,b"]', '0.5']
+
+First differing element 2:
+'9'
+'10'
+
+- ['float', '1', '9', '$["a,b"]', '0.5']
+?                 ^
+
++ ['float', '1', '10', '$["a,b"]', '0.5']
+?                 ^^
+
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.294s
+
+FAILED (failures=1)

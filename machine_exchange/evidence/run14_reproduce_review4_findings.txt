@@ -1,0 +1,17 @@
+<stdin>:11: SyntaxWarning: "\u" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\u"? A raw string is also an option.
+<stdin>:12: SyntaxWarning: "\u" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\u"? A raw string is also an option.
+<stdin>:14: SyntaxWarning: "\u" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\u"? A raw string is also an option.
+D1 BOM coordinates
+  diagnose_json -> [('encoding', 0, 1), ('float', 5, 6)]
+  original decoded text: offset of '1.5' = 6 (column 7 )
+D2 incomplete reports
+  loads_strict lone surrogate -> RAISED MalformedJSON : $.x: string contains a lone surrogate
+  diagnose_json lone surrogate -> []
+D3 diagnostics fail on their own output
+  loads_strict: UnsupportedNumber '$["\ud800"]'
+  error_from_exception -> RAISED MalformedJSON : $.payload.location: string contains a lone surrogate
+  problems_to_csv -> RAISED UnicodeEncodeError : 'utf-8' codec can't encode character '\ud800' in position 51: surrogates not allowed
+D4 duplicate order
+  python parser hits duplicate key first: 'x'
+  loads_strict reports: $.a | duplicate key 'a' (line 1, column 8)
+  diagnose_json order -> ['$.a', '$.b.x']

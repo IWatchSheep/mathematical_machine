@@ -1,0 +1,7 @@
+real parser: 0 mismatches (expected 0)
+mutant 'accepts unreduced fractions': 1132 mismatches (expected > 0)
+mutant 'accepts -0': 1 mismatches (expected > 0)
+mutant 'accepts leading zeros': 780 mismatches (expected > 0)
+D4 parser-order replay: 0 mismatches with the real parser (expected 0)
+mutant 'first problem in file order': 100 mismatches (expected > 0)
+MUTATION CHECK: PASS
