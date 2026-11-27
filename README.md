@@ -1,6 +1,6 @@
 # Mathematical Machine
 
-**Status: proposed README — planning only; no implementation or publication approved by this document.**
+**Status: approved active specification (agreed by the Author, ChatGPT and Claude, 2026-11-27).** Each further implementation stage, and every commit or push, still requires the Author's explicit authorization.
 
 This repository develops small, independently finished mathematical projects and then combines their verified components. It is separate from the stopped Music Project. Its reference is [the published mathematical study](https://github.com/IWatchSheep/music/tree/9a514bd102e96cff7be01a06b848f616cc34263a/mathematical_language) at `9a514bd102e96cff7be01a06b848f616cc34263a`. The previous machine checkpoint is `38301ae5b5306dbe073f68839bf7c73c7ad1b44f`. Neither reference repository nor its local changes may be modified by this project.
 
@@ -163,9 +163,611 @@ Record project ID; source theorem and assumptions; approved interface; implement
 
 ## E. First step
 
-Review this README before beginning PROJECT-01. The original source remains read-only. The following embedded documents are historical reference text; internal paths, old commands and historical approval instructions are not instructions to execute in this repository. Original relative links may refer to the source repository, not local files here. The embedded study is included in full so its cross-references can be resolved by searching the document titles and section numbers below.
+PROJECT-01 is complete (version 1.0.0). The next steps are in §F.0. The original source remains read-only. The following embedded documents are historical reference text; internal paths, old commands and historical approval instructions are not instructions to execute in this repository. Original relative links may refer to the source repository, not local files here. The embedded study is included in full so its cross-references can be resolved by searching the document titles and section numbers below.
 
-## F. Embedded mathematical study
+## F. Integration master plan
+
+**Status: agreed** by the Author, ChatGPT and Claude (2026-11-27), after three review rounds. This section is the authority for how the ten projects combine into one machine; no separate planning document competes with it. Section C still defines each project. Within this section, `§F.x` refers to its own subsections, and references such as `06 §3` refer to the embedded study (section G).
+
+### F.0 Agreed implementation sequence
+
+1. Publish PROJECT-01 1.0.0. **Done** (commit `5a4fe40`).
+2. Consolidate this plan into the README. *(this section)*
+3. Build and independently verify the shared infrastructure, `machine_exchange/` and `machine_runner/` (§F.2.6 E-G.1).
+4. Add PROJECT-01's CLI and executable as version 1.1.0, with `core.py` and its accepted tests unchanged.
+5. Test both packaging forms (onedir and onefile) on PROJECT-01 (§F.2.6 E-G.3).
+6. Freeze, verify and back up the selected accepted artifact (§F.2.6 E-A).
+7. Demonstrate safe process execution and rejection of altered artifacts (§F.2.6 E-E, E-F).
+8. Only then proceed to PROJECT-02, and so on through PROJECT-10 and final acceptance (§F.8).
+
+There are still ten mathematical projects. The infrastructure is supporting engineering, not an additional project. Phase 2 (§F.10) is outside the authorized scope.
+
+### F.1 Architecture and dependency graph
+
+#### F.1.1 Dependency graph (from README §C, verified)
+
+| Project | Depends on (README) | Dependency depth |
+|---|---|---|
+| 01 Ordered units and partitions | — | 0 |
+| 02 Independent uniform column fitting | 01 | 1 |
+| 03 Common subdivisions and cycles | 01, 02 | 2 |
+| 04 Row 1 and boundary preservation | 02, 03 | 3 |
+| 05 Polygon and staircase trajectories | 01, 04 | 4 |
+| 06 Divisibility and counting identities | 01, 05 | 5 |
+| 07 Main and terminal journeys | 01, 04, 05 | 5 |
+| 08 Goals, outcomes and catalogue logic | 05, 07 | 6 |
+| 09 Common mathematical representations | 01–08 | 7 |
+| 10 Integration | 01–09 accepted | 8 |
+
+```mermaid
+graph LR
+  P01[01 Units & partitions] --> P02[02 Fitting]
+  P01 --> P03[03 Subdivisions & cycles]
+  P02 --> P03
+  P02 --> P04[04 Row 1]
+  P03 --> P04
+  P01 --> P05[05 Trajectories]
+  P04 --> P05
+  P01 --> P06[06 Divisibility]
+  P05 --> P06
+  P01 --> P07[07 Journeys]
+  P04 --> P07
+  P05 --> P07
+  P05 --> P08[08 Outcomes & logic]
+  P07 --> P08
+  P01 & P02 & P03 & P04 & P05 & P06 & P07 & P08 --> P09[09 Common language]
+  P09 --> P10[10 Integration]
+```
+
+The graph has no cycles, and the numbering is a valid build order. 06 and 07 do not depend on each other and could be built in either order.
+
+#### F.1.2 Conceptual groups (correction to ChatGPT's proposal)
+
+ChatGPT's Layer 2 holds 02, 03 and **06**, but 06 depends on 05, and 05 depends on 04. The groups below are **themes with an internal order**, not strict layers. Within a group, members are built in number order and may use earlier members (02 → 03 → 04). Across groups, a group uses only earlier groups. The dependency graph in §F.1.1 remains the authority.
+
+| Group | Theme | Projects (internal order) | Study part |
+|---|---|---|---|
+| 1 | Foundation: units, cuts, blocks | 01 | IV §§1–3 |
+| 2 | Column structure: fit → merge → Row 1 | 02 → 03 → 04 | I |
+| 3 | Terminal shape | 05 | I §4 |
+| 4 | Arithmetic and journeys (independent of each other) | 06, 07 | II, III |
+| 5 | Outcomes and catalogue logic | 08 | III |
+| 6 | Common language and information loss | 09 | IV |
+| 7 | Integrated machine | 10 | all |
+
+*Note on 06's dependency on 05:* 06's core (divisors, coprime pairs, square factors) needs only 01 and integers. It depends on 05 only to cross-check that "affine polygon structures on N ↔ divisors of N" and that a prime total does not force affinity. The roadmap is kept as is; this note just explains why the dependency exists.
+
+#### F.1.3 Data flow through the machine
+
+```mermaid
+graph TD
+  R2["Row 2 data (Group A)<br/>groups, sounds: rational times"] --> F2["02 fit (G-fit primary)<br/>g₂, φ₂"]
+  R3["Row 3 data (Group B)"] --> F3["02 fit<br/>g₃, φ₃"]
+  F2 --> M["03 merge<br/>M1: w₁ · M2: cycle · union on one cycle"]
+  F3 --> M
+  M --> R1["04 Row 1<br/>Λ₁, column indices of every source boundary,<br/>finish index, terminal span N₁"]
+  R2 --> R1
+  R3 --> R1
+  R1 --> T["05 terminal shape<br/>composition c of N₁ → polygon / staircase samples, classes"]
+  T --> NT["06 arithmetic<br/>τ, ω, B, primes, coprime pairs, square factors<br/>of N₁ and ℓ (kept separate)"]
+  M -->|"m′, n′, ℓ (integers in Row 1 units)"| NT
+  G["Supplied story graph, path, goal set"] --> J["07 journeys<br/>γ first arrival, η terminal, episode skeleton"]
+  R1 --> J
+  T --> J
+  J --> O["08 outcomes & logic<br/>arrival, supplied β, shape, training match, catalogue"]
+  T --> O
+  V["Supplied valence β, reference c*, catalogue"] --> O
+  F2 & M & R1 & T & NT & J & O --> P["09 projections onto the unit chain<br/>+ information-loss report"]
+  P --> X["10 integrated report with provenance"]
+```
+
+---
+
+### F.2 Shared conventions (apply to every component)
+
+#### F.2.1 Quantities are never confused just because they are numbers
+
+| Quantity | Symbol | Python type | Measured in | Owner |
+|---|---|---|---|---|
+| time coordinate | t, t*, t_b, T | `Fraction` | abstract time unit *u* (unspecified; no milliseconds assumed) | 02 |
+| width | g_r, w₁, lcm | `Fraction` > 0 | u | 02, 03 |
+| lattice offset | φ | `Fraction`, canonical 0 ≤ φ < w | u | 02 |
+| lattice index | k | `int` (any sign) | columns of a *named* lattice | 02 |
+| chain cut / position | K, k | `int` 1..N−1 | units of a chain [N] | 01 |
+| row-unit counts | m′, n′, n₂, n₃ | `int` ≥ 1 | Row 1 columns | 03, 04 |
+| common cycle count | ℓ | `int` ≥ 1 | Row 1 columns | 03 |
+| terminal count | N₁ | `int` ≥ 1 | Row 1 columns | 04 |
+| transitions | J, c_j | `int` ≥ 1 | transitions; columns per transition | 05 |
+| height | y | `Fraction` in [0,1] | normalized level | 05 |
+| level | j | `int` 0..J | levels | 05, 07 |
+| story state | s | `str` label (never a number) | — | 07 |
+| step index | i | `int` ≥ 0 | steps of a path | 07 |
+| valence, outcome, shape | β, outcome, class | `enum` | — | 08, 05 |
+| catalogue attribute | φ | `str` | — | 08 |
+
+**Rule Q1.** Across component boundaries, numbers travel inside named fields of frozen dataclasses (for example `TerminalSpan.n1`, `CommonCycle.length_units`), never as bare positional numbers where two meanings are possible.
+**Rule Q2.** N₁ and ℓ are never compared or substituted unless a stated assumption says so (06 §5: "does not assume that a piece's N₁ equals its ℓ").
+
+#### F.2.2 Exact arithmetic and rational-to-integer conversion
+
+- Only `int` and `fractions.Fraction` are accepted as coordinates. `float`, `Decimal`, strings and `bool` raise `UnsupportedInput`, a `TypeError` subclass defined once in 02. *A float is unsupported, not impossible:* it might stand for an irrational value, and the machine cannot tell.
+- **Conversion happens in exactly one place: `Lattice.index_of(t)` in PROJECT-02.** It computes q = (t − φ)/w exactly. If q has denominator 1, it returns `int(q)`; otherwise it returns `OffGrid(t, lattice)`. **It never rounds.**
+- Chain positions for PROJECT-01 are differences of lattice indices: position = `index_of(t) − index_of(base)`. **PROJECT-01 receives only `int`s; its strict interface is not changed.**
+- Because every input is rational, an exact fit always exists for a row with at least two boundary points (02 Cor. 2.1). "No exact fit" for irrational gaps (1 and √2) cannot be represented as input; it is documented as a limitation, not tested as a runtime case.
+
+#### F.2.3 Two kinds of "no": errors versus mathematical results
+
+| Kind | Examples | Representation |
+|---|---|---|
+| **Malformed or unsupported input** (a programming or data error) | wrong type, float, N ≤ 0, cut out of range, duplicate cut, path through a missing edge | exception: `TypeError` / `UnsupportedInput` / `ValueError`, as PROJECT-01 already does |
+| **Well-formed input whose mathematical answer is "does not exist"** | unconstrained fit (0 or 1 point), no common cycle (phase incompatible), off-grid terminal endpoint, terminal span ≤ 0, no first arrival, valence undefined for an incomplete episode | **returned result value**: a frozen dataclass with a `reason`, such as `Unconstrained`, `NoCommonCycle`, `OffGrid`, `InvalidSpan`, `NotArrived`. Never `None`, never a silent default |
+
+#### F.2.4 Provenance
+
+- Components are **pure functions**. They do not alter their inputs, and outputs that come from source data keep the original `Fraction` coordinates alongside any indices (04 invariant: "no alteration of source coordinates").
+- Every fixture has a fixture ID. PROJECT-10 records a **provenance log** for every call: step, component, interface version, function, input references and output. Components themselves carry no logging or global state.
+
+#### F.2.5 Package layout, reuse and versions
+
+```
+README.md
+project01_ordered_units/          (exists)
+project02_uniform_fitting/
+project03_subdivisions_cycles/
+project04_row1/
+project05_trajectories/
+project06_divisibility/
+project07_journeys/
+project08_outcomes_logic/
+project09_common_language/
+project10_integration/
+machine_exchange/                 infrastructure, no mathematics: exact JSON codec, schemas, fingerprints (§F.2.6 E-G)
+machine_runner/                   infrastructure, no mathematics: manifest check, process isolation (§F.2.6 E-G)
+master_example/                   fixtures (data only) + checkpoint tests; no mathematics
+run_all_checks.py                 added at checkpoint A: every suite + every checkpoint test
+build/                            exe staging (git-ignored, disposable)
+dist/                             accepted exes, dist/projectNN/vX.Y.Z/ (git-ignored, backed up, §F.2.6)
+```
+
+- Each component is a package with the same files as PROJECT-01: `core.py`, `demo.py`, `tests/`, `INTERFACE.md`, `COMPLETION_RECORD.md`, `evidence/`.
+- **Reuse by import, never by copy.** For example, 03, 04 and 07 import `Lattice` from 02 and `SegmentedChain` from 01.
+- **Versions:** each `INTERFACE.md` header carries an interface version. Acceptance gives 1.0.0. A change that breaks compatibility raises the major number and needs a reviewed change record; downstream interfaces state which versions they require. PROJECT-01 becomes 1.0.0 by a documentation-only header line in its publication commit, with no code change.
+- **Changing an accepted component:** document the reason, have it independently reviewed, update the version, and rerun that component's suite *and* the suites of every component that depends on it, plus all passed checkpoint tests.
+
+#### F.2.6 One separate executable per project (Author's decision; safeguards agreed with ChatGPT)
+
+**Goal:** accepted work is preserved, changes are detectable, and failures are contained as far as possible. Size is not a concern. *Honest limit (ChatGPT):* separate programs do not make breakage impossible. New code could still overwrite files or supply incompatible data, and operating-system or hardware failures can still happen. The safeguards below exist to stop, detect and contain those cases.
+
+**E-A · Frozen artifacts**
+1. Each project ships the Python package (development and source tests) **and** a standalone executable built from an accepted source checkpoint. The exe bundles its own Python and frozen copies of the upstream packages it imports. *Source is reused by import, never copied; only the packaging bundles it.*
+2. Layout. New builds go to a staging directory and are moved into `dist/` only on acceptance:
+   ```
+   build/                                   staging, disposable
+   dist/project01/v1.1.0/project01_v1.1.0/  accepted exe (folder build, see E-G)
+   dist/project01/v1.1.0/manifest.json
+   dist/project02/v1.0.0/…
+   ```
+3. An accepted version directory is **never overwritten**. A reviewed change produces a new version directory beside the old one. Consumers keep using the old version until a deliberate, verified upgrade.
+4. `manifest.json` records: component, interface version, artifact version, source commit, build recipe (exact command), Python version, packaging-tool version, bundled upstream components and their versions, the SHA-256 of every file in the build, and the verification results.
+5. **Backup (mandatory).** An exe is **fully accepted only after** two copies have been made and each verified against its artifact manifest: one in a local archive outside the repository and outside `build/`/`dist/`, and one off this computer (for example an external drive). The Author chooses both locations; private paths are not written into the repository. A GitHub Release is never assumed to be private, and its visibility is checked before anything is uploaded. *A hash detects a damaged exe but cannot restore it.*
+5a. **A rebuilt exe is a new candidate artifact,** even from unchanged source, until its own identity and acceptance are established (E-G.2).
+6. Exes and their folders are **not committed to git** (`build/` and `dist/` go in `.gitignore`). Manifests are recorded in the completion records.
+
+**E-B · Process isolation**
+1. PROJECT-10 runs every component as a separate process, each invocation in a **fresh working directory** with its own input and output files.
+2. Output is written to a temporary name and renamed when complete (atomic where the filesystem allows). The coordinator **never reads an output file that existed before the run started**, so stale results cannot be accepted.
+3. Each output is validated (schema, exactness, provenance) **before** it is passed to another component.
+4. Timeouts, abnormal exit codes, and missing or malformed outputs are recorded in the `MachineReport` as reliability failures.
+
+**E-C · Exit codes**
+
+| Code | Meaning |
+|---|---|
+| 0 | a successfully computed result, including defined mathematical "does not exist" results (`Unconstrained`, `NoCommonCycle`, …) and valid counterexamples |
+| 2 | malformed or unsupported input that the program could report; an error object is written |
+| 1 | a handled internal failure; an error object is written if possible |
+| anything else, or killed / timed out | native crash or operating-system termination: a reliability failure. **No output file is required or trusted** |
+
+**E-D · Exact exchange format**
+1. Versioned JSON schemas, part of each component's `INTERFACE.md`.
+2. Integers are JSON integers, and fractions are strings in lowest terms (`"3/2"`, `"-5/4"`, `"0"`).
+3. **Rejected:** JSON floats, `NaN`, `Infinity`, malformed fractions, zero denominators, non-canonical fractions (`"6/4"`), duplicate object keys, unknown fields, wrong field types, and `true`/`false` where an integer is expected.
+4. Every object is tagged: `{"type": "Lattice", "offset": "0", "width": "1/2"}`.
+5. Every output records the producing component, interface and artifact versions, and the SHA-256 of each input file.
+6. **Canonical serialization** for fingerprints: UTF-8, sorted keys, no insignificant whitespace, fractions as above. Fingerprints are computed on that form only.
+
+**E-E · Manifest protection**
+1. PROJECT-10 holds a **call manifest** listing, for each approved artifact, its exact path and artifact version and the SHA-256 digest of its artifact manifest. It never searches for an exe by name.
+2. **The complete artifact is verified, not just the `.exe`.** In a folder build, a bundled library or DLL could change while the `.exe` stays the same. Before every execution, the runner checks the whole artifact folder against its artifact manifest (E-A.4) and refuses to run on any **missing, modified or unexpected file**, a **wrong artifact version**, or a **manifest whose digest does not match** the one in the call manifest.
+3. The call manifest is itself part of PROJECT-10's trusted, versioned configuration. Changing it is a reviewed change.
+4. Backup copies are verified against the same artifact manifest.
+5. Both the mathematical interface version and the artifact version are recorded.
+6. *Limit:* a separate process is **not a security sandbox**, and it does not remove hardware or filesystem failures.
+7. The manifests distinguish components that PROJECT-10 **calls as processes** from upstream packages **bundled inside** an exe. There are no unrecorded substitutions.
+
+**E-F · Verification**
+1. Source packages and the actual packaged exes are tested **separately**. An exe is accepted only when its exe acceptance tests pass on the master-example and negative fixtures and match the independently calculated expected results.
+2. Fault tests: wrong hash, missing exe, incompatible schema version, malformed output, a stale output file present, timeout, and abnormal termination.
+3. ChatGPT's Linux runs verify the *source*. They do not verify a Windows exe. Windows exe verification is done here and disclosed as such; independent Windows verification is used when available, and its absence is stated.
+
+**E-G · Additions proposed by Claude and approved** (see §F.9.2)
+1. **One shared infrastructure package instead of ten copies.** Every CLI needs the same strict JSON reading (floats, duplicate keys, fractions), the same canonical serialization and the same error objects. PROJECT-10 and every checkpoint test need the same safe exe runner (manifest, fresh directory, stale-output guard, timeouts). Writing these ten times would be copying, and the copies could drift apart. Proposal: a small infrastructure package, `machine_exchange/` (codec, schemas, canonical form, fingerprints) and `machine_runner/` (manifest check and process isolation). It **contains no mathematics** and is **not an eleventh project**; the ten-project roadmap is unchanged. It gets its own tests, interface, version and completion record, and it is accepted **before** PROJECT-01 1.1.0. Each exe bundles a frozen copy of the version it was built with.
+2. **Exe builds are not byte-reproducible.** I guess PyInstaller output will differ between two builds of the same source (timestamps, build paths). So an accepted exe cannot be re-verified by rebuilding and comparing hashes: **the accepted binary itself is the artifact.** That makes the backup (E-A.5) essential rather than optional. Verification means the recorded hash plus the exe acceptance tests.
+3. **Folder builds rather than single-file builds.** I guess a single-file exe unpacks itself into a temporary folder on every run. That is slower, depends on the temp directory, and is more often flagged by antivirus. A folder build (`--onedir`) runs in place, and every file in it is hashed in the manifest. Both should be tried on PROJECT-01 1.1.0 and the choice recorded.
+
+**Packaging tool (E-14).** PyInstaller, as a **build-time dependency only**, in a separate build environment with a pinned version, **approved by the Author** (2026-11-27). ChatGPT reports that the PyInstaller 6.22.3 documentation lists Python 3.8–3.15. I have not verified this myself; it will be checked when PyInstaller is installed. Documented support is not a guarantee for this exact interpreter, so the first build on PROJECT-01 is the real test. Antivirus or other protections are never disabled to make a build pass.
+
+**PROJECT-01 first.** Publish PROJECT-01 1.0.0 as accepted. Then build the infrastructure package, then add `cli.py` and the exe to PROJECT-01 as reviewed interface 1.1.0, with `core.py` and its accepted tests unchanged. That proves the whole pattern on the smallest component before PROJECT-02: package, freeze, back up, test the exe, invoke it from another program, and refuse a tampered copy.
+
+---
+
+### F.3 Component contracts
+
+For every component, "acceptance examples" refers to the master-example IDs in §F.5 and §F.6, in addition to its own exhaustive tests as in README §C.
+
+#### PROJECT-01 — Ordered units and partitions (accepted, version 1.0.0)
+- **Role:** the common skeleton that every reading is projected onto. **Source:** 05 §§1–3, 05a P2.
+- **In → out:** `int` N and cut sets, or compositions → `SegmentedChain`, block lengths, equal-partition test, refinement, join and meet, counts.
+- **Consumers:** 02 (group skeletons), 03 (union on one cycle), 05 (composition c), 06 (equal partitions), 07 (episode skeleton), 09 (all projections).
+- **Invariant:** receives only `int`. Its interface is frozen at 1.0.0.
+
+#### PROJECT-02 — Independent uniform column fitting
+- **Role:** Stage A (Statements 16, 28, 29). Each temporary row gets its own coarsest uniform columns. **Source:** 06 §3; 02 Props. 1–4; 02a K1.
+- **Inputs:** `RowData(row_id, groups, sounds)`, where groups and sounds are tuples of `Interval(start, end)` with rational endpoints and start < end. There is also a **required** `FitMode` (`G_FIT` or `S_FIT`), with no default. *Engineering decision:* the minimal row representation lives here because 02 is the first component to need it, and 04 reuses it.
+- **Outputs:** `boundaries(row, mode)` (sorted tuple). `fit(...)` returns either `Fitted(row_id, mode, lattice=Lattice(φ, g))` or `Unconstrained(row_id, mode, reason)` (for 0 or 1 boundary point). `Lattice` provides `contains(t)` and `index_of(t)` returning `int | OffGrid`. `UnsupportedInput` is also defined here.
+- **Invariants:** every boundary lies on the lattice. Any other fitting width is g/n for an integer n. g^G is an integer multiple of g^S, and the two modes are never mixed.
+- **Acceptance:** M-A1 to M-A4, N-2, N-3.
+
+#### PROJECT-03 — Common subdivisions and cycles
+- **Role:** Stage B, the merger (Statements 18, 28–30). **Source:** 06 §§3, 8; 02 Props. 7–10; 05 Prop. 6.1.
+- **Inputs:** two `Fitted` results (or two `Lattice`s), plus an optional interval start `a` for displaying partitions.
+- **Outputs:**
+  - `M1 = Lattice(φ₁, w₁)` with **w₁ = gcd(g₂, g₃, φ₂ − φ₃)**. For rational inputs M1 always exists; F2 commensurability is automatic.
+  - `CommonPeriod(lcm(g₂, g₃))`: the common period of the two *lattices as width systems*. It always exists for rational widths, and it is **not** a claim that they share lines.
+  - `M2 = CommonCycle(base, period=lcm, length_units=ℓ)` (the actual *intersection* of the lattices) or `NoCommonCycle(reason)`. It exists **iff** φ₂ − φ₃ ∈ g₂ℤ + g₃ℤ = gcd(g₂, g₃)ℤ (02 Prop. 8).
+  - `RowUnitCounts(m′, n′)`: the integers g_r/w₁.
+  - `union_on_cycle(a)`: a `SegmentedChain` on [ℓ] through 01. It requires M2 to exist and `a` to be a shared line.
+- **Invariants:**
+  - always, **even for incompatible phases:** M1 contains both lattices, and the width-only identity gcd(g₂, g₃) · lcm(g₂, g₃) = g₂g₃ holds. Only the **M1-specific** forms below need compatible phases.
+  - **only when phases are compatible (M2 exists):** w₁ = gcd(g₂, g₃), so w₁ · lcm = g₂g₃; gcd(m′, n′) = 1; ℓ = lcm/w₁ = m′n′.
+  - **when phases are incompatible:** w₁ is a proper divisor of gcd(g₂, g₃), and m′, n′ are generally not coprime. N-1 gives w₁ = 1/4, m′ = 8, n′ = 6. The **M1-specific** product identity (w₁ · lcm = g₂g₃) and the coprimality result (gcd(m′, n′) = 1, ℓ = m′n′) are not reported. The width-only identity gcd(g₂, g₃) · lcm(g₂, g₃) = g₂g₃ remains valid and is reported.
+  - The union is reported as **not uniform** in general and is never offered as Row 1.
+- **Acceptance:** M-B1 to M-B5, the common-origin component fixture M-0, N-1.
+
+#### PROJECT-04 — Row 1 and boundary preservation
+- **Role:** Stage C. Row 1 receives the merged columns and covers the piece; the terminal count is measured here. **Source:** 06 §3; 02 Def. 14, Prop. 11; 02a K4–K5.
+- **Inputs:** the M1 lattice (an M4 refinement is also allowed; the union and M2 are refused), the `RowData` of rows 2 and 3, piece span [0, T], finish line t* (default under the model: b₃, the end of Row 3's last group), and an optional terminal end t_b.
+- **Outputs:** `Row1(lattice, span, column_count, fit_mode, required_indices{row_id: …}, sound_alignment{row_id: …}, finish_index)`, with the source coordinates kept. `TerminalSpan(start_index, end_index, n1)`, or `OffGrid` / `InvalidSpan(reason)` / `NotAtFinish`.
+- **Boundary preservation (Statement 8; 02a K1):**
+  - **Required boundaries** are those of the fit mode used: group boundaries under G-fit, sound boundaries under S-fit. Each must have an exact integer Row 1 index; otherwise the input is inconsistent with the lattice it was fitted to, which is a reported error.
+  - **Under G-fit, sound boundaries are not required.** Each one keeps its exact coordinate and is reported as either `Aligned(index)` or `NonAligned(t)`. It is never rounded, dropped, or treated as a Row 1 cut.
+  - G-fit and S-fit are separate models and are never mixed in one `Row1`.
+- **Invariants:** source coordinates are never altered. Coverage is not occupancy. N₁ = (t_b − t*)/w₁ is a positive integer, or no N₁ is produced.
+- **Engineering decision (to agree):** piece endpoints 0 and T must lie on Λ₁. Otherwise a partial edge column would need its own definition.
+- **Acceptance:** M-C1 to M-C4, N-4, N-5.
+
+#### PROJECT-05 — Polygon and staircase trajectories
+- **Role:** Stage D, the shape of the terminal low-to-high ending (Statements 4, 5, 13, 30). **Source:** 06 §4; 02 Props. 12–18; 02a K6/K6a; 03a L1.
+- **Inputs:** a composition c of N₁ (as a `SegmentedChain` on [N₁] from 01, or a tuple). H₁ explicit height samples are optional.
+- **Outputs:** knots (C_j, j/J). Polygon samples and staircase samples are each `Fraction` tuples at k = 0..N₁. A `Shape` class per representation, from {AFFINE, CONVEX, CONCAVE, MIXED}. These classes are exclusive: CONVEX here means convex and not affine.
+- **Invariants:** polygon affine ⇔ all c_j equal. Staircase samples affine ⇔ all c_j = 1. Refinement keeps the polygon class but not the staircase class (F1).
+- **Acceptance:** M-D1 to M-D7.
+
+#### PROJECT-06 — Divisibility and counting identities
+- **Role:** Part II arithmetic of N₁ and of the row pair. **Source:** 06 §§5–6; 03, 03a; 04a M11.
+- **Inputs:** **positive integers only**: N₁ from 04, and m′, n′, ℓ from 03. *Correction to ChatGPT's table:* 06 never receives rational widths or "width ratios". Coprimality depends on the unit (03 Prop. 7.2; 03a L5), so it is evaluated only on integer counts in Row 1 units.
+- **Outputs:** divisors, τ, ω, unit/prime/composite class, factor pairs, coprime ordered pairs, B = 2^ω, the square-factor decomposition, squarefree test, and the cross-check with 05 (affine structures ↔ divisors).
+- **Invariants:** B ≤ A, with equality ⇔ squarefree. A(N) = Σ_{d²|N} B(N/d²). N = 1 is neither prime nor composite. Infinite ζ identities are reference material, not runtime claims.
+- **Acceptance:** M-E1 to M-E4, N-8.
+
+#### PROJECT-07 — Main and terminal journeys
+- **Role:** Part III. The journey from Point A to Point B, and the terminal gesture (Statements 20–23). **Source:** 06 §7; 04, 04a M1–M3; 05a P4, P7.
+- **Inputs:** `StoryGraph(states, edges)` with `str` states, a supplied path, a goal set, and an explicit **phase assignment**: which steps belong to phase A (Row 2) and which to phase B (Row 3), and which Row 1 index range each step occupies (from 04). There is also the terminal composition c (from 05) and the finish index (from 04).
+- **Outputs** for a valid supplied path (every edge exists):
+  - `MainJourney(path, first_arrival_index)` if the first goal state is the last state;
+  - `NotFirstArrival(first_arrival_index, last_index)` if the path reaches the goal earlier and continues. The path is valid but is not a main journey. Its prefix up to the first arrival is reported, and it is never silently truncated;
+  - `NotArrived` if no state is in the goal set (an incomplete journey).
+
+  A path through a missing edge is malformed input (an error). `TerminalJourney(levels 0..J, knot_indices)` starting at the finish index. `Episode(γ, η, skeleton)`, where the skeleton is `SegmentedChain(n₂ + n₃ + N₁, {n₂, n₂ + n₃})` built with 01.
+- **Invariants:** every edge is valid. No goal state occurs before the last state of γ. η starts exactly at the finish index. An incomplete journey has no η.
+- **Acceptance:** M-F1 to M-F4, N-6, N-7.
+
+#### PROJECT-08 — Goals, outcomes and catalogue logic
+- **Role:** Part III outcomes and Statement 31 logic. **Source:** 06 §7; 04a M4–M6; 05 §11; 05a P5.
+- **Inputs:** an `Episode` (from 07) or `NotArrived`; a **supplied** valence β; an optional reference transition length c*; a catalogue of items with attribute sets.
+- **Outputs:** `Outcome` ∈ {INCOMPLETE, SUCCESS, DISAPPOINTMENT}; the terminal shape (from 05); training match (all c_j = c*); shared properties I(C); validity of the implication X ⇒ Y.
+- **Invariants:** β is **never inferred from shape**, and a missing β is an error, not a default. Supplying β for an incomplete episode is an error. All four combinations of completed outcome and shape are admissible. Training match ⇒ affine, but not conversely. A valid catalogue implication is not a universal truth.
+- **Acceptance:** M-G1 to M-G5, N-9, N-10.
+
+#### PROJECT-09 — Common mathematical representations
+- **Role:** Part IV. Every reading is projected onto the unit chain, and the losses are reported. **Source:** 06 §§8–9; 05, 05a.
+- **Inputs:** outputs of 01–08 for a fixture.
+- **Outputs:** `Projection(reading, chain)` for each reading (Row 1 columns, arithmetic sum, story steps), skeleton round trips, correspondence checks (05 Bijections 2.1, 3.1, 4.1, 6.2, 7.1), and an `InformationLossReport(preserved, forgotten)`.
+- **Invariants:** N, order, block lengths and equality are preserved. Skeleton bijections are kept distinct from many-to-one projections of full objects. At least one non-injectivity witness is shown.
+- **Acceptance:** M-H1 to M-H4.
+
+#### PROJECT-10 — Integration
+- **Role:** coordinates the verified components by running their frozen exes (§F.2.6) and passing files between them. **It contains no mathematics of its own** and does not wrap or reimplement the components' logic.
+- **Inputs:** a fixture: rows, span, finish, terminal end, composition, story data, β, c*, catalogue.
+- **Outputs:** `MachineReport` with the result of every stage, every "does not exist" result, the assumptions in force (G-fit, M1 as Row 1, t* = b₃, H₂ model), the limitations, and the provenance log.
+- **Acceptance:** the complete master example, all negative examples, and every earlier checkpoint test.
+
+---
+
+### F.4 Modelling assumptions the machine makes explicit
+
+These are the study's *chosen definitions* (06 §10; 05 §17), named in every `MachineReport`:
+
+| # | Assumption | Source | Alternative kept |
+|---|---|---|---|
+| A1 | G-fit is primary | 02 F4.4; 02a K1 | S-fit available, never mixed |
+| A2 | Row 1 = M1 (or an M4 refinement) | 02 Prop. 10.1, Remark 10.2 | M2 reported alongside, not as Row 1 (Finding 10.3) |
+| A3 | Rows meet: Row 2 then Row 3 | Statement 23; 04 Remark 3.2; 05a P7 | overlapping rows: merger only, no episode skeleton |
+| A4 | Finish line t* = b₃, terminal starts there | 02 Prop. 11; 02a K5 (conditional) | — |
+| A5 | Height model H₂: polygon and staircase both computed | 02a K6/K6a; open problem 3 | H₁ explicit samples optional |
+| A6 | Outcome and valence are supplied, never inferred | 04a M4 | — |
+
+---
+
+### F.5 The master example
+
+Every value below was calculated independently by hand and then checked with a separate scratch script using exact `Fraction` arithmetic. That script is not part of the machine. The time unit u is abstract.
+
+#### F.5.1 Fixture M (main)
+
+| Item | Value |
+|---|---|
+| Piece span | [0, 13] |
+| Row 2, Group A (phase A) | groups [0,2], [2,4]; sounds [0, 3/2], [2, 7/2] |
+| Row 3, Group B (phase B) | groups [4, 11/2], [11/2, 7], [7, 17/2], [17/2, 10]; sounds [4,5], [11/2, 13/2], [7,8], [17/2, 19/2] |
+| Finish line | t* = b₃ = 10 |
+| Terminal end | t_b = 13 |
+| Terminal composition | c = (2, 2, 2) |
+| Story graph | states A, A1, M, B1, B2, B3, B; edges A→A1→M→B1→B2→B3→B and B→B3 |
+| Main path, goal | γ = (A, A1, M, B1, B2, B3, B); goal {B} |
+| Phase assignment and Row 1 index range of every step | phase A: step 1 A→A1 [0, 4], step 2 A1→M [4, 8]; phase B: step 3 M→B1 [8, 11], step 4 B1→B2 [11, 14], step 5 B2→B3 [14, 17], step 6 B3→B [17, 20] |
+| Supplied | β = SUCCESS; c* = 2 |
+
+**Catalogue fixture C (for M-G5)**, attribute universe {completed, incomplete, success, disappointment, affine, non-affine}. Each item has exactly one of each complementary pair (05a P5):
+
+| Item | Terminal c | Attributes |
+|---|---|---|
+| E1 | (2,2,2) | completed, success, affine |
+| E2 | (3,2,1) | completed, success, non-affine |
+| E3 | (2,2,2) | completed, disappointment, affine |
+| E4 | (3,2,1) | completed, disappointment, non-affine |
+
+E5, the incomplete episode, is **not** in C. It is a separate fixture: path (A, A1, M, B1), no terminal, no β.
+
+**Sound-alignment variant M′:** fixture M with Row 2's first sound changed to [0, 5/4]. G-fit, M1 and Row 1 are unchanged, because sounds are not required under G-fit. Under S-fit the Row 2 width would change.
+
+#### F.5.2 Expected results
+
+**Stage A: fitting (02)**
+| ID | Check | Expected |
+|---|---|---|
+| M-A1 | G-boundaries of Row 2 / Row 3 | {0, 2, 4} / {4, 11/2, 7, 17/2, 10} |
+| M-A2 | G-fit | Row 2: g₂ = 2, φ₂ = 0. Row 3: g₃ = 3/2, φ₃ = 1 (4 mod 3/2) |
+| M-A3 | S-fit | g₂^S = 1/2, g₃^S = 1/2. g^G/g^S = 4 and 3 (integers, as required) |
+| M-A4 | Group skeletons in their own units (01) | Row 2: (1, 1) on [2]. Row 3: (1, 1, 1, 1) on [4] |
+
+**Stage B: merger (03)**
+| ID | Check | Expected |
+|---|---|---|
+| M-B1 | M1 | w₁ = gcd(2, 3/2, −1) = 1/2; Λ₁ = Λ(0, 1/2) |
+| M-B2 | Row-unit counts | m′ = 4, n′ = 3, coprime |
+| M-B3 | M2 | lines meet at 4 + 6ℤ; lcm = 6; ℓ = 12 = m′n′; shared lines in the piece: 4 and 10 |
+| M-B4 | Product identity (phases compatible, so it applies) | w₁ · lcm = 1/2 · 6 = 3 = g₂g₃ |
+| M-B5 | Union over the cycle [4, 10] (01) | (3, 1, 2, 2, 1, 3), **not uniform**; meet = (12) |
+| M-0 | Component fixture, common origin | 4Z and 3Z: w₁ = 1, lcm = 12, union (3, 1, 2, 2, 1, 3), identical in Row 1 units |
+
+**Stage C: Row 1 (04)**
+| ID | Check | Expected |
+|---|---|---|
+| M-C1 | Row 1 columns covering [0, 13] | 26 |
+| M-C2 | Required (group) boundary indices | Row 2 {0, 4, 8}; Row 3 {8, 11, 14, 17, 20}; source coordinates unchanged |
+| M-C2s | Sound boundaries under G-fit | all `Aligned`: Row 2 {0, 3, 4, 7}; Row 3 {8, 10, 11, 13, 14, 16, 17, 19}. In this fixture alignment happens because g^S = w₁; it is not required |
+| M-C5 | Variant M′ | Row 2 sound end 5/4 → `NonAligned(5/4)`, since 5/4 ÷ 1/2 = 5/2. Not rounded, not a cut; Row 1 still has 26 columns |
+| M-C3 | Finish index | t* = 10 → 20 (a shared M2 line, which is a property of this constructed fixture and *not* evidence for Statement 21) |
+| M-C4 | Terminal span | [20, 26], N₁ = 6 |
+
+**Stage D: terminal shape (05)**
+| ID | Composition of 6 | Polygon samples (k = 0..6) | Polygon | Staircase |
+|---|---|---|---|---|
+| M-D1 | (2,2,2) | 0, 1/6, 1/3, 1/2, 2/3, 5/6, 1 | AFFINE | samples 0, 0, 1/3, 1/3, 2/3, 2/3, 1: MIXED |
+| M-D2 | (1,1,1,1,1,1) | — | AFFINE | AFFINE (only all-ones) |
+| M-D3 | (3,2,1) | 0, 1/9, 2/9, 1/3, 1/2, 2/3, 1 | CONVEX | MIXED |
+| M-D4 | (1,2,3) | 0, 1/3, 1/2, 2/3, 7/9, 8/9, 1 | CONCAVE | MIXED |
+| M-D5 | (2,1,3) | 0, 1/6, 1/3, 2/3, 7/9, 8/9, 1 | MIXED | MIXED |
+| M-D6 | Refining w₁ → 1/4: (2,2,2) → (4,4,4); (1,…,1) → (2,…,2) | — | stays AFFINE | AFFINE → MIXED (F1) |
+| M-D7 | All 32 compositions of 6 | — | 4 affine, 7 convex-only, 7 concave-only, 14 mixed (convex incl. affine = p(6) = 11) | — |
+
+**Stage E: arithmetic (06)**
+| ID | Check | Expected |
+|---|---|---|
+| M-E1 | N₁ = 6 | divisors 1, 2, 3, 6; τ = 4; composite; ω = 2; B = 4 = A, squarefree |
+| M-E2 | Affine structures on 6 ↔ divisors (with 05) | (J, c) = (1,6), (2,3), (3,2), (6,1) |
+| M-E3 | ℓ = 12 (kept separate from N₁) | τ = 6; B = 4: (1,12), (3,4), (4,3), (12,1); not squarefree; A = B(12) + B(3) = 4 + 2 = 6 |
+| M-E4 | Row pair | (m′, n′) = (4, 3) is one of the four coprime pairs of 12 |
+
+**Stage F: journeys (07)**
+| ID | Check | Expected |
+|---|---|---|
+| M-F1 | γ | valid; first arrival at step 6 (state B) |
+| M-F2 | Phase durations | phase A [0, 4]: n₂ = 8 Row 1 units; phase B [4, 10]: n₃ = 12; contributions add 4 + 6 = 10 = t* (time), 8 + 12 = 20 (units). The "1 + 1 = 2" of two phases is an analogy only |
+| M-F3 | η | levels 0→1→2→3, knots at Row 1 indices 20, 22, 24, 26 |
+| M-F4 | Episode skeleton (01) | `SegmentedChain(26, {8, 20})` → (8, 12, 6) |
+
+**Stage G: outcomes and logic (08)**
+| ID | Check | Expected |
+|---|---|---|
+| M-G1 | Fixture M | outcome SUCCESS (supplied); polygon AFFINE; training match with c* = 2: **yes** (N₁ = 6 = 3 · 2) |
+| M-G2 | Four completed variants: E1 (2,2,2)+SUCCESS, E2 (3,2,1)+SUCCESS, E3 (2,2,2)+DISAPPOINTMENT, E4 (3,2,1)+DISAPPOINTMENT | all admissible (04a M4) |
+| M-G3 | E5: path stops at B1 | outcome INCOMPLETE; no η; β undefined |
+| M-G4 | (1,1,1,1,1,1), c* = 2 | affine, **not** a training match |
+| M-G5 | Catalogue fixture C (§F.5.1) | I(C) = {completed}. "success ⇒ affine" invalid (E2). "affine ⇒ success" invalid (E3). "incomplete ⇒ success" **vacuously** valid. Validity holds in C only |
+
+**Stage H: common language (09)**
+| ID | Check | Expected |
+|---|---|---|
+| M-H1 | Row 1 reading of the episode | (8, 12, 6) on [26]; arithmetic 26 = 8 + 12 + 6 |
+| M-H2 | Story-step reading | γ has 6 steps, phases (2, 4) on [6]. **It differs from M-H1**, because the unit is a step, not a column. The 05a P7 skeleton applies only when steps are measured in Row 1 units |
+| M-H3 | Non-injectivity | integer twin fixture (Row 2 groups of 4, Row 3 groups of 3, w₁ = 1, span [0, 26]) gives the same skeleton (8, 12, 6). So do E1 and E3, which have different β |
+| M-H4 | Information-loss report | forgotten: w₁ = 1/2 and all durations, sound attributes, heights, offsets, G/S mode, states, graph, goal, β. Preserved: N = 26, block order, lengths, equality, cuts |
+
+#### F.5.3 Negative and counterexample fixtures
+
+These are three different kinds, and the machine must keep them apart. Nothing is ever rounded or silently accepted.
+
+**(a) Malformed or unsupported input → error (exit code 2)**
+| ID | Input | Expected |
+|---|---|---|
+| N-3 | a float coordinate (for example 0.5) | `UnsupportedInput` (not "impossible") |
+| N-7 | path (A, M, …) | error: edge A→M does not exist |
+| N-10 | asking 08 for an outcome with no β supplied, or supplying β for E5 | error: valence is supplied, never inferred, and undefined when incomplete |
+
+**(b) Well-formed input where something does not exist or a model condition fails → returned result (exit code 0)**
+| ID | Input | Expected |
+|---|---|---|
+| N-1 | Row 3 lattice offset shifted by 1/4, so φ₃ = 5/4 (02/03 level) | M1 exists: w₁ = gcd(2, 3/2, −5/4) = 1/4; m′ = 8, n′ = 6, **not coprime**; common period lcm = 6 exists; `NoCommonCycle`, because φ₂ − φ₃ = −5/4 ∉ ½ℤ; no product or coprimality identity reported |
+| N-2 | a boundary set with one point, or empty | `Unconstrained` (every width fits; no coarsest) |
+| N-4 | t_b = 53/4 | `OffGrid`: (53/4 − 10)/(1/2) = 13/2 is not an integer |
+| N-5 | t_b ≤ t*, or a terminal starting at 21/2 ≠ t* | `InvalidSpan` / `NotAtFinish` |
+| N-6 | path (A, A1, M, B1, B2, B3, B, B3, B): valid edges, goal reached at step 6, then left and re-entered | `NotFirstArrival(first_arrival_index=6, last_index=8)`; prefix (A … B) reported (05a P4) |
+| N-11 | E5: path (A, A1, M, B1), which never reaches the goal | `NotArrived`; outcome INCOMPLETE |
+
+**(c) Valid inputs that are counterexamples to tempting universal rules → ordinary successful results (exit code 0)**
+| ID | Input | Expected | Refutes |
+|---|---|---|---|
+| N-8 | N₁ = 5, c = (3, 2) | polygon CONVEX; non-affine is forced for 1 < J < 5 (03 Prop. 5.3) | "a prime count gives a linear ending" |
+| N-9 | (3,3,3) with c* = 2 | affine, not a training match | "affine ⇒ matches training" (04a M6) |
+| M-G2 | E2, E3 | success with a curved ending; disappointment with a straight one | Statement 26 as a universal rule (04a M4) |
+
+---
+
+### F.6 Integration checkpoints
+
+ChatGPT's six checkpoints respect the dependency graph, because each one is a prefix of the build order. They are adopted with three rules:
+
+1. A checkpoint is run only after all of its components are **individually accepted and published**.
+2. Each checkpoint adds its tests to `master_example/`, runs every earlier suite and checkpoint, records a short checkpoint record (commands, environment, results, failures), and goes to independent review.
+3. A checkpoint failure blocks the next component until the failure is understood (§F.7).
+
+| Checkpoint | After | Master-example stages verified | Negative examples |
+|---|---|---|---|
+| A | 02 | A (fitting, G vs S, skeletons) | N-2, N-3 |
+| B | 04 | B, C (merger, union, Row 1, N₁, sound alignment M-C2s/M-C5) | N-1, N-4, N-5 |
+| C | 06 | D, E (shapes, refinement F1, arithmetic, N₁ vs ℓ) | N-8 |
+| D | 08 | F, G (journeys, episode, outcomes, catalogue C) | N-6, N-7, N-9, N-10, N-11 |
+| E | 09 | H (projections, non-injectivity, information loss) | — |
+| F | 10 | the whole `MachineReport` for M, E1–E5 and the integer twin | all |
+
+---
+
+### F.7 Failure handling
+
+- **A component test fails:** keep the failed evidence, find out whether the component or the test is wrong (as in PROJECT-01, run 0), and record the explanation in the completion record.
+- **A checkpoint test fails while the component suites pass:** the contract between components is wrong or incomplete. Stop, and do not patch the component to satisfy the test. Apply the **Mathematical Fallback and Return Method** (README §B): state the mismatch as a mathematical question about the two interfaces, resolve it with review, then change the specification and, through a reviewed change, the component.
+- **An unexplained crash or inconsistent result:** treat it as a reliability failure (README §B). Rerun in a fresh process and in a second interpreter, and do not infer a hardware cause from one failure.
+- **An open question in the study is reached** (approximate fit, style invariants, H₁ vs H₂): do not force a choice into software. Keep both alternatives (A1–A5) or record it as unresolved.
+
+---
+
+### F.8 Final acceptance criteria for the abstract machine
+
+The integrated abstract mathematical machine is complete only when all of these hold:
+
+1. All ten components are individually accepted, with completion records, and published with the Author's authorization.
+1a. Every component has an accepted, frozen exe whose SHA-256 is recorded and which passes its exe acceptance tests. The full master example runs end to end through PROJECT-10's exe using only the exes in its manifest.
+2. Every interface in §F.3 is satisfied at its stated version, and no accepted component was changed without a reviewed change record.
+3. Checkpoints A–F have passed and have records.
+4. Every expected value in §F.5.2 and every negative result in §F.5.3 has been reproduced by the machine and independently verified by ChatGPT.
+5. The complete regression suite (`run_all_checks.py`) passes in repeated fresh processes on at least two environments, with matching fingerprints.
+6. Every `MachineReport` names its assumptions (A1–A6) and limitations.
+7. No empirical conclusion about music, emotion or stories is drawn, and the machine's documentation says so (06 §13).
+8. No claim of a new result about the Riemann hypothesis (06 §14).
+9. The record states plainly that **completing the abstract machine is not completing an audio, visual or storytelling system.**
+
+---
+
+### F.9 Agreement record: how this plan was reached
+
+| # | ChatGPT first proposed | Claude proposed (accepted) | Reason |
+|---|---|---|---|
+| D1 | Master example begins with widths 4 and 3 from a common origin | Rows **meet**: Row 2 on [0, 4], Row 3 on [4, 10]. The common-origin case stays as component fixture M-0 | Statement 23 and 05a P7 (sequential A-then-B). An overlapping pair cannot also carry the episode skeleton. Every number ChatGPT listed still appears (M-B2, M-B3, M-B5) |
+| D2 | Integer widths 4, 3, w₁ = 1 | Rational widths 2, 3/2, w₁ = 1/2. The integer version is kept as the non-injectivity twin | The assignment requires a rational-to-integer conversion without rounding. An all-integer example never tests it |
+| D3 | 06 in Layer 2, 05 with 04 in Layer 3 | Layers as in §F.1.2 | 06 depends on 05, and 05 depends on 04 (README §C) |
+| D4 | 06 receives "width ratios" | 06 receives integers only (N₁, m′, n′, ℓ) | Coprimality depends on the unit (03 Prop. 7.2; 03a L5) |
+| D5 | "Accepted PROJECT-01 interface" | PROJECT-01's core and its round-2 improvements are accepted (ChatGPT, review 2). Published as version 1.0.0 in commit `5a4fe40` | Accuracy of the record |
+| D6 | Stage D: 08 evaluates "progression" against a schedule | The training match compares the **terminal** c_j with c*; main-journey progress is a different object | 04a M5 (the race counterexamples concern main-journey progress) and M6 |
+| D7 | Error representation not specified | §F.2.3: exceptions for malformed input; returned results for mathematical non-existence | README P02 requires "a distinct unconstrained/unsupported result" |
+
+Everything else in ChatGPT's proposal (purposes, contract fields, gradual integration, coordination without central mathematics, versioning, the fallback rule and the acceptance themes) Claude agreed with, and it is incorporated above. ChatGPT accepted D1–D7 in review 2.
+
+#### F.9.1 ChatGPT's review-2 corrections: all accepted
+
+| # | Correction | Where applied |
+|---|---|---|
+| M1 | Product and coprimality identities hold only for compatible phases; N-1 has m′ = 8, n′ = 6; common period ≠ intersection | §F.3 PROJECT-03; N-1 |
+| M2 | Under G-fit only group boundaries must align; sound boundaries keep exact coordinates and are reported `Aligned`/`NonAligned` | §F.3 PROJECT-04; M-C2s, M-C5, variant M′ |
+| M3 | 02, 03, 04 share a group, so "layers" must be groups with an internal order | §F.1.2 |
+| M4 | Explicit step index ranges; catalogue as data; three kinds of negative fixture; N-8 and N-9 are valid counterexamples; leaving the goal versus never reaching it | §F.5.1, §F.5.3, §F.3 PROJECT-07 |
+| E-A to E-F | Executable safeguards | §F.2.6 |
+| Phase 2 | MIDI exactness depends on the timing format; no Phase 2 work is authorized | §F.10 |
+
+#### F.9.2 Claude's additions beyond ChatGPT's review (approved in review 3), and why
+
+1. **A shared infrastructure package (§F.2.6 E-G.1).** ChatGPT's E-D (strict JSON rules) and E-B/E-E (safe runner, manifests) would otherwise be written once per CLI, which means ten copies. That breaks the "reuse, don't copy" rule, and if the copies drift apart, one exe could accept a float that another rejects. One small accepted package, frozen into each exe, fixes this. It holds no mathematics, so it does not change the ten-project roadmap.
+2. **Treat the built exe as irreplaceable (E-G.2).** Exe builds are generally not byte-reproducible, so a lost or damaged accepted exe cannot be proven identical by rebuilding it. This turns ChatGPT's backup recommendation into a requirement, and it defines exe verification as hash plus behaviour tests, never "rebuild and compare".
+3. **Folder builds (E-G.3),** to avoid a single-file exe unpacking itself into a temporary folder on every run, which is a source of slowness and antivirus trouble. To be tested on PROJECT-01, not assumed.
+
+---
+
+### F.10 After the abstract machine: Phase 2, toward a functional music machine (outline only)
+
+**This is a possible future direction only. No Phase 2 implementation is authorized; it needs separate planning and the Author's authorization (README §C, PROJECT-10 scope). It changes nothing in the ten-project roadmap. The abstract engine does not establish the empirical validity of any musical hypothesis.** It answers the Author's question of how the many small projects end up as one working music machine.
+
+The idea: the abstract machine becomes the **engine**, and each Phase 2 project is a thin adapter around it that brings in data or shows results. The engine's mathematics is not modified. Exact data come first, and real audio comes last, because real audio raises the open approximate-fit problem and because sound output crashed in the old project.
+
+| Proposed | Small project | What it adds | Why in this order |
+|---|---|---|---|
+| P2-01 | Symbolic piece file | a plain text format for a piece (rows, groups, sounds, exact rational times, finish, terminal end, journey data). It is read, validated and passed to PROJECT-10 | lets the Author write real pieces by hand; exact, no audio |
+| P2-02 | Visual score | static SVG drawing of Rows 2 and 3, the merged columns, Row 1 and the terminal 2D graph (Statement 30) | the "visual music machine", standard library only |
+| P2-03 | MIDI import | MIDI note timings are integer ticks, so they are exact **in ticks**. Converting to time is exact only for the supported formats: metrical timing (ticks per quarter note) with tempo in whole microseconds per quarter gives rational seconds; SMPTE timing must be handled separately. Tempo changes must be applied exactly. Row and group assignment is still supplied by the user | real music without approximation, within those formats |
+| P2-04 | Group discovery (research) | suggests groups and repeats (old JOB-04 had documented limitations) | must first be defined mathematically using the Fallback Method |
+| P2-05 | Sound output | renders a symbolic piece to a simple WAV | last of the exact projects, isolated, with a strict reliability gate because of the earlier WAV crash |
+| P2-06 | Audio recordings | timings measured from audio | *I guess* this needs a mathematical study of approximate fit (open problem 1) before any code, and it may stay out of scope |
+
+---
+
+### F.11 Engineering decisions
+
+| # | Decision | Rule | Status |
+|---|---|---|---|
+| E-1 | Coordinate types | `int` and `Fraction` only; everything else is `UnsupportedInput` | accepted |
+| E-2 | Errors versus results | as in §F.2.3, with the three fixture kinds of §F.5.3 | accepted |
+| E-3 | Canonical lattice offset | 0 ≤ φ < w | accepted |
+| E-4 | Where `RowData`, `Interval`, `Lattice` and `UnsupportedInput` live | PROJECT-02, imported by later components | accepted |
+| E-5 | Fit mode | required argument, no default | accepted |
+| E-6 | Piece endpoints | must lie on Λ₁ | accepted as a modelling restriction |
+| E-7 | Shape classes | exclusive: AFFINE, CONVEX (non-affine), CONCAVE (non-affine), MIXED | accepted |
+| E-8 | Phase assignment of journey steps | supplied explicitly as data, with Row 1 index ranges | accepted |
+| E-9 | Fixtures and checkpoint tests | `master_example/` (data and tests only) | accepted |
+| E-10 | Versions | interface version in each `INTERFACE.md`; 1.0.0 on acceptance | accepted |
+| E-11 | Root runner | `run_all_checks.py` added at checkpoint A | accepted |
+| E-12 | Review handoff | one `CHATGPT_REVIEW.zip`, deleted and rebuilt for every deliverable | accepted |
+| E-13 | One exe per project (**Author's decision**) | §F.2.6 | accepted |
+| E-14 | Packaging tool | PyInstaller, build-time only, pinned, separate build environment | **approved by the Author** (2026-11-27); exact versions verified before installation |
+| E-15 | Exchange format | §F.2.6 E-D | accepted, with ChatGPT's extra validation |
+| E-16 | Where exes live | `dist/projectNN/vX.Y.Z/` plus backups (§F.2.6 E-A) | accepted, with backup protection |
+| E-17 | PROJECT-01 exe | publish 1.0.0 first; then `cli.py` and exe as reviewed 1.1.0, `core.py` unchanged | accepted |
+| E-18 | Shared infrastructure package | `machine_exchange/` and `machine_runner/`, accepted before PROJECT-01 1.1.0 (§F.2.6 E-G.1) | approved (ChatGPT review 3) |
+| E-19 | Exe artifact is irreplaceable | backup mandatory; verification = hash + exe tests, never rebuild-and-compare (E-G.2) | approved (ChatGPT review 3) |
+| E-20 | Build form | folder build (`--onedir`) preferred; both tried on PROJECT-01 (E-G.3) | approved (ChatGPT review 3) |
+| E-21 | Backup locations | one folder outside the repository, plus an off-machine copy chosen by the Author | the Author's choice; private paths are not recorded in the repository |
+
+
+## G. Embedded mathematical study
 
 
 
@@ -2327,7 +2929,7 @@ All other references checked resolve to existing labelled items: 02 Props 1–18
 
 ---
 
-## G. Original Music Project README — historical reference only
+## H. Original Music Project README — historical reference only
 
 # Music Project: Sound Groups, Fundamental Columns, and Musical Expression
 
