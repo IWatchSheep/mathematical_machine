@@ -1,0 +1,30 @@
+PROJECT-01 demonstration: ordered units and partitions
+
+N = 6, K = {2, 4}  ->  C = (2, 2, 2)
+  equal partition: True, block length 2
+  composition back to cuts: K = {2, 4}  (round trip ok: True)
+
+All partitions of N = 4 (cut set -> composition, equal?):
+            {} -> (4,)  equal
+           {1} -> (1, 3)  
+           {2} -> (2, 2)  equal
+        {1, 2} -> (1, 1, 2)  
+           {3} -> (3, 1)  
+        {1, 3} -> (1, 2, 1)  
+        {2, 3} -> (2, 1, 1)  
+     {1, 2, 3} -> (1, 1, 1, 1)  equal
+
+ N  partitions 2^(N-1)  equal partitions tau(N)  block lengths
+ 1                   1                        1  [1]
+ 2                   2                        2  [1, 2]
+ 3                   4                        2  [1, 3]
+ 4                   8                        3  [1, 2, 4]
+ 5                  16                        2  [1, 5]
+ 6                  32                        4  [1, 2, 3, 6]
+ 7                  64                        2  [1, 7]
+ 8                 128                        4  [1, 2, 4, 8]
+
+Refinement on N = 6 (more cuts = finer):
+  (2,2,2) refines (3,3)? False
+  join (coarsest common refinement): (2, 1, 1, 2)
+  meet (finest common coarsening):   (6,)

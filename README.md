@@ -17,6 +17,21 @@ This single document contains the active specification, the original README and 
 - Each component gets its own directory, small independent demonstration, tests, interface description and completion record. No large interface is required to finish a component. Integration consumes documented interfaces and does not rewrite completed components without an explicit reviewed change.
 - Verify with independent expected results, counterexamples, small exhaustive cases where feasible, and regression tests. Record interpreter/environment, commands, results and failures. A previously reported runtime reliability issue means unexplained crashes or inconsistent numerical results block acceptance; use independent checks and a known-reliable environment when necessary. Do not infer hardware root cause from a single failure.
 - Before accepting a component, review the actual source and evidence, not merely its author's report. Preserve accepted checkpoints, keep failed evidence, and never stage unrelated changes. The Author explicitly authorizes every commit and push. Keep local identity configured with the GitHub noreply address, and exclude private paths, virtual environments, ZIPs and credentials from publication.
+- **Mathematical Fallback and Return Method** (proposed by the Author, permanent). When an engineering problem cannot be resolved confidently, do not keep changing code in the hope of stumbling on the right mathematics. Instead:
+  1. Stop modifying the affected implementation.
+  2. Preserve the last verified working version.
+  3. Record the precise problem and any reproducible failures.
+  4. Remove unnecessary implementation details.
+  5. Express the problem using mathematical definitions, equations, relations or other appropriate abstract objects.
+  6. Investigate it through examples, proofs and counterexamples.
+  7. Distinguish established mathematical results from conjectures.
+  8. Obtain independent mathematical review.
+  9. Translate the mathematical answer into a precise engineering specification.
+  10. Return to the literal implementation.
+  11. Independently verify that the implementation satisfies the mathematical specification.
+  12. Preserve the mathematical investigation as part of the component's documentation.
+
+  If the mathematical investigation does not resolve the problem, preserve it as unresolved rather than forcing a solution. This method supplements, rather than replaces, ordinary debugging and hardware reliability investigation.
 
 ## C. Proposed small-project roadmap
 

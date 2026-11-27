@@ -1,0 +1,12 @@
+$ reliability_check 0
+error: run count must be at least 1, got 0
+rc=2
+$ reliability_check -1
+error: run count must be at least 1, got -1
+rc=2
+$ reliability_check abc
+error: run count must be an integer, got 'abc'
+rc=2
+$ reliability_check 2.5
+error: run count must be an integer, got '2.5'
+rc=2

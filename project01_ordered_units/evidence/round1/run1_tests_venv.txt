@@ -1,0 +1,30 @@
+test_bijection_cuts_compositions (project01_ordered_units.tests.test_project01.TestExhaustive.test_bijection_cuts_compositions) ... ok
+test_cut_enumeration_matches_oracle (project01_ordered_units.tests.test_project01.TestExhaustive.test_cut_enumeration_matches_oracle) ... ok
+test_equal_partitions_against_divisors (project01_ordered_units.tests.test_project01.TestExhaustive.test_equal_partitions_against_divisors) ... ok
+test_join_and_meet_by_brute_force_lattice_search (project01_ordered_units.tests.test_project01.TestExhaustive.test_join_and_meet_by_brute_force_lattice_search) ... ok
+test_partition_count (project01_ordered_units.tests.test_project01.TestExhaustive.test_partition_count) ... ok
+test_positivity_and_total_length (project01_ordered_units.tests.test_project01.TestExhaustive.test_positivity_and_total_length) ... ok
+test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) ... ok
+test_refinement_against_block_oracle (project01_ordered_units.tests.test_project01.TestExhaustive.test_refinement_against_block_oracle) ... ok
+test_round_trips (project01_ordered_units.tests.test_project01.TestExhaustive.test_round_trips) ... ok
+test_all_partitions_of_4_by_hand (project01_ordered_units.tests.test_project01.TestHandExamples.test_all_partitions_of_4_by_hand) ... ok
+test_assignment_example (project01_ordered_units.tests.test_project01.TestHandExamples.test_assignment_example) ... ok
+test_n_equals_1 (project01_ordered_units.tests.test_project01.TestHandExamples.test_n_equals_1) ... ok
+test_refinement_is_reflexive_and_by_inclusion (project01_ordered_units.tests.test_project01.TestHandExamples.test_refinement_is_reflexive_and_by_inclusion) ... ok
+test_study_union_example_4_and_3_on_12 (project01_ordered_units.tests.test_project01.TestHandExamples.test_study_union_example_4_and_3_on_12) ... ok
+test_unequal_is_valid_but_not_uniform (project01_ordered_units.tests.test_project01.TestHandExamples.test_unequal_is_valid_but_not_uniform) ... ok
+test_chain_is_immutable (project01_ordered_units.tests.test_project01.TestInvalidInput.test_chain_is_immutable) ... ok
+test_chains_with_different_n (project01_ordered_units.tests.test_project01.TestInvalidInput.test_chains_with_different_n) ... ok
+test_cut_out_of_range (project01_ordered_units.tests.test_project01.TestInvalidInput.test_cut_out_of_range) ... ok
+test_cut_wrong_types (project01_ordered_units.tests.test_project01.TestInvalidInput.test_cut_wrong_types) ... ok
+test_duplicate_cuts_rejected (project01_ordered_units.tests.test_project01.TestInvalidInput.test_duplicate_cuts_rejected) ... ok
+test_equal_partition_requires_divisor (project01_ordered_units.tests.test_project01.TestInvalidInput.test_equal_partition_requires_divisor) ... ok
+test_malformed_compositions (project01_ordered_units.tests.test_project01.TestInvalidInput.test_malformed_compositions) ... ok
+test_n_wrong_type (project01_ordered_units.tests.test_project01.TestInvalidInput.test_n_wrong_type) ... ok
+test_nonpositive_n (project01_ordered_units.tests.test_project01.TestInvalidInput.test_nonpositive_n) ... ok
+test_unordered_cuts_accepted_and_canonicalized (project01_ordered_units.tests.test_project01.TestInvalidInput.test_unordered_cuts_accepted_and_canonicalized) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.435s
+
+OK

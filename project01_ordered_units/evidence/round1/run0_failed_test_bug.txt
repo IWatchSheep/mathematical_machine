@@ -1,0 +1,329 @@
+......FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF..................
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=2, d=1, e=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=2, d=2, e=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=3, d=1, e=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=3, d=3, e=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=4, d=1, e=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=4, d=1, e=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=4, d=2, e=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=4, d=2, e=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=4, d=4, e=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=4, d=4, e=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=5, d=1, e=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=5, d=5, e=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=6, d=1, e=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=6, d=1, e=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=6, d=1, e=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=6, d=2, e=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=6, d=2, e=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=6, d=3, e=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=6, d=3, e=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=6, d=6, e=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=6, d=6, e=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=6, d=6, e=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=7, d=1, e=7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=7, d=7, e=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=8, d=1, e=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=8, d=1, e=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=8, d=1, e=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=8, d=2, e=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=8, d=2, e=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=8, d=2, e=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=8, d=4, e=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=8, d=4, e=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=8, d=4, e=8)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=8, d=8, e=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=8, d=8, e=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+======================================================================
+FAIL: test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) (n=8, d=8, e=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_project01.py", line 268, in test_prop_3_3_refinement_equals_divisibility
+    self.assertEqual(refines(n, ke, kd), b % b2 == 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True != False
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.440s
+
+FAILED (failures=36)

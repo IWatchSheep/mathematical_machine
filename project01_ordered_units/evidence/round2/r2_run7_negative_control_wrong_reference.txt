@@ -1,0 +1,30 @@
+$ reliability_check with REFERENCE_FINGERPRINT replaced by a wrong value (in-process patch, negative control)
+interpreter: python.exe  (virtual environment: True)
+python:      3.15.2  (CPython)
+platform:    Windows-11-10.0.26300-SP0
+runs:        2
+reference:   0000000000000000000000000000000000000000000000000000000000000000
+
+run 1: tests rc=0 [Ran 29 tests in 0.450s / OK]  fingerprint well-formed, DOES NOT MATCH reference
+.............................
+----------------------------------------------------------------------
+Ran 29 tests in 0.450s
+
+OK
+ f62d9083be9d3d64626b3e42b57dda72587d4dfada3771ca0d71a930b1c3099d
+ 
+run 2: tests rc=0 [Ran 29 tests in 0.451s / OK]  fingerprint well-formed, DOES NOT MATCH reference
+.............................
+----------------------------------------------------------------------
+Ran 29 tests in 0.451s
+
+OK
+ f62d9083be9d3d64626b3e42b57dda72587d4dfada3771ca0d71a930b1c3099d
+ 
+
+all fingerprints well-formed SHA-256: True
+all fingerprints match reference:     False
+identical across 2 runs:         True
+RELIABILITY CHECK: FAIL
+rc=1
+negative control expected rc=1 -> script rc=0

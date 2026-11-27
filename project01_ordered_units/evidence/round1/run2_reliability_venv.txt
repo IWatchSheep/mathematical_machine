@@ -1,0 +1,14 @@
+interpreter: python.exe  (virtual environment: True)
+python:      3.15.2  (CPython)
+platform:    Windows-11-10.0.26300-SP0
+runs:        5
+
+run 1: tests rc=0 [OK]  fingerprint f62d9083be9d3d64
+run 2: tests rc=0 [OK]  fingerprint f62d9083be9d3d64
+run 3: tests rc=0 [OK]  fingerprint f62d9083be9d3d64
+run 4: tests rc=0 [OK]  fingerprint f62d9083be9d3d64
+run 5: tests rc=0 [OK]  fingerprint f62d9083be9d3d64
+
+fingerprints identical across runs: True
+fingerprint: f62d9083be9d3d64626b3e42b57dda72587d4dfada3771ca0d71a930b1c3099d
+RELIABILITY CHECK: PASS
