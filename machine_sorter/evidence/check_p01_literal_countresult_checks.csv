@@ -1,0 +1,12 @@
+check,description,findings,status
+K1,"rule-table keys, rule_ids and positions unique; every row's parent exists; names do not collide",1,fail
+K2,"types, list item types, units, constraints and names in their closed lists and formats",0,pass
+K3,"key columns exist, are required, are not LIST, and agree with is_key",0,pass
+K4,"composite foreign keys: columns, target key, types and units, presence and scope",0,pass
+K5,"conditions: when_column ENUM or BOOL, typed values, presence conditional, acyclic",0,pass
+K6,"bundles: table or scalar fields, a table in at most one field, scalar types and units, min <= max",0,pass
+K7,"relations: both columns exist, rational, the same unit",0,pass
+K8,"routing: producer and consumer bundles, pipelines, joins, statuses, maps, coverage, acyclic",0,pass
+K9,"conformity: each table's key, columns, foreign keys, conditions and relations equal the approved architecture; every table a scoped command needs is present",0,pass
+K10,"every command has one request and one result bundle; the approved scope is present, exactly, with its approved request and result fields",0,pass
+K11,"sections: one per bundle, its command and role, its owner, its approved operations and writers",0,pass

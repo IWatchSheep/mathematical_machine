@@ -1,0 +1,2 @@
+check,code,gate,ruleset,rule_table,key,column,expected,actual,reason
+K1,name-collision,structure,project01.io,RuleSet,project01.io/1.0.0,table,,CountResult,a table and a bundle share a name (one type namespace in the generated registry)

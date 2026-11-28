@@ -1,0 +1,11 @@
+ruleset_id,version,bundle,owner,operations,role,command,verification_tables
+project01.io,1.0.0,DescribeRequest,P01,[P01.OP.DESCRIBE],input,describe,
+project01.io,1.0.0,DescribeResult,P01,[P01.OP.DESCRIBE],output,describe,
+project01.io,1.0.0,EqualPartitionsRequest,P01,[P01.OP.EQUAL],input,equal-partitions,
+project01.io,1.0.0,EqualPartitionsResult,P01,[P01.OP.EQUAL],output,equal-partitions,
+project01.io,1.0.0,RefineRequest,P01,[P01.OP.REFINE],input,refine,
+project01.io,1.0.0,RefineResult,P01,[P01.OP.REFINE],output,refine,
+project01.io,1.0.0,JoinMeetRequest,P01,[P01.OP.JOINMEET],input,join-meet,
+project01.io,1.0.0,JoinMeetResult,P01,[P01.OP.JOINMEET],output,join-meet,
+project01.io,1.0.0,CountRequest,P01,[P01.OP.COUNT],input,count,
+project01.io,1.0.0,CountResult,P01,[P01.OP.COUNT],output,count,

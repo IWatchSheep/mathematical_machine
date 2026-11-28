@@ -1,0 +1,11 @@
+ruleset_id,version,bundle,writer_id,kind,component,command,edge_id
+project01.io,1.0.0,DescribeRequest,fixture,fixture,,,
+project01.io,1.0.0,DescribeResult,P01.describe,job,P01,describe,
+project01.io,1.0.0,EqualPartitionsRequest,fixture,fixture,,,
+project01.io,1.0.0,EqualPartitionsResult,P01.equal-partitions,job,P01,equal-partitions,
+project01.io,1.0.0,RefineRequest,fixture,fixture,,,
+project01.io,1.0.0,RefineResult,P01.refine,job,P01,refine,
+project01.io,1.0.0,JoinMeetRequest,fixture,fixture,,,
+project01.io,1.0.0,JoinMeetResult,P01.join-meet,job,P01,join-meet,
+project01.io,1.0.0,CountRequest,fixture,fixture,,,
+project01.io,1.0.0,CountResult,P01.count,job,P01,count,

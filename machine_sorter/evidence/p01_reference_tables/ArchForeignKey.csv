@@ -1,0 +1,7 @@
+fk_id,architecture_id,columns,target_architecture_id,target_columns,presence,scope
+P01.AF.Block.chain,P01.T.Block,[chain_id],P01.T.Chain,[chain_id],required,same-bundle
+P01.AF.ChainProperties.chain,P01.T.ChainProperties,[chain_id],P01.T.Chain,[chain_id],required,same-bundle
+P01.AF.ChainPair.a,P01.T.ChainPair,[a_chain_id],P01.T.Chain,[chain_id],required,same-bundle
+P01.AF.ChainPair.b,P01.T.ChainPair,[b_chain_id],P01.T.Chain,[chain_id],required,same-bundle
+P01.AF.JoinMeet.join,P01.T.JoinMeet,[join_id],P01.T.Chain,[chain_id],required,same-bundle
+P01.AF.JoinMeet.meet,P01.T.JoinMeet,[meet_id],P01.T.Chain,[chain_id],required,same-bundle

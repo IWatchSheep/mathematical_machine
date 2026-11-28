@@ -1,0 +1,2 @@
+ruleset_id,version,table,column,when_column,when_values
+project01.io,1.0.0,ChainProperties,block_length,is_equal,[true]

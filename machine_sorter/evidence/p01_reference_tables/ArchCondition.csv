@@ -1,0 +1,2 @@
+architecture_id,column,when_column,when_values
+P01.T.ChainProperties,block_length,is_equal,[true]

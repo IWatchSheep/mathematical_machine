@@ -1,0 +1,6 @@
+component,command,operation_id
+P01,describe,P01.OP.DESCRIBE
+P01,equal-partitions,P01.OP.EQUAL
+P01,refine,P01.OP.REFINE
+P01,join-meet,P01.OP.JOINMEET
+P01,count,P01.OP.COUNT

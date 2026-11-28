@@ -1,0 +1,6 @@
+component,command,ruleset_id
+P01,describe,project01.io
+P01,equal-partitions,project01.io
+P01,refine,project01.io
+P01,join-meet,project01.io
+P01,count,project01.io

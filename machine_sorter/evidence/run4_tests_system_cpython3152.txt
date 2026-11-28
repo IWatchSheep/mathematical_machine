@@ -1,0 +1,45 @@
+test_bootstrap_depends_only_on_infra01 (machine_sorter.tests.test_bootstrap.Bootstrap.test_bootstrap_depends_only_on_infra01) ... ok
+test_primary_key_columns_are_required_columns (machine_sorter.tests.test_bootstrap.Bootstrap.test_primary_key_columns_are_required_columns) ... ok
+test_schema_identity (machine_sorter.tests.test_bootstrap.Bootstrap.test_schema_identity) ... ok
+test_duplicate_json_key (machine_sorter.tests.test_bootstrap.ReadRefused.test_duplicate_json_key) ... ok
+test_float (machine_sorter.tests.test_bootstrap.ReadRefused.test_float) ... ok
+test_integer_for_boolean (machine_sorter.tests.test_bootstrap.ReadRefused.test_integer_for_boolean) ... ok
+test_list_of_non_strings (machine_sorter.tests.test_bootstrap.ReadRefused.test_list_of_non_strings) ... ok
+test_missing_required_column (machine_sorter.tests.test_bootstrap.ReadRefused.test_missing_required_column) ... ok
+test_missing_rule_table (machine_sorter.tests.test_bootstrap.ReadRefused.test_missing_rule_table) ... ok
+test_non_canonical_rational_literal (machine_sorter.tests.test_bootstrap.ReadRefused.test_non_canonical_rational_literal) ... ok
+test_not_bytes (machine_sorter.tests.test_bootstrap.ReadRefused.test_not_bytes) ... ok
+test_null_is_never_a_value (machine_sorter.tests.test_bootstrap.ReadRefused.test_null_is_never_a_value) ... ok
+test_readme_column_name_type_is_refused (machine_sorter.tests.test_bootstrap.ReadRefused.test_readme_column_name_type_is_refused)
+The README's ColumnRule column `type` is written `column_type` (finding F-3). ... ok
+test_reference_is_not_a_rule_document (machine_sorter.tests.test_bootstrap.ReadRefused.test_reference_is_not_a_rule_document) ... ok
+test_string_for_integer (machine_sorter.tests.test_bootstrap.ReadRefused.test_string_for_integer) ... ok
+test_unknown_column (machine_sorter.tests.test_bootstrap.ReadRefused.test_unknown_column) ... ok
+test_unknown_literal_field (machine_sorter.tests.test_bootstrap.ReadRefused.test_unknown_literal_field) ... ok
+test_wrong_object_type_in_a_list (machine_sorter.tests.test_bootstrap.ReadRefused.test_wrong_object_type_in_a_list) ... ok
+test_wrong_schema_name (machine_sorter.tests.test_bootstrap.ReadRefused.test_wrong_schema_name) ... ok
+test_wrong_schema_version (machine_sorter.tests.test_bootstrap.ReadRefused.test_wrong_schema_version) ... ok
+test_empty_document_is_read (machine_sorter.tests.test_bootstrap.ReadValid.test_empty_document_is_read)
+READ is structural: an empty rule document is read (the checker decides about content). ... ok
+test_literal_rational_decodes_exactly (machine_sorter.tests.test_bootstrap.ReadValid.test_literal_rational_decodes_exactly) ... ok
+test_non_canonical_bytes_accepted_unless_canonical_required (machine_sorter.tests.test_bootstrap.ReadValid.test_non_canonical_bytes_accepted_unless_canonical_required) ... ok
+test_read_fixtures_round_trip (machine_sorter.tests.test_bootstrap.ReadValid.test_read_fixtures_round_trip) ... ok
+test_checks_do_not_change_the_input (machine_sorter.tests.test_checker.NegativeCases.test_checks_do_not_change_the_input) ... ok
+test_each_case_gives_exactly_its_findings (machine_sorter.tests.test_checker.NegativeCases.test_each_case_gives_exactly_its_findings) ... ok
+test_every_check_has_a_failing_case (machine_sorter.tests.test_checker.NegativeCases.test_every_check_has_a_failing_case) ... ok
+test_every_code_has_a_case (machine_sorter.tests.test_checker.NegativeCases.test_every_code_has_a_case) ... ok
+test_bases_pass (machine_sorter.tests.test_checker.PositiveFixtures.test_bases_pass) ... ok
+test_positive_variants_pass (machine_sorter.tests.test_checker.PositiveFixtures.test_positive_variants_pass) ... ok
+test_checks_csv (machine_sorter.tests.test_checker.Reports.test_checks_csv) ... ok
+test_findings_csv (machine_sorter.tests.test_checker.Reports.test_findings_csv) ... ok
+test_report_is_deterministic (machine_sorter.tests.test_checker.Reports.test_report_is_deterministic) ... ok
+test_each_case_gives_exactly_its_findings (machine_sorter.tests.test_conformity.Conformity.test_each_case_gives_exactly_its_findings) ... ok
+test_h_cases_are_refused (machine_sorter.tests.test_conformity.Conformity.test_h_cases_are_refused) ... ok
+test_internally_consistent_is_not_approved (machine_sorter.tests.test_conformity.Conformity.test_internally_consistent_is_not_approved)
+H-2 is consistent in itself (no structure finding) but not the approved architecture. ... ok
+test_scoped_partial_development_passes (machine_sorter.tests.test_conformity.Conformity.test_scoped_partial_development_passes) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 1.826s
+
+OK

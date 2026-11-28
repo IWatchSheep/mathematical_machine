@@ -1,0 +1,6 @@
+component,command,request_bundle,result_bundle
+P01,describe,DescribeRequest,DescribeResult
+P01,equal-partitions,EqualPartitionsRequest,EqualPartitionsResult
+P01,refine,RefineRequest,RefineResult
+P01,join-meet,JoinMeetRequest,JoinMeetResult
+P01,count,CountRequest,CountResult

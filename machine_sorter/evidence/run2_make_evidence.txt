@@ -1,0 +1,29 @@
+p01_rules.json      SHA-256 6152259a954caead45428ec17677fe60dfb92534a5c9f2f89b25e14e7b26c96a  (18459 bytes)
+p01_reference.json  SHA-256 f26bec09a9a8bbf332964126592d7825c601df372855fa5104ca6a267a7b7b8c  (11561 bytes)
+p01_rule_tables/RuleSet.csv: 1 rows
+p01_rule_tables/Command.csv: 5 rows
+p01_rule_tables/TableRule.csv: 8 rows
+p01_rule_tables/ColumnRule.csv: 26 rows
+p01_rule_tables/ForeignKeyRule.csv: 6 rows
+p01_rule_tables/ConditionRule.csv: 1 rows
+p01_rule_tables/RelationRule.csv: 0 rows
+p01_rule_tables/BundleRule.csv: 19 rows
+p01_rule_tables/SectionRule.csv: 10 rows
+p01_rule_tables/SectionWriter.csv: 10 rows
+p01_rule_tables/Edge.csv: 0 rows
+p01_rule_tables/EdgeStep.csv: 0 rows
+p01_rule_tables/EdgeMap.csv: 0 rows
+p01_reference_tables/ArchScope.csv: 5 rows
+p01_reference_tables/ArchTable.csv: 8 rows
+p01_reference_tables/ArchColumn.csv: 26 rows
+p01_reference_tables/ArchForeignKey.csv: 6 rows
+p01_reference_tables/ArchCondition.csv: 1 rows
+p01_reference_tables/ArchRelation.csv: 0 rows
+p01_reference_tables/ArchCommand.csv: 5 rows
+p01_reference_tables/ArchBundleField.csv: 19 rows
+p01_reference_tables/ArchOperation.csv: 5 rows
+check p01: PASS, findings 0 []
+check combined: PASS, findings 0 []
+check p01_count_only: PASS, findings 0 []
+check p01_literal_countresult: FAIL, findings 1 [('K1', 'name-collision')]
+negative_cases.csv: 156 cases, 156 match their hand-written expectation

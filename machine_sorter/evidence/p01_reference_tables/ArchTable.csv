@@ -1,0 +1,9 @@
+architecture_id,key_columns
+P01.T.Chain,[chain_id]
+P01.T.Composition,[chain_id]
+P01.T.Block,"[chain_id, block_index]"
+P01.T.ChainProperties,[chain_id]
+P01.T.CountResult,[n]
+P01.T.ChainPair,[pair_id]
+P01.T.Refinement,[pair_id]
+P01.T.JoinMeet,[pair_id]

@@ -1,0 +1,157 @@
+suite,case,expected,found_structure,found_conformity,compared,match
+structure,K1 duplicate RuleSet row,K1:duplicate-key,K1:duplicate-key,,structure + named conformity,yes
+structure,K1 duplicate rule_id,K1:duplicate-rule-id,K1:duplicate-rule-id,,structure + named conformity,yes
+structure,K1 duplicate position,K1:duplicate-position,K1:duplicate-position,,structure + named conformity,yes
+structure,K1 row of an unknown rule set version,K1:orphan-ruleset,K1:orphan-ruleset,K9:relation-mismatch,structure + named conformity,yes
+structure,K1 relation on an unknown table,K1:orphan-table,K1:orphan-table,K9:relation-mismatch,structure + named conformity,yes
+structure,K1 writer of an unknown section,K1:orphan-section,K1:orphan-section,,structure + named conformity,yes
+structure,K1 map of an unknown edge,K1:orphan-edge,K1:orphan-edge,,structure + named conformity,yes
+structure,K1 table and bundle named alike (literal P01 transcription),K1:name-collision,K1:name-collision,,structure + named conformity,yes
+structure,K1 two versions of one rule set,K10:no-commands K1:ambiguous-ruleset,K10:no-commands K1:ambiguous-ruleset,K10:missing-ruleset,structure + named conformity,yes
+structure,K2 bad ID,K2:bad-id,K2:bad-id,,structure + named conformity,yes
+structure,K2 negative position,K2:bad-number,K2:bad-number,,structure + named conformity,yes
+structure,K2 bad schema version,K2:bad-version,K2:bad-version,,structure + named conformity,yes
+structure,K2 bad schema name,K2:bad-name,K2:bad-name,,structure + named conformity,yes
+structure,K2 table name not a type name,K2:bad-name,K2:bad-name,,structure + named conformity,yes
+structure,K2 bundle field name not a field name,K2:bad-name,K2:bad-name,K10:field-extra K10:field-missing,structure + named conformity,yes
+structure,K2 OFFSET type,K2:bad-type,K2:bad-type,,structure + named conformity,yes
+structure,K2 list item type on a non-list,K2:list-item-mismatch,K2:list-item-mismatch,K9:column-mismatch,structure + named conformity,yes
+structure,K2 list of KEY,K2:bad-list-item-type,K2:bad-list-item-type,K9:column-mismatch,structure + named conformity,yes
+structure,K2 unknown unit,K2:bad-unit,K2:bad-unit,,structure + named conformity,yes
+structure,K2 unknown presence,K2:bad-presence,K2:bad-presence,K9:column-mismatch,structure + named conformity,yes
+structure,K2 enum values on a POS column,K2:enum-values-mismatch,K2:enum-values-mismatch,K9:column-mismatch,structure + named conformity,yes
+structure,K2 repeated enum values,K2:bad-enum-values,K2:bad-enum-values,K9:column-mismatch,structure + named conformity,yes
+structure,K2 unknown constraint,K2:unknown-constraint,K2:unknown-constraint,K9:column-mismatch,structure + named conformity,yes
+structure,K2 numeric constraint on an ID,K2:constraint-unsuitable,K2:constraint-unsuitable,K9:column-mismatch,structure + named conformity,yes
+structure,K2 list constraint on a POS,K2:constraint-unsuitable,K2:constraint-unsuitable,K9:column-mismatch,structure + named conformity,yes
+structure,K2 strictly increasing list of IDs,K2:constraint-unsuitable,K2:constraint-unsuitable,K9:column-mismatch,structure + named conformity,yes
+structure,K3 empty key,K3:empty-key K3:is-key-mismatch,K3:empty-key K3:is-key-mismatch,K9:key-mismatch,structure + named conformity,yes
+structure,K3 repeated key column,K3:duplicate-key-column,K3:duplicate-key-column,K9:key-mismatch,structure + named conformity,yes
+structure,K3 key column without a ColumnRule,K3:missing-key-column,K3:missing-key-column,K9:key-mismatch,structure + named conformity,yes
+structure,K3 optional key column,K3:key-not-required,K3:key-not-required,K9:column-mismatch,structure + named conformity,yes
+structure,K3 LIST key column,K3:key-is-list,K3:key-is-list,K9:key-mismatch,structure + named conformity,yes
+structure,K3 is_key disagrees with key_columns,K3:is-key-mismatch,K3:is-key-mismatch,,structure + named conformity,yes
+structure,K4 unknown FK presence,K4:bad-enum,K4:bad-enum,K9:fk-mismatch,structure + named conformity,yes
+structure,K4 unknown FK scope,K4:bad-enum,K4:bad-enum,K9:fk-mismatch,structure + named conformity,yes
+structure,K4 FK without columns,K4:bad-columns,K4:bad-columns,K9:fk-mismatch,structure + named conformity,yes
+structure,K4 FK column does not exist,K4:unknown-column,K4:unknown-column,K9:fk-mismatch,structure + named conformity,yes
+structure,K4 FK target table does not exist,K4:unknown-target,K4:unknown-target,K9:fk-mismatch,structure + named conformity,yes
+structure,K4 FK target columns are not the target key,K4:target-not-key,K4:target-not-key,K9:fk-mismatch,structure + named conformity,yes
+structure,K4 FK with more columns than the target key,K4:arity-mismatch,K4:arity-mismatch,K9:fk-mismatch,structure + named conformity,yes
+structure,K4 FK column of another type,K4:type-mismatch,K4:type-mismatch,K9:fk-mismatch,structure + named conformity,yes
+structure,K5 condition on an unknown column,K5:missing-condition K5:unknown-column,K5:missing-condition K5:unknown-column,K9:condition-mismatch,structure + named conformity,yes
+structure,K5 condition on a required column,K5:not-conditional,K5:not-conditional,K9:condition-mismatch,structure + named conformity,yes
+structure,K5 unknown when_column,K5:unknown-when-column,K5:unknown-when-column,K9:condition-mismatch,structure + named conformity,yes
+structure,K5 when_column neither ENUM nor BOOL,K5:bad-when-type,K5:bad-when-type,K9:condition-mismatch,structure + named conformity,yes
+structure,K5 when value not a BOOL value,K5:bad-when-value,K5:bad-when-value,K9:condition-mismatch,structure + named conformity,yes
+structure,K5 conditional column without a condition,K5:missing-condition,K5:missing-condition,K9:condition-mismatch,structure + named conformity,yes
+structure,K5 condition depending on itself,K5:cycle,K5:cycle,K9:column-mismatch K9:condition-mismatch,structure + named conformity,yes
+structure,K6 unknown field kind,K6:bad-field-kind,K6:bad-field-kind,K10:field-mismatch,structure + named conformity,yes
+structure,K6 unknown field presence,K6:bad-presence,K6:bad-presence,K10:field-mismatch,structure + named conformity,yes
+structure,K6 table field with a scalar column,K6:field-kind-columns,K6:field-kind-columns,K10:field-mismatch,structure + named conformity,yes
+structure,K6 table field without min_rows,K6:table-field-incomplete,K6:table-field-incomplete,K10:field-mismatch,structure + named conformity,yes
+structure,K6 table field of an unknown table,K6:unknown-table,K6:unknown-table,K10:field-mismatch,structure + named conformity,yes
+structure,K6 one table in two fields,K6:table-in-two-fields,K6:table-in-two-fields,K10:field-extra,structure + named conformity,yes
+structure,K6 min_rows above max_rows,K6:min-gt-max,K6:min-gt-max,K10:field-mismatch,structure + named conformity,yes
+structure,K6 scalar field with a table column,K6:field-kind-columns,K6:field-kind-columns,K10:field-mismatch,structure + named conformity,yes
+structure,K6 scalar field without a unit,K6:scalar-field-incomplete,K6:scalar-field-incomplete,K10:field-mismatch,structure + named conformity,yes
+structure,K6 KEY scalar,K6:bad-scalar-type,K6:bad-scalar-type,K10:field-mismatch,structure + named conformity,yes
+structure,K6 unknown scalar unit,K6:bad-scalar-unit,K6:bad-scalar-unit,K10:field-mismatch,structure + named conformity,yes
+structure,K6 LIST scalar without an item type,K6:scalar-list-mismatch,K6:scalar-list-mismatch,K10:field-mismatch,structure + named conformity,yes
+structure,K6 ENUM scalar without values,K6:scalar-enum-mismatch,K6:scalar-enum-mismatch,K10:field-mismatch,structure + named conformity,yes
+structure,K7 unknown relation operator,K7:bad-op,K7:bad-op,K9:relation-mismatch,structure + named conformity,yes
+structure,K7 relation of a column with itself,K7:same-column,K7:same-column,K9:relation-mismatch,structure + named conformity,yes
+structure,K7 relation on an unknown column,K7:unknown-column,K7:unknown-column,K9:relation-mismatch,structure + named conformity,yes
+structure,K7 relation between ENUM columns,K7:not-rational,K7:not-rational,K9:relation-mismatch,structure + named conformity,yes
+structure,K7 relation between different units,K7:unit-mismatch K8:map-type,K7:unit-mismatch K8:map-type,,structure + named conformity,yes
+structure,K8 edge from an unknown rule set,K8:unknown-ruleset,K8:unknown-ruleset,,structure + named conformity,yes
+structure,K8 edge from an unknown bundle,K8:unknown-bundle,K8:unknown-bundle,,structure + named conformity,yes
+structure,K8 edge from a request bundle,K11:unlisted-edge K8:from-not-result,K11:unlisted-edge K8:from-not-result,,structure + named conformity,yes
+structure,K8 edge into a result bundle,K8:to-not-request,K8:to-not-request,,structure + named conformity,yes
+structure,K8 unknown step operation,K8:bad-op,K8:bad-op,,structure + named conformity,yes
+structure,K8 step with a column of another operation,K8:step-columns,K8:step-columns,,structure + named conformity,yes
+structure,K8 pipeline not beginning with start,K8:first-not-start,K8:first-not-start,,structure + named conformity,yes
+structure,K8 second start,K8:second-start,K8:second-start,,structure + named conformity,yes
+structure,K8 join of a table outside the producer bundle,K8:table-not-in-bundle,K8:table-not-in-bundle,,structure + named conformity,yes
+structure,K8 the same table twice in a pipeline,K8:table-twice,K8:table-twice,,structure + named conformity,yes
+structure,K8 join without right columns,K8:join-arity,K8:join-arity,,structure + named conformity,yes
+structure,K8 join left column not in the tuples,K8:unknown-reference,K8:unknown-reference,,structure + named conformity,yes
+structure,K8 join right column not of the joined table,K8:unknown-reference,K8:unknown-reference,,structure + named conformity,yes
+structure,K8 join columns of different types,K8:join-type,K8:join-type,,structure + named conformity,yes
+structure,K8 unknown cardinality,K8:bad-cardinality,K8:bad-cardinality,,structure + named conformity,yes
+structure,K8 filter on a table not yet in the tuples,K8:unknown-reference,K8:unknown-reference,,structure + named conformity,yes
+structure,K8 filter without values,K8:bad-literal,K8:bad-literal,,structure + named conformity,yes
+structure,K8 literal with two values,K8:bad-literal,K8:bad-literal,,structure + named conformity,yes
+structure,K8 literal not of the column's values,K8:literal-type,K8:literal-type,,structure + named conformity,yes
+structure,K8 status scope not 'each',K8:bad-scope,K8:bad-scope,,structure + named conformity,yes
+structure,K8 status without ok values,K8:bad-literal,K8:bad-literal,,structure + named conformity,yes
+structure,K8 status value both ok and blocked,K8:status-overlap,K8:status-overlap,,structure + named conformity,yes
+structure,K8 unknown map kind,K8:bad-to-kind K8:uncovered-column,K8:bad-to-kind K8:uncovered-column,,structure + named conformity,yes
+structure,K8 map from an unknown column,K8:unknown-reference,K8:unknown-reference,,structure + named conformity,yes
+structure,K8 maps without a final expect,K8:map-not-expected,K8:map-not-expected,,structure + named conformity,yes
+structure,K8 scalar map with a key rule,K8:map-columns,K8:map-columns,,structure + named conformity,yes
+structure,K8 scalar map from a collection,K8:map-cardinality,K8:map-cardinality,,structure + named conformity,yes
+structure,K8 scalar map to an unknown field,K8:map-bad-destination K8:uncovered-field,K8:map-bad-destination K8:uncovered-field,,structure + named conformity,yes
+structure,K8 scalar map of another type,K8:map-type,K8:map-type,K10:field-mismatch,structure + named conformity,yes
+structure,K8 cell map without a key rule,K8:map-columns,K8:map-columns,,structure + named conformity,yes
+structure,K8 cell map to a table outside the request,K8:map-bad-destination K8:uncovered-column,K8:map-bad-destination K8:uncovered-column,,structure + named conformity,yes
+structure,K8 cell map to an unknown column,K8:map-bad-destination K8:uncovered-column,K8:map-bad-destination K8:uncovered-column,,structure + named conformity,yes
+structure,K8 cell map into a key column,K8:map-to-key K8:uncovered-column,K8:map-to-key K8:uncovered-column,,structure + named conformity,yes
+structure,K8 cell map of another type,K8:map-type,K8:map-type,,structure + named conformity,yes
+structure,K8 unknown key rule,K8:bad-to-key,K8:bad-to-key,,structure + named conformity,yes
+structure,K8 fixture-qualified key into an unqualified table,K8:key-mismatch,K8:key-mismatch,,structure + named conformity,yes
+structure,K8 key columns from an unknown column,K8:unknown-reference,K8:unknown-reference,,structure + named conformity,yes
+structure,K8 map of a pipeline without steps,K8:unknown-pipeline,K8:unknown-pipeline,,structure + named conformity,yes
+structure,K8 required routed field without a contributor,K8:uncovered-field,K8:uncovered-field,,structure + named conformity,yes
+structure,K8 cycle between commands,K8:cycle,K8:cycle,,structure + named conformity,yes
+structure,K9 unknown architecture ID,K9:unknown-architecture-id,,K10:field-mismatch K9:fk-mismatch K9:missing-table K9:unknown-architecture-id,structure + named conformity,yes
+structure,K9 column differs from the dictionary,K9:column-mismatch,,K9:column-mismatch,structure + named conformity,yes
+structure,K10 rule set without commands,K10:no-commands,K10:no-commands,,structure + named conformity,yes
+structure,K10 rule set with two components,K10:missing-command K10:mixed-components K11:bad-owner,K10:mixed-components K11:bad-owner,K10:missing-command,structure + named conformity,yes
+structure,K10 command not in the dictionary,K10:unknown-command,,K10:unknown-command,structure + named conformity,yes
+structure,K10 command in two rule sets,K10:duplicate-command K10:unknown-bundle,K10:duplicate-command K10:unknown-bundle,K10:unscoped-command,structure + named conformity,yes
+structure,K10 command with an unknown bundle,K10:unknown-bundle K11:role-mismatch,K10:unknown-bundle K11:role-mismatch,K10:bundle-mismatch,structure + named conformity,yes
+structure,K10 command with one bundle for both,K10:same-bundle K11:role-mismatch,K10:same-bundle K11:role-mismatch,K10:bundle-mismatch,structure + named conformity,yes
+structure,K10 dictionary command without a Command row,K10:missing-command K11:unknown-command,K11:unknown-command,K10:missing-command,structure + named conformity,yes
+structure,K11 bundle without a section,K11:missing-section,K11:missing-section,,structure + named conformity,yes
+structure,K11 section of an unknown bundle,K11:unknown-bundle,K11:unknown-bundle,,structure + named conformity,yes
+structure,K11 two commands share a bundle,K11:role-mismatch K11:shared-section,K11:role-mismatch K11:shared-section,K10:bundle-mismatch,structure + named conformity,yes
+structure,K11 section of an unknown command,K11:unknown-command,K11:unknown-command,,structure + named conformity,yes
+structure,K11 unknown role,K11:bad-role,K11:bad-role,,structure + named conformity,yes
+structure,K11 request section marked output,K11:output-writer K11:role-mismatch,K11:output-writer K11:role-mismatch,,structure + named conformity,yes
+structure,K11 section owned by another executable,K11:bad-owner K11:unknown-operation,K11:bad-owner,K11:unknown-operation,structure + named conformity,yes
+structure,K11 section without operations,K11:no-operations,K11:no-operations,K11:operation-mismatch,structure + named conformity,yes
+structure,K11 unknown operation,K11:unknown-operation,,K11:operation-mismatch K11:unknown-operation,structure + named conformity,yes
+structure,K11 verification table not a table field,K11:bad-verification-table,K11:bad-verification-table,,structure + named conformity,yes
+structure,K11 unknown writer kind,K11:bad-writer-kind,K11:bad-writer-kind,,structure + named conformity,yes
+structure,K11 fixture writer with an edge column,K11:writer-columns,K11:writer-columns,,structure + named conformity,yes
+structure,K11 output section with two writers,K11:output-writer,K11:output-writer,,structure + named conformity,yes
+structure,K11 output writer of another job,K11:output-writer-mismatch,K11:output-writer-mismatch,,structure + named conformity,yes
+structure,K11 input section without writers,K11:no-writer,K11:no-writer,,structure + named conformity,yes
+structure,K11 input section written by a job,K11:input-writer-kind,K11:input-writer-kind,,structure + named conformity,yes
+structure,K11 edge writer of an edge into another bundle,K11:edge-writer-target,K11:edge-writer-target,,structure + named conformity,yes
+structure,K11 edge into a section that does not list it,K11:no-writer K11:unlisted-edge,K11:no-writer K11:unlisted-edge,,structure + named conformity,yes
+conformity,H-1 empty rule document,K10:missing-ruleset,,K10:missing-ruleset,all findings,yes
+conformity,"H-2 Chain keyed by n, foreign keys removed",K9:fk-mismatch K9:key-mismatch,,K9:fk-mismatch K9:key-mismatch,all findings,yes
+conformity,H-3 cuts as a list of POS,K9:column-mismatch,,K9:column-mismatch,all findings,yes
+conformity,H-4 CountRequest.n as a dimensionless ID,K10:field-mismatch,,K10:field-mismatch,all findings,yes
+conformity,H-5 CountResult field renamed,K10:field-extra K10:field-missing,,K10:field-extra K10:field-missing,all findings,yes
+conformity,H-6 block_length condition reversed,K9:condition-mismatch,,K9:condition-mismatch,all findings,yes
+conformity,H-7 count's result section with describe's operation,K11:operation-mismatch,,K11:operation-mismatch,all findings,yes
+conformity,H-8 the first foreign key removed,K9:fk-mismatch,,K9:fk-mismatch,all findings,yes
+conformity,H-9 no map for the required routed column width,K8:uncovered-column,K8:uncovered-column,,all findings,yes
+conformity,two tables with one architecture ID,K10:field-mismatch K9:duplicate-architecture-id K9:missing-table,,K10:field-mismatch K9:duplicate-architecture-id K9:missing-table,all findings,yes
+conformity,an architecture ID the reference does not know,K10:field-mismatch K9:fk-mismatch K9:missing-table K9:unknown-architecture-id,,K10:field-mismatch K9:fk-mismatch K9:missing-table K9:unknown-architecture-id,all findings,yes
+conformity,a relation with another operator,K9:relation-mismatch,,K9:relation-mismatch,all findings,yes
+conformity,a relation added,K9:relation-mismatch,,K9:relation-mismatch,all findings,yes
+conformity,a foreign key with another scope,K9:fk-mismatch,,K9:fk-mismatch,all findings,yes
+conformity,a constraint removed,K9:column-mismatch,,K9:column-mismatch,all findings,yes
+conformity,a required column made optional,K9:column-mismatch,,K9:column-mismatch,all findings,yes
+conformity,an ENUM value added,K9:column-mismatch,,K9:column-mismatch,all findings,yes
+conformity,an approved command removed,K10:missing-command K11:unknown-command,K11:unknown-command,K10:missing-command,all findings,yes
+conformity,a request bundle renamed everywhere,K10:bundle-mismatch K10:field-missing,,K10:bundle-mismatch K10:field-missing,all findings,yes
+conformity,a field's minimum row count changed,K10:field-mismatch,,K10:field-mismatch,all findings,yes
+conformity,a rule set beyond a narrowed scope,K10:unscoped-command,,K10:unscoped-command,all findings,yes
+conformity,a document of other executables than the reference describes,K10:unknown-command K10:unscoped-command K11:unknown-operation K9:unknown-architecture-id,,K10:unknown-command K10:unscoped-command K11:unknown-operation K9:unknown-architecture-id,all findings,yes
+conformity,count-only build without its table,K10:field-mismatch K6:unknown-table K9:missing-table,K6:unknown-table,K10:field-mismatch K9:missing-table,all findings,yes
+conformity,routing to a second required column left unmapped,K8:uncovered-column,K8:uncovered-column,,all findings,yes

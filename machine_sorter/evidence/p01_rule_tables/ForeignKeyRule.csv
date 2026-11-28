@@ -1,0 +1,7 @@
+ruleset_id,version,fk_id,table,columns,target_table,target_columns,presence,scope
+project01.io,1.0.0,P01.F.Block.chain,Block,[chain_id],Chain,[chain_id],required,same-bundle
+project01.io,1.0.0,P01.F.ChainProperties.chain,ChainProperties,[chain_id],Chain,[chain_id],required,same-bundle
+project01.io,1.0.0,P01.F.ChainPair.a,ChainPair,[a_chain_id],Chain,[chain_id],required,same-bundle
+project01.io,1.0.0,P01.F.ChainPair.b,ChainPair,[b_chain_id],Chain,[chain_id],required,same-bundle
+project01.io,1.0.0,P01.F.JoinMeet.join,JoinMeet,[join_id],Chain,[chain_id],required,same-bundle
+project01.io,1.0.0,P01.F.JoinMeet.meet,JoinMeet,[meet_id],Chain,[chain_id],required,same-bundle

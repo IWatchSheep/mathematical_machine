@@ -1,0 +1,9 @@
+ruleset_id,version,table,architecture_id,row_statement,key_columns,producers,consumers
+project01.io,1.0.0,Chain,P01.T.Chain,one row = one segmented chain,[chain_id],"[fixture, P01]",[P01]
+project01.io,1.0.0,Composition,P01.T.Composition,one row = one composition (request only),[chain_id],"[fixture, P01]",[P01]
+project01.io,1.0.0,Block,P01.T.Block,one row = one block of one chain,"[chain_id, block_index]","[fixture, P01]",[P01]
+project01.io,1.0.0,ChainProperties,P01.T.ChainProperties,one row = the properties of one chain,[chain_id],"[fixture, P01]",[P01]
+project01.io,1.0.0,Count,P01.T.CountResult,one row = the counts for one n,[n],"[fixture, P01]",[P01]
+project01.io,1.0.0,ChainPair,P01.T.ChainPair,one row = one pair of chains (request),[pair_id],"[fixture, P01]",[P01]
+project01.io,1.0.0,Refinement,P01.T.Refinement,one row = the refinement relation of one pair,[pair_id],"[fixture, P01]",[P01]
+project01.io,1.0.0,JoinMeet,P01.T.JoinMeet,one row = the join and meet of one pair,[pair_id],"[fixture, P01]",[P01]
