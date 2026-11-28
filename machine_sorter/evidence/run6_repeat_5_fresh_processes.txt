@@ -1,5 +1,5 @@
-run 1: Ran 37 tests in 1.803s  OK 
-run 2: Ran 37 tests in 1.805s  OK 
-run 3: Ran 37 tests in 1.830s  OK 
-run 4: Ran 37 tests in 1.816s  OK 
-run 5: Ran 37 tests in 1.866s  OK 
+run 1: Ran 113 tests in 7.124s  OK 
+run 2: Ran 113 tests in 7.239s  OK 
+run 3: Ran 113 tests in 7.072s  OK 
+run 4: Ran 113 tests in 7.137s  OK 
+run 5: Ran 113 tests in 7.271s  OK 

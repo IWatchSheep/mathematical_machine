@@ -1,7 +1,7 @@
-# INFRA-03 — Interface: `machine_sorter` (stages S-1 and S-2)
+# INFRA-03 — Interface: `machine_sorter` (stages S-1 … S-5)
 
-**Package version:** 0.2.0 (stages S-1 and S-2 only; 1.0.0 when all seven stages are accepted)
-**Status:** S-1 accepted; S-2 accepted within its documented scope (ChatGPT). Outstanding obligations J-1 … J-3 (COMPLETION_RECORD §9) belong to S-4, S-6 and PROJECT-10.
+**Package version:** 0.5.0 (stages S-1 … S-5; 1.0.0 when all seven stages are accepted)
+**Status:** S-1 … S-5 accepted by ChatGPT (COMPLETION_RECORD §9, §12; independent Linux regression 275 tests: 272 passed, 3 skipped). S-1 and S-2 published (`de24c4c`); S-3 … S-5 awaiting the Author's publication authorization.
 **Authority:** README §G.4.4 (approved architecture revision 9). Python standard library and INFRA-01 only.
 
 ## 1. Bootstrap schema (S-1, §G.4.4.2)
@@ -65,8 +65,8 @@ The checker never changes its input, is deterministic, and reports and continues
 | Check | Codes |
 |---|---|
 | K1 | duplicate-key · duplicate-rule-id · duplicate-position · orphan-ruleset · orphan-table · orphan-section · orphan-edge · name-collision · ambiguous-ruleset |
-| K2 | bad-id · bad-number · bad-version · bad-name · bad-type · list-item-mismatch · bad-list-item-type · bad-unit · bad-presence · enum-values-mismatch · bad-enum-values · unknown-constraint · constraint-unsuitable |
-| K3 | empty-key · duplicate-key-column · missing-key-column · key-not-required · key-is-list · is-key-mismatch |
+| K2 | bad-id · bad-number · bad-version · bad-name (also the reserved type names `KeyPart`, `SourceRef` and the bundle field `sources`, F-14) · bad-type · list-item-mismatch · bad-list-item-type · bad-unit · bad-presence · enum-values-mismatch · bad-enum-values · unknown-constraint · constraint-unsuitable |
+| K3 | empty-key · duplicate-key-column · missing-key-column · key-not-required · key-is-list · **key-type** (F-13: a key column must be a type a KeyPart carries; BOOL and KEY key columns are refused, KEY non-key columns are allowed) · is-key-mismatch |
 | K4 | bad-enum · bad-columns · unknown-column · unknown-target · target-not-key · arity-mismatch · type-mismatch |
 | K5 | unknown-column · not-conditional · unknown-when-column · bad-when-type · bad-when-value · missing-condition · cycle |
 | K6 | bad-field-kind · bad-presence · field-kind-columns · table-field-incomplete · unknown-table · table-in-two-fields · min-gt-max · scalar-field-incomplete · bad-scalar-type · bad-scalar-unit · scalar-list-mismatch · scalar-enum-mismatch |
@@ -86,12 +86,112 @@ Runtime completeness (actual rows and values) remains the job of ASSEMBLE and SO
 
 - The conformity gate is only as good as the **approved reference**. The P01 reference is transcribed separately from the P01 rules (literal rows in `tests/fixtures.py`, exported as `evidence/p01_reference_tables/`), and ChatGPT reviewed the transcription. Each new project needs its own reviewed reference.
 - Rule-level checks only: no rows of data are sorted yet.
-- Not yet built: the generator (S-3), SORT (S-4), TAG (S-5), ROUTE/ASSEMBLE/STORE/LOAD (S-6), the meta rule set (S-7), approval configuration and any CLI.
+- Not yet built: ROUTE/ASSEMBLE/STORE/LOAD (S-6), the meta rule set (S-7), approval configuration and any CLI.
 
 ## 5. Commands (from the repository root)
 
 ```
-python -m unittest discover -s machine_sorter/tests -t . -v      (37 tests: 132 structure + 24 conformity negative cases as subtests)
-python machine_sorter/evidence/mutation_check.py                  (165 mutants)
+python -m unittest discover -s machine_sorter/tests -t . -v      (113 tests)
+python machine_sorter/evidence/mutation_check.py                  (266 mutants)
 python machine_sorter/evidence/make_evidence.py                   (documents, tables and case results as CSV)
 ```
+
+## 6. Schema generator (S-3, S.OP.GENERATE)
+
+`generate(rules_payload, ruleset_id) -> GeneratedSchema`, for a **checked** rule document. **No schema is hand-written:** a test shows that renaming a column in the rules renames the generated field.
+
+| Generated | From | Rule |
+|---|---|---|
+| `registry` (INFRA-01) | RuleSet | name = `schema`, version = `schema_version` |
+| one `ObjectSchema` per table | TableRule + ColumnRule | field per column. Kind per §G.1.2: integers → INTEGER, rationals → RATIONAL, BOOL → BOOLEAN, text types → STRING, LIST → ListOf(item kind), KEY → ListOf(KeyPart). **required iff presence = required** (optional and conditional columns are optional fields) |
+| one `ObjectSchema` per bundle | BundleRule | table field → ListOf(Obj(table)); scalar field → its kind; required iff presence = required; plus an optional `sources`: ListOf(SourceRef) |
+| `KeyPart`, `SourceRef` | §G.1.4 | shared by every registry |
+| `tables`, `bundles` | all rule rows | the specifications SORT and TAG use: keys, columns, value rules, FKs, conditions, relations, producers, consumers, sections, writers |
+
+**What `encode`/`decode` check (S.V8), per field:**
+- INFRA-01 structure: fields, kinds, required, unknown and `null`;
+- the per-value rules of `values.py`: type ranges and formats (NAT ≥ 0, POS ≥ 1, WIDTH > 0, HEIGHT in [0, 1], ID, RUN, SHA, VER), ENUM values, list item types, and the S.C constraints.
+
+Refusals are INFRA-01 `SchemaError`s with the JSON path.
+
+**What they do not check:** primary-key uniqueness, foreign keys, conditional presence, relations, cardinality and writers. These are SORT's job; a test shows such payloads are accepted by the schema. Mathematical invariants are the executables' category E.
+
+`GenerationError`:
+- a table named `KeyPart` or `SourceRef`;
+- a bundle field named `sources`;
+- a key column that a KeyPart cannot carry (BOOL, LIST, KEY);
+- a rule set not exactly once in the document, or not of exactly one component.
+
+`field_rows()` lists the generated fields as rows (evidence `s3_generated_fields_project01.csv`).
+
+## 7. Approval and SORT (S-4, S.OP.SORT)
+
+`approve_rules(rule_bytes, reference_bytes, *, trusted_digest, trusted_reference_digest) -> ApprovedRules`, or `NotApproved`.
+- Both documents must be **exactly** the trusted ones (SHA-256). That is verified **before the bytes are read**, so untrusted bytes are never parsed.
+- The rules must then pass S.OP.CHECK against that reference.
+
+**`ApprovedRules` holds only the trusted bytes and their digests** (L-2): `digest`, `reference_digest`, `rule_bytes`, `reference_bytes`, frozen.
+- `verify()` rechecks the bytes against the digests.
+- `fresh()` verifies them and **regenerates** the rule payload and schemas, as a `RulesView` for one use.
+- `.payload` and `.schemas` return fresh copies.
+- SORT and TAG each start from `fresh()`, so changing any object obtained from an `ApprovedRules` cannot change a later SORT or TAG. This protects against ordinary accidental changes, not deliberate tampering with Python's internals.
+
+`WriterContext(kind, ruleset_sha256, …)` is given by the **trusted caller**, never read from records:
+
+| kind | fields | permitted for |
+|---|---|---|
+| `invocation` | component, command, run_id | an **output** section whose owner and command these are |
+| `fixture` | fixture_document_sha256, to_command | an input section with a fixture writer, whose command is `to_command` |
+| `edge` | edge_id, from_run, to_command | an input section listing that edge as a writer |
+| `assembled` | to_command, contributors | an input section; **every** contributor (fixture or edge) must be permitted on its own |
+
+`to_command` stands for the planned consumer stage's command until PROJECT-10 has its StagePlan.
+
+`sort(approved, tagged_bytes, writer) -> SortResult(rejections, payload, document, placements)`:
+- **Steps (§G.4.4.5):**
+  1. the rule set and its digest;
+  2. INFRA-01 decoding (its errors are raised: the exit-2 path);
+  3a. the writer, plus producers and consumers (below);
+  3–6. tag, key, value, unit;
+  7. duplicate and conflict;
+  8. required, condition, relation;
+  9. foreign keys (whole tuples; `same-bundle` within the bundle, `upstream` through a SourceRef naming the target table and key, `either` one of these);
+  10. fields and cardinality;
+  11. the canonical payload and document (rows ordered by typed key, S.V3) and the Placements.
+- **Producers and consumers (J-3):** the writer's identity must be among each supplied table's `producers` (for an edge, the producing component; for `assembled`, any contributor). For an input section, the owner must be among each table's `consumers` (`unauthorized-reader`).
+- **SourceRef rows** are checked:
+  - formats; the `origin` values; `source_run` iff upstream;
+  - unique `ref_id` and unique full tuple;
+  - the derived row exists in the bundle.
+
+  A record's `source_refs` must name SourceRefs **of its own row**.
+- **Rejections** are `S.T.Rejection` rows (`rejections_csv`). **Any rejection → no payload, no document** (S.V6).
+- **Codes:** those of §G.4.4.8 plus `unauthorized-reader`.
+- **Round-2 rules:**
+  - a `record_id` must be an ID (`wrong-type`, L-5);
+  - a row is declared once: a second **row record** for the same (table, key) is `duplicate`, while several cells of one row, or a row record plus cells, are one row (L-1);
+  - SourceRef KeyParts are checked as rejections (`bad-key`, L-4);
+  - an `upstream`/`either` FK target counts only if the SourceRef's source key has the target table's key **column names in order, value kinds and values**. That is a statement about the upstream row, not proof that it exists; the source document is verified at S-6 (L-4);
+  - `source_refs` are allowed only on cell and row records (`bad-reference`, L-4).
+
+## 8. TAG (S-5, S.OP.TAG)
+
+- `tag(approved, ruleset_id, payload)` returns a TaggedDocument payload, and `tag_bytes` returns it as canonical bytes. The payload is first validated by the generated schema.
+- **Records:**
+  - a cell record per present non-key cell;
+  - a row record for every row of an all-key table, and for any row with no present non-key cell;
+  - a scalar record per present scalar;
+  - an empty-table record per present empty table field;
+  - nothing for an absent field.
+- Units are written when the rule's unit is not `—`. Each SourceRef is attached to the first record of its row.
+- TAG is deterministic: rows in canonical order, records numbered r00001, r00002, ….
+- `normalize(schema, payload)`:
+  - rows ordered by key, and SourceRefs by `ref_id`;
+  - an empty `sources` is removed;
+  - nothing else changes: list order, scalars, empty tables, absent fields and index columns are kept.
+- **S.V2: SORT(TAG(p)) = normalize(p).** For canonical payloads the document is byte-for-byte the payload's.
+
+**Tagged-document schema** `machine-sorter.tagged` 1.0.0 (`tagged.py`, fixed):
+- TaggedDocument;
+- TaggedRecord, whose list value is `list`: Value rows {int | rat | text | bool} (F-12), and whose **KEY value is `key_value`**: KeyPart rows. That is a column separate from the record's own address `key`, so a KEY value never replaces its destination (L-3). KeyParts are checked as values: an ID column and exactly one of int, rat, text, of the right kind;
+- KeyPart and SourceRef.

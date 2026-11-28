@@ -1,0 +1,46 @@
+case,expected,found,rejections,payload_produced,match
+step 1: wrong digest,ruleset-not-approved,ruleset-not-approved,1,no,yes
+step 1: unknown rule set,ruleset-not-approved,ruleset-not-approved,1,no,yes
+unknown bundle,unknown-tag,unknown-tag,1,no,yes
+record_id used twice,duplicate,duplicate,1,no,yes
+unknown record kind,unknown-tag,unknown-tag,1,no,yes
+cell of an unknown column,unknown-tag,unknown-tag,1,no,yes
+cell of a table outside the bundle,unknown-tag,unknown-tag,1,no,yes
+key column sent as a cell,key-tagged,key-tagged,1,no,yes
+row record of an unknown table,unknown-tag,unknown-tag,1,no,yes
+scalar of another bundle,unknown-tag,unknown-tag,1,no,yes
+key parts in the wrong order,bad-key,bad-key,1,no,yes
+key part of the wrong kind,bad-key,bad-key,1,no,yes
+scalar record with a key,bad-key,bad-key,1,no,yes
+row record with a value,wrong-type,wrong-type,1,no,yes
+two empty-table records,duplicate,duplicate,1,no,yes
+value of the wrong kind,wrong-type,wrong-type,1,no,yes
+list item of the wrong kind,wrong-type,wrong-type,1,no,yes
+ENUM value outside its values,bad-enum,bad-enum,1,no,yes
+S.C constraint broken,constraint,constraint,1,no,yes
+POS value 0,wrong-type,wrong-type,1,no,yes
+wrong unit,wrong-unit,wrong-unit,1,no,yes
+missing unit,wrong-unit,wrong-unit,1,no,yes
+the same cell twice,duplicate,duplicate,1,no,yes
+two values for one cell,conflict,conflict,1,no,yes
+two values for one scalar,conflict,conflict,1,no,yes
+required column absent,missing-required,missing-required,1,no,yes
+relation broken,relation,relation,1,no,yes
+SourceRef with a bad digest,wrong-type,wrong-type,1,no,yes
+SourceRef with an unknown origin,bad-enum,bad-enum,1,no,yes
+upstream SourceRef without its run,condition,condition,1,no,yes
+SourceRef with a bad run,wrong-type,wrong-type,1,no,yes
+ref_id used twice,duplicate,duplicate,1,no,yes
+the same source link twice,duplicate,duplicate,1,no,yes
+SourceRef of a row that does not exist,missing-reference,missing-reference,1,no,yes
+record naming an unknown SourceRef,missing-reference,missing-reference,1,no,yes
+record naming another row's SourceRef,bad-reference,bad-reference,1,no,yes
+foreign key partly present,bad-reference,bad-reference,1,no,yes
+foreign key without its target row,missing-reference,missing-reference,1,no,yes
+required scalar absent,cardinality,cardinality,1,no,yes
+empty-table record together with rows,cardinality,cardinality,1,no,yes
+required table field absent,cardinality,cardinality,1,no,yes
+too many rows,cardinality,cardinality,1,no,yes
+writer not a producer of a table,unauthorized-writer,unauthorized-writer,1,no,yes
+owner not a consumer of an input table,unauthorized-reader,unauthorized-reader,1,no,yes
+output section written by a fixture,unauthorized-writer,unauthorized-writer,1,no,yes

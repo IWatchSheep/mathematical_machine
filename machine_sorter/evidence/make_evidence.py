@@ -97,6 +97,57 @@ def main():
                         codes_text({(x.check, x.code) for x in report.by_gate("conformity")}),
                         "all findings" if exact else "structure + named conformity", "yes" if match else "NO"])
     print(f"negative_cases.csv: {len(rows)} cases, {matches} match their hand-written expectation")
+    stages_s3_to_s5()
+
+
+def stages_s3_to_s5():
+    """S-3 generated fields, S-4 SORT cases, S-5 round trips, as rows and columns."""
+    from machine_sorter.generator import generate
+    from machine_sorter.sorter import rejections_csv, sort
+    from machine_sorter.tagger import normalize, tag, tag_bytes
+    from machine_sorter.tests import test_sorter, test_tagger
+
+    rules, _ = fx.p01_rules()
+    schema = generate(rules, "project01.io")
+    with open(OUT / "s3_generated_fields_project01.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(["type", "field", "kind", "required", "list_item_type", "enum_values", "constraints"])
+        for row in schema.field_rows():
+            w.writerow([cell(v) for v in row])
+    print(f"s3_generated_fields_project01.csv: {len(schema.field_rows())} generated fields")
+
+    with open(OUT / "s4_sort_cases.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(["case", "expected", "found", "rejections", "payload_produced", "match"])
+        matches = 0
+        for name, build, expected in test_sorter.CASES:
+            doc, writer, approved = build()
+            result = sort(approved, doc.bytes(), writer)
+            match = result.checks() == expected and result.payload is None
+            matches += match
+            w.writerow([cell(name), " ".join(sorted(expected)), " ".join(sorted(result.checks())),
+                        len(result.rejections), "yes" if result.payload is not None else "no", "yes" if match else "NO"])
+    print(f"s4_sort_cases.csv: {len(test_sorter.CASES)} cases, {matches} match")
+    e_s6 = test_sorter.fit_doc(n=1)
+    e_s6.p["records"][0]["text"] = "C"
+    (OUT / "s4_example_rejections.csv").write_bytes(rejections_csv(sort(test_sorter.AP, e_s6.bytes(), test_sorter.FIT)))
+
+    cases = [(test_sorter.AP01, "project01.io", p) for _, p in test_tagger.p01_payloads()]
+    cases += [(test_sorter.AP, rs, p) for rs, _, p in test_tagger.example_payloads()]
+    with open(OUT / "s5_round_trips.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(["ruleset", "bundle", "rows", "records", "accepted", "sort_tag_equals_normalize"])
+        equal = 0
+        for approved, rs, payload in cases:
+            s = approved.schemas[rs]
+            records = len(tag(approved, rs, payload)["records"])
+            result = sort(approved, tag_bytes(approved, rs, payload), test_tagger.writer_for(approved, s, payload["type"]))
+            same = result.accepted and result.payload == normalize(s, payload)
+            equal += same
+            rows = sum(len(v) for k, v in payload.items() if isinstance(v, list) and k in
+                       {f.name for f in s.bundles[payload["type"]].fields.values() if f.kind == "table"})
+            w.writerow([rs, payload["type"], rows, records, "yes" if result.accepted else "NO", "yes" if same else "NO"])
+    print(f"s5_round_trips.csv: {len(cases)} payloads, {equal} satisfy SORT(TAG(p)) = normalize(p)")
 
 
 if __name__ == "__main__":

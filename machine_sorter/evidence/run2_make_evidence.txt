@@ -26,4 +26,7 @@ check p01: PASS, findings 0 []
 check combined: PASS, findings 0 []
 check p01_count_only: PASS, findings 0 []
 check p01_literal_countresult: FAIL, findings 1 [('K1', 'name-collision')]
-negative_cases.csv: 156 cases, 156 match their hand-written expectation
+negative_cases.csv: 160 cases, 160 match their hand-written expectation
+s3_generated_fields_project01.csv: 55 generated fields
+s4_sort_cases.csv: 45 cases, 45 match
+s5_round_trips.csv: 70 payloads, 70 satisfy SORT(TAG(p)) = normalize(p)

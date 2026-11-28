@@ -38,8 +38,97 @@ test_h_cases_are_refused (machine_sorter.tests.test_conformity.Conformity.test_h
 test_internally_consistent_is_not_approved (machine_sorter.tests.test_conformity.Conformity.test_internally_consistent_is_not_approved)
 H-2 is consistent in itself (no structure finding) but not the approved architecture. ... ok
 test_scoped_partial_development_passes (machine_sorter.tests.test_conformity.Conformity.test_scoped_partial_development_passes) ... ok
+test_attributes_cannot_be_reassigned (machine_sorter.tests.test_corrections.ApprovedRulesCannotDrift.test_attributes_cannot_be_reassigned) ... ok
+test_bytes_are_checked_against_the_digest_at_every_use (machine_sorter.tests.test_corrections.ApprovedRulesCannotDrift.test_bytes_are_checked_against_the_digest_at_every_use) ... ok
+test_changing_a_generated_rule_changes_nothing (machine_sorter.tests.test_corrections.ApprovedRulesCannotDrift.test_changing_a_generated_rule_changes_nothing)
+ChatGPT's reproduction: replace the generated phase rule by one that also allows C. ... ok
+test_changing_the_rule_payload_changes_nothing (machine_sorter.tests.test_corrections.ApprovedRulesCannotDrift.test_changing_the_rule_payload_changes_nothing) ... ok
+test_tag_uses_the_approved_rules (machine_sorter.tests.test_corrections.ApprovedRulesCannotDrift.test_tag_uses_the_approved_rules) ... ok
+test_composite_and_rational_key_values (machine_sorter.tests.test_corrections.KeyValuedColumns.test_composite_and_rational_key_values) ... ok
+test_generated_schema_refuses_invalid_key_values (machine_sorter.tests.test_corrections.KeyValuedColumns.test_generated_schema_refuses_invalid_key_values) ... ok
+test_invalid_key_values_are_rejected (machine_sorter.tests.test_corrections.KeyValuedColumns.test_invalid_key_values_are_rejected) ... ok
+test_key_value_never_in_the_address_field (machine_sorter.tests.test_corrections.KeyValuedColumns.test_key_value_never_in_the_address_field)
+The README's earlier form (the value in `key`) is refused: the record has no value. ... ok
+test_round_trip_keeps_both_keys (machine_sorter.tests.test_corrections.KeyValuedColumns.test_round_trip_keeps_both_keys)
+ChatGPT's reproduction: Link.id = x, Link.target = [id = y]. ... ok
+test_a_refused_record_forms_no_row (machine_sorter.tests.test_corrections.RecordIdentity.test_a_refused_record_forms_no_row) ... ok
+test_record_ids_are_ids (machine_sorter.tests.test_corrections.RecordIdentity.test_record_ids_are_ids)
+An extra copy of a record, with an invalid id, is refused on its own. (Giving an existing ... ok
+test_valid_record_ids (machine_sorter.tests.test_corrections.RecordIdentity.test_valid_record_ids) ... ok
+test_a_target_key_needs_its_column_names (machine_sorter.tests.test_corrections.SourceRefIdentity.test_a_target_key_needs_its_column_names)
+ChatGPT's experiment A: right values under wrong column names prove nothing. ... ok
+test_malformed_keypart_is_a_rejection_not_an_exception (machine_sorter.tests.test_corrections.SourceRefIdentity.test_malformed_keypart_is_a_rejection_not_an_exception)
+ChatGPT's experiment B: a second value field in a source_key part. ... ok
+test_source_refs_only_on_records_of_a_row (machine_sorter.tests.test_corrections.SourceRefIdentity.test_source_refs_only_on_records_of_a_row)
+ChatGPT's experiment C: source_refs on the final standalone scalar record. ... ok
+test_duplicate_key_only_row_through_tag_and_sort (machine_sorter.tests.test_corrections.Uniqueness.test_duplicate_key_only_row_through_tag_and_sort) ... ok
+test_duplicate_rows_with_cells_through_tag_and_sort (machine_sorter.tests.test_corrections.Uniqueness.test_duplicate_rows_with_cells_through_tag_and_sort) ... ok
+test_repeated_row_record_is_a_duplicate (machine_sorter.tests.test_corrections.Uniqueness.test_repeated_row_record_is_a_duplicate)
+ChatGPT's reproduction: journey_doc() plus another State A row record. ... ok
+test_several_cells_of_one_row_are_one_row (machine_sorter.tests.test_corrections.Uniqueness.test_several_cells_of_one_row_are_one_row) ... ok
+test_decode_checks_values_too (machine_sorter.tests.test_generator.GeneratedSchemaProperty.test_decode_checks_values_too)
+Bytes that are valid INFRA-01 structure but break a value rule are refused when decoded. ... ok
+test_field_rows (machine_sorter.tests.test_generator.GeneratedSchemaProperty.test_field_rows) ... ok
+test_random_valid_payloads_are_accepted_and_each_break_is_refused (machine_sorter.tests.test_generator.GeneratedSchemaProperty.test_random_valid_payloads_are_accepted_and_each_break_is_refused) ... ok
+test_rule_set_of_two_components_is_refused (machine_sorter.tests.test_generator.GeneratedSchemaProperty.test_rule_set_of_two_components_is_refused) ... ok
+test_source_ref_values_are_checked (machine_sorter.tests.test_generator.GeneratedSchemaProperty.test_source_ref_values_are_checked) ... ok
+test_table_wide_rules_are_not_schema_properties (machine_sorter.tests.test_generator.GeneratedSchemaProperty.test_table_wide_rules_are_not_schema_properties)
+A duplicate key, a missing FK target, a wrong condition and a broken relation are all ... ok
+test_unknown_bundle_is_refused (machine_sorter.tests.test_generator.GeneratedSchemaProperty.test_unknown_bundle_is_refused) ... ok
+test_value_errors_carry_the_path (machine_sorter.tests.test_generator.GeneratedSchemaProperty.test_value_errors_carry_the_path) ... ok
+test_every_bundle_field_and_only_those (machine_sorter.tests.test_generator.Preservation.test_every_bundle_field_and_only_those) ... ok
+test_every_column_is_a_field_with_its_kind_and_presence (machine_sorter.tests.test_generator.Preservation.test_every_column_is_a_field_with_its_kind_and_presence) ... ok
+test_generation_errors (machine_sorter.tests.test_generator.Preservation.test_generation_errors) ... ok
+test_identity_and_types (machine_sorter.tests.test_generator.Preservation.test_identity_and_types) ... ok
+test_schemas_follow_the_rows_and_nothing_else (machine_sorter.tests.test_generator.Preservation.test_schemas_follow_the_rows_and_nothing_else) ... ok
+test_e_s10_empty_list_is_a_value (machine_sorter.tests.test_sorter.Acceptance.test_e_s10_empty_list_is_a_value) ... ok
+test_e_s11_absent_empty_and_mixed (machine_sorter.tests.test_sorter.Acceptance.test_e_s11_absent_empty_and_mixed) ... ok
+test_e_s1_fit_rows_request (machine_sorter.tests.test_sorter.Acceptance.test_e_s1_fit_rows_request) ... ok
+test_e_s2_describe_request (machine_sorter.tests.test_sorter.Acceptance.test_e_s2_describe_request) ... ok
+test_e_s3_merge_request (machine_sorter.tests.test_sorter.Acceptance.test_e_s3_merge_request) ... ok
+test_e_s4_all_key_tables (machine_sorter.tests.test_sorter.Acceptance.test_e_s4_all_key_tables) ... ok
+test_e_s5_condition (machine_sorter.tests.test_sorter.Acceptance.test_e_s5_condition) ... ok
+test_e_s6_eight_faults_eight_rejections (machine_sorter.tests.test_sorter.Acceptance.test_e_s6_eight_faults_eight_rejections) ... ok
+test_e_s8_scalar_only (machine_sorter.tests.test_sorter.Acceptance.test_e_s8_scalar_only) ... ok
+test_e_s9_whole_tuple (machine_sorter.tests.test_sorter.Acceptance.test_e_s9_whole_tuple) ... ok
+test_approved (machine_sorter.tests.test_sorter.Approval.test_approved) ... ok
+test_bytes_are_verified_before_they_are_read (machine_sorter.tests.test_sorter.Approval.test_bytes_are_verified_before_they_are_read)
+Bytes that are not the approved ones are never parsed: a wrong digest is NotApproved, ... ok
+test_non_canonical_rules_are_refused (machine_sorter.tests.test_sorter.Approval.test_non_canonical_rules_are_refused) ... ok
+test_trusted_but_failing_rules_are_not_approved (machine_sorter.tests.test_sorter.Approval.test_trusted_but_failing_rules_are_not_approved) ... ok
+test_wrong_reference_digest (machine_sorter.tests.test_sorter.Approval.test_wrong_reference_digest) ... ok
+test_wrong_rule_digest (machine_sorter.tests.test_sorter.Approval.test_wrong_rule_digest) ... ok
+test_document_is_canonical_and_decodes (machine_sorter.tests.test_sorter.Properties.test_document_is_canonical_and_decodes) ... ok
+test_placements (machine_sorter.tests.test_sorter.Properties.test_placements) ... ok
+test_rejections_csv (machine_sorter.tests.test_sorter.Properties.test_rejections_csv) ... ok
+test_shuffled_records_give_the_same_payload_and_bytes (machine_sorter.tests.test_sorter.Properties.test_shuffled_records_give_the_same_payload_and_bytes) ... ok
+test_sort_does_not_change_its_inputs (machine_sorter.tests.test_sorter.Properties.test_sort_does_not_change_its_inputs) ... ok
+test_each_case_gives_exactly_its_rejections (machine_sorter.tests.test_sorter.RejectionSites.test_each_case_gives_exactly_its_rejections) ... ok
+test_infra01_errors_are_raised_unchanged (machine_sorter.tests.test_sorter.RejectionSites.test_infra01_errors_are_raised_unchanged) ... ok
+test_positive_variants_are_accepted (machine_sorter.tests.test_sorter.RejectionSites.test_positive_variants_are_accepted) ... ok
+test_assembled_writers (machine_sorter.tests.test_sorter.Writers.test_assembled_writers) ... ok
+test_edge_writers (machine_sorter.tests.test_sorter.Writers.test_edge_writers) ... ok
+test_forged_source_refs_grant_nothing (machine_sorter.tests.test_sorter.Writers.test_forged_source_refs_grant_nothing) ... ok
+test_input_writers (machine_sorter.tests.test_sorter.Writers.test_input_writers) ... ok
+test_output_needs_the_owners_job (machine_sorter.tests.test_sorter.Writers.test_output_needs_the_owners_job) ... ok
+test_producers_are_enforced (machine_sorter.tests.test_sorter.Writers.test_producers_are_enforced)
+J-3: the writer must be a permitted producer of every table it supplies. ... ok
+test_same_program_other_job (machine_sorter.tests.test_sorter.Writers.test_same_program_other_job) ... ok
+test_s_v4 (machine_sorter.tests.test_tagger.Placement.test_s_v4) ... ok
+test_canonical_payloads_round_trip_byte_for_byte (machine_sorter.tests.test_tagger.RoundTrip.test_canonical_payloads_round_trip_byte_for_byte)
+For a payload already in canonical order, the document is byte-for-byte that of the payload. ... ok
+test_s_v2_on_example_payloads (machine_sorter.tests.test_tagger.RoundTrip.test_s_v2_on_example_payloads) ... ok
+test_s_v2_on_project01_payloads (machine_sorter.tests.test_tagger.RoundTrip.test_s_v2_on_project01_payloads) ... ok
+test_shuffled_rows_tag_identically (machine_sorter.tests.test_tagger.RoundTrip.test_shuffled_rows_tag_identically) ... ok
+test_normalize_keeps_order_inside_values (machine_sorter.tests.test_tagger.Tagging.test_normalize_keeps_order_inside_values) ... ok
+test_record_kinds (machine_sorter.tests.test_tagger.Tagging.test_record_kinds) ... ok
+test_tag_is_deterministic_and_valid (machine_sorter.tests.test_tagger.Tagging.test_tag_is_deterministic_and_valid) ... ok
+test_tag_refuses_an_invalid_payload (machine_sorter.tests.test_tagger.Tagging.test_tag_refuses_an_invalid_payload) ... ok
+test_units_and_source_refs (machine_sorter.tests.test_tagger.Tagging.test_units_and_source_refs) ... ok
+test_each_case (machine_sorter.tests.test_values.ValueRules.test_each_case) ... ok
+test_each_type_has_a_refused_case (machine_sorter.tests.test_values.ValueRules.test_each_type_has_a_refused_case) ... ok
 
 ----------------------------------------------------------------------
-Ran 37 tests in 1.826s
+Ran 113 tests in 7.323s
 
 OK

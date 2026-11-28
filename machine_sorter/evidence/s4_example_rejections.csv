@@ -1,0 +1,2 @@
+rejection_id,check,record_id,table,key,column,rule_id,expected,actual,reason
+j0001,bad-enum,d001,Row,row_id=row2,phase,TF.R.Row.phase,,C,"not one of ['A', 'B']"

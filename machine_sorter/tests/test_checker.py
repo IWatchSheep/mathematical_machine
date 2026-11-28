@@ -292,6 +292,26 @@ def _(r, ref):
     col(r, "Refinement", "a_refines_b")["is_key"] = True
 
 
+@case("K3 BOOL key column (F-13)", "p01", "K3 key-type")
+def _(r, ref):
+    set_col(r, ref, "Refinement", "pair_id", "P01.T.Refinement", column_type="BOOL")
+
+
+@case("K3 KEY key column (F-13)", "p01", "K3 key-type")
+def _(r, ref):
+    set_col(r, ref, "Refinement", "pair_id", "P01.T.Refinement", column_type="KEY")
+
+
+@case("K2 table named SourceRef (F-14)", "p01", "K2 bad-name")
+def _(r, ref):
+    rename_table(r, "JoinMeet", "SourceRef")
+
+
+@case("K2 bundle field named sources (F-14)", "p01", "K2 bad-name")
+def _(r, ref):
+    bundle(r, "JoinMeetResult", "joinmeet")["field"] = "sources"
+
+
 # ================================================================ S.K4
 def fk(r, fk_id="P01.F.Block.chain"):
     return fx.one(r, "foreign_keys", fk_id=fk_id)

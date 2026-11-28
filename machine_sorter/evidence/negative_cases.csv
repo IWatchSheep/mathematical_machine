@@ -31,6 +31,10 @@ structure,K3 key column without a ColumnRule,K3:missing-key-column,K3:missing-ke
 structure,K3 optional key column,K3:key-not-required,K3:key-not-required,K9:column-mismatch,structure + named conformity,yes
 structure,K3 LIST key column,K3:key-is-list,K3:key-is-list,K9:key-mismatch,structure + named conformity,yes
 structure,K3 is_key disagrees with key_columns,K3:is-key-mismatch,K3:is-key-mismatch,,structure + named conformity,yes
+structure,K3 BOOL key column (F-13),K3:key-type,K3:key-type,,structure + named conformity,yes
+structure,K3 KEY key column (F-13),K3:key-type,K3:key-type,,structure + named conformity,yes
+structure,K2 table named SourceRef (F-14),K2:bad-name,K2:bad-name,,structure + named conformity,yes
+structure,K2 bundle field named sources (F-14),K2:bad-name,K2:bad-name,K10:field-extra K10:field-missing,structure + named conformity,yes
 structure,K4 unknown FK presence,K4:bad-enum,K4:bad-enum,K9:fk-mismatch,structure + named conformity,yes
 structure,K4 unknown FK scope,K4:bad-enum,K4:bad-enum,K9:fk-mismatch,structure + named conformity,yes
 structure,K4 FK without columns,K4:bad-columns,K4:bad-columns,K9:fk-mismatch,structure + named conformity,yes

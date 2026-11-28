@@ -44,7 +44,10 @@ CARDINALITIES = ("exactly-one", "zero-or-one", "one-or-more", "zero-or-more")
 SCALAR_CARDINALITIES = ("exactly-one", "zero-or-one")
 TO_KINDS = ("cell", "scalar")
 TO_KEYS = ("same-key", "from-columns", "fixture-qualified")
-RESERVED_TYPE_NAMES = ("Document", "Provenance", "Producer", "InputFile", "Error")
+RESERVED_TYPE_NAMES = ("Document", "Provenance", "Producer", "InputFile", "Error", "KeyPart", "SourceRef")
+RESERVED_BUNDLE_FIELDS = ("sources",)              # every generated bundle carries its SourceRef rows here (F-14)
+KEY_COLUMN_TYPES = ("ID", "RUN", "SHA", "VER", "ENUM", "TEXT", "NAT", "POS", "INT", "RAT", "TIME", "WIDTH",
+                    "HEIGHT")                         # carried by a KeyPart: text, int or rat (F-13)
 
 _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", re.ASCII)
 _SEMVER = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", re.ASCII)
@@ -382,7 +385,7 @@ def check_k2(m, f):
     names = [("TableRule", r, "table", r["table"], "type") for r in m.p["tables"]]
     names += [("BundleRule", r, "bundle", r["bundle"], "type") for r in m.p["bundles"]]
     names += [("ColumnRule", r, "column", r["column"], "field") for r in m.p["columns"]]
-    names += [("BundleRule", r, "field", r["field"], "field") for r in m.p["bundles"]]
+    names += [("BundleRule", r, "field", r["field"], "bundle-field") for r in m.p["bundles"]]
     for table, row, column, value, kind in names:
         if kind == "type":
             ok = bool(_TYPE_NAME.fullmatch(value)) and value not in RESERVED_TYPE_NAMES
@@ -390,6 +393,8 @@ def check_k2(m, f):
         else:
             ok = bool(_FIELD_NAME.fullmatch(value)) and value != "type"
             expected = "[a-z][a-z0-9_]*, not 'type'"
+            if kind == "bundle-field" and value in RESERVED_BUNDLE_FIELDS:
+                ok, expected = False, "not the reserved field 'sources'"
         if not ok:
             f.add("K2", "bad-name", table, row, column, expected, value,
                   "the name becomes an INFRA-01 type or field name")
@@ -449,6 +454,9 @@ def check_k3(m, f):
                       col["presence"], "key columns are required")
             if col["column_type"] == "LIST":
                 f.add("K3", "key-is-list", "ColumnRule", col, "column_type", "not LIST", col["column_type"], "")
+            elif col["column_type"] not in KEY_COLUMN_TYPES:
+                f.add("K3", "key-type", "ColumnRule", col, "column_type", KEY_COLUMN_TYPES, col["column_type"],
+                      "a key column must be carried by a KeyPart (int, rat or text); KEY columns may be non-key")
         for name, col in sorted(cols.items()):
             if col["is_key"] != (name in keys):
                 f.add("K3", "is-key-mismatch", "ColumnRule", col, "is_key", name in keys,
