@@ -1,0 +1,13 @@
+component: P01 (PROJECT-01 Ordered units and partitions)
+interface_version: 1.1.0
+artifact_version: 1.1.0
+source_commit: 62f729271449b883b868a411e0e3123ce14e69ad
+parent_commit: c35056ccf0623de52e294f6e39965d902e196ac7
+commit_tree: 5901dbb216a47b3f4aaef4387ffbf07bf5a3d496
+commit_subject: Add PROJECT-01 1.1.0 source: CLI, plug-in container, packaging and backup tools
+approved_source_review_archive_sha256: 6cc9530a2d3275b2c7cfd35435d709ec74c7425202eb874aec885140ddc6b027
+source_snapshot_fingerprint: 7dc530da8d85c1c87d37f35c6ab7b8de0807989278f2158abd103d1e27313059 (34 files, committed blobs, entry included)
+entry_sha256: 6bf625e510c01c70842dd099f3f26c524123646aa368d2b257504925b6189de5
+artifact_manifest_sha256: e0436267d18a65c08d91924d8b5219e74323520669220dbc4e0eb15023bb5427
+exe_sha256: d1e197682d49b27edb53131d48538bb0b266344ca98134233482d6fef07f476e
+published: no (a local commit; pushing needs the Author's separate authorization)

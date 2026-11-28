@@ -1,0 +1,8 @@
+step,check,result,detail
+1,permanent backup verified before the restore,pass,"62 artifact files, findings []"
+2,restored copy verified,pass,"62 artifact files, findings []"
+3,dist/ renamed away during the tests,pass,the original executable is not reachable
+4,15 native acceptance tests on the restored executable,pass,exit 0; Ran 15 tests in 9.975s; 15 ok
+5,restored copy verified again after the tests,pass,"62 artifact files, findings []"
+6,dist/ put back and verified,pass,findings []
+7,permanent backup verified again after the restore test,pass,"62 artifact files, findings []"

@@ -1,0 +1,22 @@
+test_a_malformed_request_is_never_executed (project01_ordered_units.tests.test_runner_store.NativeOnedir.test_a_malformed_request_is_never_executed) ... ok
+test_a_mathematically_invalid_request_is_rejected_by_the_program (project01_ordered_units.tests.test_runner_store.NativeOnedir.test_a_mathematically_invalid_request_is_rejected_by_the_program) ... ok
+test_a_request_sent_to_the_wrong_command_is_rejected (project01_ordered_units.tests.test_runner_store.NativeOnedir.test_a_request_sent_to_the_wrong_command_is_rejected) ... ok
+test_a_result_is_stored_once (project01_ordered_units.tests.test_runner_store.NativeOnedir.test_a_result_is_stored_once) ... ok
+test_an_altered_section_is_refused_on_load (project01_ordered_units.tests.test_runner_store.NativeOnedir.test_an_altered_section_is_refused_on_load) ... ok
+test_every_example_runs_ok_with_the_expected_result (project01_ordered_units.tests.test_runner_store.NativeOnedir.test_every_example_runs_ok_with_the_expected_result) ... ok
+test_request_invocation_and_provenance_agree (project01_ordered_units.tests.test_runner_store.NativeOnedir.test_request_invocation_and_provenance_agree) ... ok
+test_store_then_load_the_real_results (project01_ordered_units.tests.test_runner_store.NativeOnedir.test_store_then_load_the_real_results) ... ok
+test_the_answer_of_another_question_is_refused (project01_ordered_units.tests.test_runner_store.NativeOnedir.test_the_answer_of_another_question_is_refused)
+X-CNT's result with X-CNT-1's invocation: same program and command, another question. ... ok
+test_altered_manifest (project01_ordered_units.tests.test_runner_store.NativeOnedirTampering.test_altered_manifest) ... ok
+test_intact_artifact_runs (project01_ordered_units.tests.test_runner_store.NativeOnedirTampering.test_intact_artifact_runs) ... ok
+test_missing_file (project01_ordered_units.tests.test_runner_store.NativeOnedirTampering.test_missing_file) ... ok
+test_modified_file (project01_ordered_units.tests.test_runner_store.NativeOnedirTampering.test_modified_file) ... ok
+test_modified_library_with_the_exe_unchanged (project01_ordered_units.tests.test_runner_store.NativeOnedirTampering.test_modified_library_with_the_exe_unchanged)
+E-E.2: in a folder build a bundled library can change while the .exe stays the same. ... ok
+test_unexpected_file (project01_ordered_units.tests.test_runner_store.NativeOnedirTampering.test_unexpected_file) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 9.564s
+
+OK

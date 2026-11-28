@@ -1,0 +1,8 @@
+check,executed_by,environment,subject,result,evidence
+"build refusal checks (snapshot sorter fingerprint, container digests, pinned environment, recipe = commit)",Claude,"Windows 11, build env",final-62f7292,passed (the build ran),build_record.json
+PROJECT-01 suite on the final build (incl. 9 NativeOnedir + 6 NativeOnedirTampering),Claude,"Windows 11 native, CPython 3.15.2",build/stage/final-62f7292,"OK (skipped=10); run 118, passed 109, skip rows 10 (7 onefile not built, 2 symlink privilege, 1 library test on source launcher)",logs/run18_final_exe_project01_suite.txt
+"runner, STORE/LOAD and tampering tests on the dist copy",Claude,Windows 11 native,dist/project01/v1.1.0,"OK; run 15, passed 15",logs/run19_dist_exe_runner_store_tampering.txt
+INFRA-02 verify_artifact + no links or hard links: staged release after the tests,Claude,Windows 11,staged release after the tests,"62 files, 0 findings",logs/preserve_release.csv
+INFRA-02 verify_artifact + no links or hard links: dist/project01/v1.1.0,Claude,Windows 11,dist/project01/v1.1.0,"62 files, 0 findings",logs/preserve_release.csv
+"source review rounds 1-4: full source approval (Linux; source only, NOT the native executable)",ChatGPT,Linux CPython 3.13.5,review archive 6cc9530a,"485 executed, 468 passed, 0 failures (round 4)",ChatGPT round-4 review
+"CLI mutation check, 34 mutants",Claude,"Windows 11, CPython 3.15.2",source,34/34 caught,evidence/v1.1.0/mutation_run10.csv (in the commit)

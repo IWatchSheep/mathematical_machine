@@ -1,0 +1,139 @@
+test_python_m (project01_ordered_units.tests.test_cli.AsProcess.test_python_m) ... ok
+test_an_altered_container_is_an_internal_failure (project01_ordered_units.tests.test_cli.Container.test_an_altered_container_is_an_internal_failure) ... ok
+test_an_altered_container_is_not_approved (project01_ordered_units.tests.test_cli.Container.test_an_altered_container_is_not_approved) ... ok
+test_container_holds_only_the_production_rule_set (project01_ordered_units.tests.test_cli.Container.test_container_holds_only_the_production_rule_set)
+Test-only rule sets (routing, examples, other containers) stay in machine_sorter/tests. ... ok
+test_container_is_the_accepted_transcription (project01_ordered_units.tests.test_cli.Container.test_container_is_the_accepted_transcription)
+Byte-identical to the PROJECT-01 rule document and reference accepted in the INFRA-03 review. ... ok
+test_the_five_commands_and_their_bundles (project01_ordered_units.tests.test_cli.Container.test_the_five_commands_and_their_bundles) ... ok
+test_a_result_that_fails_sort_is_never_written (project01_ordered_units.tests.test_cli.Errors.test_a_result_that_fails_sort_is_never_written)
+A wrong computation (here: a block length of 0 is impossible, so give a wrong count row ... ok
+test_an_internal_failure_is_exit_1 (project01_ordered_units.tests.test_cli.Errors.test_an_internal_failure_is_exit_1) ... ok
+test_missing_input_file (project01_ordered_units.tests.test_cli.Errors.test_missing_input_file) ... ok
+test_p01_e1 (project01_ordered_units.tests.test_cli.Errors.test_p01_e1) ... ok
+test_p01_e2 (project01_ordered_units.tests.test_cli.Errors.test_p01_e2) ... ok
+test_p01_e2_document_level (project01_ordered_units.tests.test_cli.Errors.test_p01_e2_document_level) ... ok
+test_sort_rejections_are_reported_as_rows (project01_ordered_units.tests.test_cli.Errors.test_sort_rejections_are_reported_as_rows) ... ok
+test_usage_errors (project01_ordered_units.tests.test_cli.Errors.test_usage_errors) ... ok
+test_a_non_canonical_request_is_read (project01_ordered_units.tests.test_cli.ExpectedResults.test_a_non_canonical_request_is_read)
+A hand-written request need not be canonical; the result always is. ... ok
+test_deterministic (project01_ordered_units.tests.test_cli.ExpectedResults.test_deterministic) ... ok
+test_every_acceptance_example (project01_ordered_units.tests.test_cli.ExpectedResults.test_every_acceptance_example) ... ok
+test_every_result_passes_sort_as_an_output_section (project01_ordered_units.tests.test_cli.ExpectedResults.test_every_result_passes_sort_as_an_output_section)
+S.V2 for outputs: TAG then SORT reproduce each result exactly (what STORE will require). ... ok
+test_no_temporary_files_are_left (project01_ordered_units.tests.test_cli.ExpectedResults.test_no_temporary_files_are_left) ... ok
+test_output_document (project01_ordered_units.tests.test_cli.ExpectedResults.test_output_document)
+Canonical, schema project01.io 1.0.0, provenance P01 1.1.0 'source' with the input's SHA-256. ... ok
+test_p01_r1_locations_are_original_positions_in_every_order (project01_ordered_units.tests.test_cli.ExpectedResults.test_p01_r1_locations_are_original_positions_in_every_order)
+P01-R1: for every ordering of a request with one bad row, the location is where that row is. ... ok
+test_row_order_of_the_request_does_not_matter (project01_ordered_units.tests.test_cli.ExpectedResults.test_row_order_of_the_request_does_not_matter) ... ok
+test_v1_to_v4_describe (project01_ordered_units.tests.test_cli.VerificationConditions.test_v1_to_v4_describe) ... ok
+test_v5_refine (project01_ordered_units.tests.test_cli.VerificationConditions.test_v5_refine) ... ok
+test_v6_equal_partitions (project01_ordered_units.tests.test_cli.VerificationConditions.test_v6_equal_partitions) ... ok
+test_v7_join_meet_lattice (project01_ordered_units.tests.test_cli.VerificationConditions.test_v7_join_meet_lattice) ... ok
+test_v8_count (project01_ordered_units.tests.test_cli.VerificationConditions.test_v8_count) ... ok
+test_v8_count_at_the_limit (project01_ordered_units.tests.test_cli.VerificationConditions.test_v8_count_at_the_limit) ... ok
+test_an_existing_version_is_never_overwritten (project01_ordered_units.tests.test_packaging.Backup.test_an_existing_version_is_never_overwritten) ... ok
+test_an_index_of_another_release_is_refused (project01_ordered_units.tests.test_packaging.Backup.test_an_index_of_another_release_is_refused) ... ok
+test_backup_then_verify (project01_ordered_units.tests.test_packaging.Backup.test_backup_then_verify) ... ok
+test_both_copies_against_the_same_trusted_digests (project01_ordered_units.tests.test_packaging.Backup.test_both_copies_against_the_same_trusted_digests) ... ok
+test_damage_to_a_backup_is_found (project01_ordered_units.tests.test_packaging.Backup.test_damage_to_a_backup_is_found)
+Each damage on a fresh copy, with exactly the expected finding kinds. ... ok
+test_each_required_record_is_needed (project01_ordered_units.tests.test_packaging.Backup.test_each_required_record_is_needed) ... ok
+test_experiment_a_an_empty_record_collection_is_refused (project01_ordered_units.tests.test_packaging.Backup.test_experiment_a_an_empty_record_collection_is_refused) ... ok
+test_experiment_b_deleting_a_record_and_editing_the_local_index_is_found (project01_ordered_units.tests.test_packaging.Backup.test_experiment_b_deleting_a_record_and_editing_the_local_index_is_found) ... ok
+test_the_index_lists_every_record_with_its_category (project01_ordered_units.tests.test_packaging.Backup.test_the_index_lists_every_record_with_its_category) ... ok
+test_untrusted_or_damaged_releases_are_not_copied (project01_ordered_units.tests.test_packaging.Backup.test_untrusted_or_damaged_releases_are_not_copied) ... ok
+test_a_genuine_backup_is_independent (project01_ordered_units.tests.test_packaging.Independence.test_a_genuine_backup_is_independent) ... ok
+test_a_record_folder_replaced_by_a_junction (project01_ordered_units.tests.test_packaging.Independence.test_a_record_folder_replaced_by_a_junction) ... ok
+test_a_record_replaced_by_a_hard_link (project01_ordered_units.tests.test_packaging.Independence.test_a_record_replaced_by_a_hard_link) ... ok
+test_an_artifact_library_replaced_by_a_hard_link (project01_ordered_units.tests.test_packaging.Independence.test_an_artifact_library_replaced_by_a_hard_link)
+INFRA-02 verify_artifact accepts identical bytes; the backup check refuses the shared file. ... ok
+test_chatgpt_experiment_a_record_replaced_by_a_symbolic_link (project01_ordered_units.tests.test_packaging.Independence.test_chatgpt_experiment_a_record_replaced_by_a_symbolic_link) ... skipped 'symbolic links are not permitted for this account here: A required privilege is not held by the client'
+test_links_in_the_source_records_are_refused (project01_ordered_units.tests.test_packaging.Independence.test_links_in_the_source_records_are_refused) ... ok
+test_the_index_replaced_by_a_hard_link (project01_ordered_units.tests.test_packaging.Independence.test_the_index_replaced_by_a_hard_link) ... ok
+test_the_index_replaced_by_a_symbolic_link (project01_ordered_units.tests.test_packaging.Independence.test_the_index_replaced_by_a_symbolic_link) ... skipped 'symbolic links are not permitted for this account here: A required privilege is not held by the client'
+test_the_records_folder_replaced_by_a_junction (project01_ordered_units.tests.test_packaging.Independence.test_the_records_folder_replaced_by_a_junction) ... ok
+test_a_changed_working_tree_entry_does_not_reach_a_commit_snapshot (project01_ordered_units.tests.test_packaging.Snapshot.test_a_changed_working_tree_entry_does_not_reach_a_commit_snapshot) ... ok
+test_a_commit_build_refuses_a_changed_recipe (project01_ordered_units.tests.test_packaging.Snapshot.test_a_commit_build_refuses_a_changed_recipe) ... ok
+test_pins_are_read_from_the_requirements (project01_ordered_units.tests.test_packaging.Snapshot.test_pins_are_read_from_the_requirements) ... ok
+test_the_entry_is_part_of_the_snapshot_and_its_fingerprint (project01_ordered_units.tests.test_packaging.Snapshot.test_the_entry_is_part_of_the_snapshot_and_its_fingerprint) ... ok
+test_the_real_entry_is_the_reviewed_one (project01_ordered_units.tests.test_packaging.Snapshot.test_the_real_entry_is_the_reviewed_one) ... ok
+test_this_repository_head_gives_the_stored_bytes (project01_ordered_units.tests.test_packaging.Snapshot.test_this_repository_head_gives_the_stored_bytes)
+P01-R3: a commit snapshot holds the bytes Git stores (not archive-converted ones): the frozen ... ok
+test_bijection_cuts_compositions (project01_ordered_units.tests.test_project01.TestExhaustive.test_bijection_cuts_compositions) ... ok
+test_cut_enumeration_matches_oracle (project01_ordered_units.tests.test_project01.TestExhaustive.test_cut_enumeration_matches_oracle) ... ok
+test_equal_partitions_against_divisors (project01_ordered_units.tests.test_project01.TestExhaustive.test_equal_partitions_against_divisors) ... ok
+test_join_and_meet_by_brute_force_lattice_search (project01_ordered_units.tests.test_project01.TestExhaustive.test_join_and_meet_by_brute_force_lattice_search) ... ok
+test_partition_count (project01_ordered_units.tests.test_project01.TestExhaustive.test_partition_count) ... ok
+test_positivity_and_total_length (project01_ordered_units.tests.test_project01.TestExhaustive.test_positivity_and_total_length) ... ok
+test_prop_3_3_refinement_equals_divisibility (project01_ordered_units.tests.test_project01.TestExhaustive.test_prop_3_3_refinement_equals_divisibility) ... ok
+test_refinement_against_block_oracle (project01_ordered_units.tests.test_project01.TestExhaustive.test_refinement_against_block_oracle) ... ok
+test_round_trips (project01_ordered_units.tests.test_project01.TestExhaustive.test_round_trips) ... ok
+test_all_partitions_of_4_by_hand (project01_ordered_units.tests.test_project01.TestHandExamples.test_all_partitions_of_4_by_hand) ... ok
+test_assignment_example (project01_ordered_units.tests.test_project01.TestHandExamples.test_assignment_example) ... ok
+test_n_equals_1 (project01_ordered_units.tests.test_project01.TestHandExamples.test_n_equals_1) ... ok
+test_refinement_is_reflexive_and_by_inclusion (project01_ordered_units.tests.test_project01.TestHandExamples.test_refinement_is_reflexive_and_by_inclusion) ... ok
+test_study_union_example_4_and_3_on_12 (project01_ordered_units.tests.test_project01.TestHandExamples.test_study_union_example_4_and_3_on_12) ... ok
+test_unequal_is_valid_but_not_uniform (project01_ordered_units.tests.test_project01.TestHandExamples.test_unequal_is_valid_but_not_uniform) ... ok
+test_chain_is_immutable (project01_ordered_units.tests.test_project01.TestInvalidInput.test_chain_is_immutable) ... ok
+test_chains_with_different_n (project01_ordered_units.tests.test_project01.TestInvalidInput.test_chains_with_different_n) ... ok
+test_cut_out_of_range (project01_ordered_units.tests.test_project01.TestInvalidInput.test_cut_out_of_range) ... ok
+test_cut_wrong_types (project01_ordered_units.tests.test_project01.TestInvalidInput.test_cut_wrong_types) ... ok
+test_duplicate_cuts_rejected (project01_ordered_units.tests.test_project01.TestInvalidInput.test_duplicate_cuts_rejected) ... ok
+test_equal_partition_requires_divisor (project01_ordered_units.tests.test_project01.TestInvalidInput.test_equal_partition_requires_divisor) ... ok
+test_malformed_compositions (project01_ordered_units.tests.test_project01.TestInvalidInput.test_malformed_compositions) ... ok
+test_n_wrong_type (project01_ordered_units.tests.test_project01.TestInvalidInput.test_n_wrong_type) ... ok
+test_nonpositive_n (project01_ordered_units.tests.test_project01.TestInvalidInput.test_nonpositive_n) ... ok
+test_unordered_cuts_accepted_and_canonicalized (project01_ordered_units.tests.test_project01.TestInvalidInput.test_unordered_cuts_accepted_and_canonicalized) ... ok
+test_reference_is_well_formed (project01_ordered_units.tests.test_reliability_check.TestFingerprintFormat.test_reference_is_well_formed) ... ok
+test_rejects_malformed (project01_ordered_units.tests.test_reliability_check.TestFingerprintFormat.test_rejects_malformed) ... ok
+test_default_and_valid (project01_ordered_units.tests.test_reliability_check.TestParseRuns.test_default_and_valid) ... ok
+test_rejects_zero_negative_and_non_integers (project01_ordered_units.tests.test_reliability_check.TestParseRuns.test_rejects_zero_negative_and_non_integers) ... ok
+test_a_malformed_request_is_never_executed (project01_ordered_units.tests.test_runner_store.NativeOnedir.test_a_malformed_request_is_never_executed) ... ok
+test_a_mathematically_invalid_request_is_rejected_by_the_program (project01_ordered_units.tests.test_runner_store.NativeOnedir.test_a_mathematically_invalid_request_is_rejected_by_the_program) ... ok
+test_a_request_sent_to_the_wrong_command_is_rejected (project01_ordered_units.tests.test_runner_store.NativeOnedir.test_a_request_sent_to_the_wrong_command_is_rejected) ... ok
+test_a_result_is_stored_once (project01_ordered_units.tests.test_runner_store.NativeOnedir.test_a_result_is_stored_once) ... ok
+test_an_altered_section_is_refused_on_load (project01_ordered_units.tests.test_runner_store.NativeOnedir.test_an_altered_section_is_refused_on_load) ... ok
+test_every_example_runs_ok_with_the_expected_result (project01_ordered_units.tests.test_runner_store.NativeOnedir.test_every_example_runs_ok_with_the_expected_result) ... ok
+test_request_invocation_and_provenance_agree (project01_ordered_units.tests.test_runner_store.NativeOnedir.test_request_invocation_and_provenance_agree) ... ok
+test_store_then_load_the_real_results (project01_ordered_units.tests.test_runner_store.NativeOnedir.test_store_then_load_the_real_results) ... ok
+test_the_answer_of_another_question_is_refused (project01_ordered_units.tests.test_runner_store.NativeOnedir.test_the_answer_of_another_question_is_refused)
+X-CNT's result with X-CNT-1's invocation: same program and command, another question. ... ok
+test_altered_manifest (project01_ordered_units.tests.test_runner_store.NativeOnedirTampering.test_altered_manifest) ... ok
+test_intact_artifact_runs (project01_ordered_units.tests.test_runner_store.NativeOnedirTampering.test_intact_artifact_runs) ... ok
+test_missing_file (project01_ordered_units.tests.test_runner_store.NativeOnedirTampering.test_missing_file) ... ok
+test_modified_file (project01_ordered_units.tests.test_runner_store.NativeOnedirTampering.test_modified_file) ... ok
+test_modified_library_with_the_exe_unchanged (project01_ordered_units.tests.test_runner_store.NativeOnedirTampering.test_modified_library_with_the_exe_unchanged)
+E-E.2: in a folder build a bundled library can change while the .exe stays the same. ... ok
+test_unexpected_file (project01_ordered_units.tests.test_runner_store.NativeOnedirTampering.test_unexpected_file) ... ok
+setUpClass (project01_ordered_units.tests.test_runner_store.NativeOnefile) ... skipped 'P01_EXE_ONEFILE is not set: no built executable to test'
+test_altered_manifest (project01_ordered_units.tests.test_runner_store.NativeOnefileTampering.test_altered_manifest) ... skipped 'P01_EXE_ONEFILE is not set: no built executable to test'
+test_intact_artifact_runs (project01_ordered_units.tests.test_runner_store.NativeOnefileTampering.test_intact_artifact_runs) ... skipped 'P01_EXE_ONEFILE is not set: no built executable to test'
+test_missing_file (project01_ordered_units.tests.test_runner_store.NativeOnefileTampering.test_missing_file) ... skipped 'P01_EXE_ONEFILE is not set: no built executable to test'
+test_modified_file (project01_ordered_units.tests.test_runner_store.NativeOnefileTampering.test_modified_file) ... skipped 'P01_EXE_ONEFILE is not set: no built executable to test'
+test_modified_library_with_the_exe_unchanged (project01_ordered_units.tests.test_runner_store.NativeOnefileTampering.test_modified_library_with_the_exe_unchanged)
+E-E.2: in a folder build a bundled library can change while the .exe stays the same. ... skipped 'P01_EXE_ONEFILE is not set: no built executable to test'
+test_unexpected_file (project01_ordered_units.tests.test_runner_store.NativeOnefileTampering.test_unexpected_file) ... skipped 'P01_EXE_ONEFILE is not set: no built executable to test'
+test_a_malformed_request_is_never_executed (project01_ordered_units.tests.test_runner_store.SourceLauncher.test_a_malformed_request_is_never_executed) ... ok
+test_a_mathematically_invalid_request_is_rejected_by_the_program (project01_ordered_units.tests.test_runner_store.SourceLauncher.test_a_mathematically_invalid_request_is_rejected_by_the_program) ... ok
+test_a_request_sent_to_the_wrong_command_is_rejected (project01_ordered_units.tests.test_runner_store.SourceLauncher.test_a_request_sent_to_the_wrong_command_is_rejected) ... ok
+test_a_result_is_stored_once (project01_ordered_units.tests.test_runner_store.SourceLauncher.test_a_result_is_stored_once) ... ok
+test_an_altered_section_is_refused_on_load (project01_ordered_units.tests.test_runner_store.SourceLauncher.test_an_altered_section_is_refused_on_load) ... ok
+test_every_example_runs_ok_with_the_expected_result (project01_ordered_units.tests.test_runner_store.SourceLauncher.test_every_example_runs_ok_with_the_expected_result) ... ok
+test_request_invocation_and_provenance_agree (project01_ordered_units.tests.test_runner_store.SourceLauncher.test_request_invocation_and_provenance_agree) ... ok
+test_store_then_load_the_real_results (project01_ordered_units.tests.test_runner_store.SourceLauncher.test_store_then_load_the_real_results) ... ok
+test_the_answer_of_another_question_is_refused (project01_ordered_units.tests.test_runner_store.SourceLauncher.test_the_answer_of_another_question_is_refused)
+X-CNT's result with X-CNT-1's invocation: same program and command, another question. ... ok
+test_altered_manifest (project01_ordered_units.tests.test_runner_store.SourceLauncherTampering.test_altered_manifest) ... ok
+test_intact_artifact_runs (project01_ordered_units.tests.test_runner_store.SourceLauncherTampering.test_intact_artifact_runs) ... ok
+test_missing_file (project01_ordered_units.tests.test_runner_store.SourceLauncherTampering.test_missing_file) ... ok
+test_modified_file (project01_ordered_units.tests.test_runner_store.SourceLauncherTampering.test_modified_file) ... ok
+test_modified_library_with_the_exe_unchanged (project01_ordered_units.tests.test_runner_store.SourceLauncherTampering.test_modified_library_with_the_exe_unchanged)
+E-E.2: in a folder build a bundled library can change while the .exe stays the same. ... skipped 'this artifact has no separate libraries (source launcher or single file)'
+test_unexpected_file (project01_ordered_units.tests.test_runner_store.SourceLauncherTampering.test_unexpected_file) ... ok
+
+----------------------------------------------------------------------
+Ran 118 tests in 29.972s
+
+OK (skipped=10)

@@ -136,7 +136,7 @@ None. Python standard library only (CPython 3.15.2 on Windows; also run by ChatG
 
 # PROJECT-01 1.1.0 — the executable pattern (candidate, under review)
 
-**Status: CORRECTED AFTER REVIEW ROUND 1 and resubmitted. Not accepted, not committed, not backed up.** ChatGPT's round-1 decision: protected infrastructure approval retained; the production container **accepted**; **onedir accepted**; E7, E9, E10, E11 accepted; E8 revised; P01-R1 … P01-R3 required (all done, §21). Authorized by the Author on 2026-11-28 (begin PROJECT-01 1.1.0). Requirements: README §F.0 steps 4–7, §F.2.6, §G.4.3, §G.5.1; ChatGPT's assignment (INFRA-03 publication acknowledgment, §4–§8). Implemented by Claude (Opus 5.5).
+**Status (2026-11-28, current): source fully approved (review round 4) and published in `62f7292`; final executable built, evidence approved, two verified backups and a passed restore test (§24–§26); final checkpoint under review.** *History:* after review round 1 this read "corrected and resubmitted; not accepted, not committed, not backed up". ChatGPT's round-1 decision: protected infrastructure approval retained; the production container **accepted**; **onedir accepted**; E7, E9, E10, E11 accepted; E8 revised; P01-R1 … P01-R3 required (all done, §21). Authorized by the Author on 2026-11-28 (begin PROJECT-01 1.1.0). Requirements: README §F.0 steps 4–7, §F.2.6, §G.4.3, §G.5.1; ChatGPT's assignment (INFRA-03 publication acknowledgment, §4–§8). Implemented by Claude (Opus 5.5).
 
 **Not yet done, by design:** full acceptance needs (1) ChatGPT's review of this candidate, (2) the Author's commit authorization, (3) the accepted executable rebuilt from that commit and moved into `dist/` (§15), and (4) the two backups at locations the Author chooses (§16). Until then no executable is declared accepted.
 
@@ -421,3 +421,129 @@ As in §18, unittest's run count leaves out the class skipped in `setUpClass`, w
 `TEST_RESULTS.csv` counts the skipped class as one more skip row (481 pass, 14 skip). The protected fingerprints are again identical to those before 1.1.0 (`baseline_after4*.csv`). The CLI mutation check was not rerun (`cli.py` unchanged since run 10, 34/34).
 
 **Before the trusted index is designated** (ChatGPT's note): hashes establish identity and integrity, not the truth of the recorded results. So the final release's evidence records will be submitted for independent review **before** their records-index fingerprint is recorded here as trusted, and only then will the backups be made.
+
+## 24. Review round 4: full source approval, the commit, and the final executable
+
+**ChatGPT, round 4: FULL SOURCE APPROVAL** (E8, P01-R1 … P01-R4a, the CLI, the container, the committed-source snapshot mechanism, onedir packaging and the backup utility; frozen sorter approval retained). **The Author authorized** the commit and the construction of the final executable.
+
+**Note on ChatGPT's round-4 reproduction.** On Linux, `reproduce_p01_r4a.py` exited non-zero. The third case there is a *directory symbolic link* rather than a Windows junction, and with it the old tool already reported `record-missing`, whereas with a junction on Windows it reported nothing. The script expected the old tool to accept that case. The corrected tool refused all three cases on both systems. The script is evidence and is left as it was.
+
+### 24.1 The commit
+
+| Item | Value |
+|---|---|
+| commit | `62f729271449b883b868a411e0e3123ce14e69ad` (parent `c35056c…`, tree `5901dbb2…`) |
+| author | the repository's configured GitHub noreply identity |
+| files | 81: exactly the approved archive's changed and new PROJECT-01, `.gitattributes` and `.gitignore` files; the stray root `main.py` excluded |
+| bytes | the working tree equalled the approved archive `6cc9530a…b027` in all 304 indexed files. **34 staged blobs differ from the archived bytes by CRLF → LF only** (Git's `core.autocrlf` on evidence text files, the three candidate `build_record.json` files and `.gitignore`); **no `.py` file and no container file differs**. This is how the earlier components' evidence is stored too |
+| private paths | none in the staged content |
+| published | **no**, a local commit; pushing needs the Author's separate authorization |
+
+### 24.2 The final executable (a new artifact, not `cand2-onedir`)
+
+`build_exe.py --mode onedir --label final-62f7292 --source 62f729271449b883b868a411e0e3123ce14e69ad`:
+
+| Item | Value |
+|---|---|
+| source | the commit's stored blobs, each checked against its git object id |
+| source snapshot fingerprint (actual) | `7dc530da8d85c1c87d37f35c6ab7b8de0807989278f2158abd103d1e27313059` (34 files). It differs from `cand2-onedir`'s `5393a8a4…` in exactly the four files P01-R3 named (`machine_exchange/document.py`, `machine_runner/__init__.py`, `machine_runner/demo.py`, `machine_runner/runner.py`), and every snapshot file equals its committed blob |
+| entry script | `6bf625e5…9de5`, from the commit |
+| recipe | `build_exe.py` `d646089d…6764` and `requirements-build.txt` `9f068d6b…3b38`, equal at the commit and running |
+| build environment | exactly the pins (PyInstaller 6.22.3 on CPython 3.15.2) |
+| frozen sorter in the snapshot | `e24a99c1…5dd7` = frozen |
+| container in the snapshot | `cb315d04…8534`, `bbd46231…0d09` = trusted |
+| artifact | 62 files, 23 935 791 bytes |
+| **artifact manifest SHA-256** | **`e0436267d18a65c08d91924d8b5219e74323520669220dbc4e0eb15023bb5427`** |
+| `.exe` SHA-256 | `d1e197682d49b27edb53131d48538bb0b266344ca98134233482d6fef07f476e` |
+
+### 24.3 Native verification of this build (Claude, Windows 11; not independently executed)
+
+| Check | Result | Evidence |
+|---|---|---|
+| the whole PROJECT-01 suite with this build enabled | run 118, passed 109, failed 0 (skips: 7 onefile, not built; 2 symbolic links, no privilege; 1 library test on the source launcher) | `final/run18_final_exe_project01_suite.txt` |
+| of which on the native executable: 9 runner/STORE/LOAD and 6 tampering tests | 15/15 pass | same |
+| the staged release after the tests (INFRA-02 `verify_artifact`) | 62 files, 0 findings | `final/preserve_release.csv` |
+| preserved into `dist/project01/v1.1.0/` (an existing version would have been refused), then verified, with no link and no hard link | 62 files, 0 findings | same |
+| the 15 native tests again, on the `dist` copy itself; `verify_artifact` afterwards | 15/15 pass; 0 findings | `final/run19_dist_exe_runner_store_tampering.txt` |
+
+### 24.4 Evidence records and the PROPOSED trusted index (for review before designation)
+
+`final/make_release_records.py` assembled `final/records/` from its sources of truth: the commit, the build record, the committed requirements, the `dist` manifest and the logs. The seven required files are `source_commit.txt`, `build_record.json`, `build_env_packages.csv`, `requirements-build.txt`, `verification_results.csv`, `container_fingerprints.csv` and `sorter_fingerprint.csv`; the supporting files are in `logs/`. `verification_results.csv` names who executed each check, and **separates Claude's native Windows runs from ChatGPT's Linux source verification**.
+
+`backup_artifact.py index` produced `final/records_index.json` (12 records, bound to manifest `e0436267…`):
+
+    PROPOSED records-index SHA-256: 730701b3aac63b257525e767c8763b52343c1d5460d223221dcc06ad213a3a65
+
+**It is not trusted yet:** hashes establish identity and integrity, not the truth of the recorded results, so ChatGPT reviews the records first.
+
+**Dry run** (`final/run20_backup_dry_run.txt`): the real release and records, backed up into a throw-away folder under `build/` (not a backup location) with the proposed digests: `verified: true`, 62 artifact files, no findings.
+
+### 24.5 Remaining before full acceptance
+
+1. ChatGPT reviews the release records and the proposed index; the fingerprint is then designated trusted here.
+2. The local backup (the Author's documents backup folder) and the external-drive backup, each verified against `e0436267…` and the trusted index.
+3. The Author authorizes committing these final records (and any push).
+
+## 25. Final evidence review (ChatGPT): source preservation, antivirus, the new proposed index
+
+**ChatGPT's decision:** the final build evidence is consistent with the approved source. ChatGPT reconstructed the artifact manifest independently (`e0436267…` matched) and found the records index internally correct. The Windows results were reviewed but **not independently executed**. Full source approval retained. Before the fingerprint is designated trusted, the source-preservation records must be added. **The executable was not rebuilt.**
+
+**Added as supporting records** (`final/add_source_preservation.py`, `final/run22_add_source_preservation.txt`, checks in `records/logs/source_preservation_check.csv`):
+
+| Record | Check |
+|---|---|
+| `logs/source/…`: the 34 build-source files, exact bytes and relative paths (from the final build's own snapshot) | each equals its `build_record.json` hash **and** its committed blob; together they give `7dc530da…3059` |
+| `logs/recipe/build_exe.py` (the pinned `requirements-build.txt` is already a required record) | equals the recorded recipe hash `d646089d…6764` |
+| `logs/artifact_manifest.json`, the original canonical manifest | its SHA-256 is `e0436267…5427` |
+| `logs/project01_source.bundle`: a git bundle of `main`, 10 commits, the whole repository history up to the source commit (with the study, the tests and the documentation) | `git bundle verify` passed; an independent clone into a new folder has HEAD `62f72927…`, the commit's tree, `git fsck --full` exit 0, and all 34 build-source files with the recorded hashes |
+| `logs/defender_scan.txt` | an ordinary Windows Defender custom scan of `dist/project01/v1.1.0` (`-DisableRemediation` makes the scan only report; real-time protection stayed on; no exclusion made). Product 4.18.26100.4, engine 1.1.26100.4, signatures 1.463.514.0: **no threats found**. The artifact was verified again afterwards: 0 findings (`final/run23_…`). A clean scan does not establish correctness or future safety |
+
+**Failed run kept** (`final/run21_failed_bundle_clone_without_branch/`): the first attempt stopped at the bundle check. The bundle names only `main`, so a plain clone checked nothing out (`git rev-parse HEAD` exit 128). Its partial outputs were moved there unchanged, out of `records/`, and the clone now uses `-b main` (run 22).
+
+**Indexes:**
+- the earlier proposed index is kept unchanged as `final/records_index_730701b3_superseded.json`;
+- **the new PROPOSED trusted index:** `final/records_index.json`, 51 records (the 7 required, 44 supporting), bound to the unchanged manifest `e0436267…`:
+
+      PROPOSED records-index SHA-256: e5b42e216c46bb73ed148ea770332d6101663e150a8da03a0546107aba17113a
+
+- a dry run with it, into a throw-away folder under `build/`: `verified: true`, 62 artifact files, no findings (`final/run24_…`).
+
+**Second Windows computer:** none available here. Native portability beyond the development computer **has not been demonstrated**.
+
+**Trusted fingerprints kept independently** (after designation): the completion record (and publication, when the Author authorizes it), ChatGPT's review texts, and a separate copy the Author keeps.
+
+**Next:** ChatGPT reviews the new index. Then the two backups, each verified against `e0436267…` and the trusted index, and the restore test from the external copy, run on disposable restored copies only (ChatGPT §8 D).
+
+## 26. Trusted designation, the two backups and the restore test
+
+**Trusted fingerprints of PROJECT-01 1.1.0** (designated after ChatGPT's FULL EVIDENCE APPROVAL; the indexed records are not changed afterwards):
+
+| | SHA-256 |
+|---|---|
+| artifact manifest | `e0436267d18a65c08d91924d8b5219e74323520669220dbc4e0eb15023bb5427` |
+| records index (51 records) | `e5b42e216c46bb73ed148ea770332d6101663e150a8da03a0546107aba17113a` |
+
+They are kept independently of the backups and of this computer: in this record, published on GitHub with it; in ChatGPT's review texts; and in the Author's own copy.
+
+**The backups** (each made with `backup_artifact.py backup` into a new `MathematicalMachineBackups/project01/v1.1.0/`, then checked again with `verify`; the reports are in `final/backups/`, outside the trusted records, and hold no private paths):
+
+| Copy | Location (generic) | Contents | Backup | Separate verify |
+|---|---|---|---|---|
+| local | the Author's documents backup folder, outside the repository | 116 files, 25 MB: the 62-file onedir folder, the manifest, the records index, the 51 records, and the copy's verification report | verified, 0 findings | verified, 0 findings |
+| external | a dedicated USB drive (NTFS, healthy) | the same 116 files | verified, 0 findings | verified, 0 findings |
+
+**About the external drive:** the first drive offered (a TOSHIBA USB disk) reported its volume as "dirty, Full Repair Needed", so nothing was written to it. The Author then connected a different, empty and healthy USB drive, which holds the external backup. The TOSHIBA's state does not affect this backup.
+
+**Restore test from the external copy** (`final/restore_test.py`; `final/backups/restore_external1.csv`, `restore_external1_tests.txt`):
+
+| Step | Check | Result |
+|---|---|---|
+| 1 | the permanent external backup, against both trusted fingerprints | pass, 62 artifact files, 0 findings |
+| 2 | its whole version folder restored into a new disposable folder under `build/`, then verified | pass, 0 findings |
+| 3 | `dist/` renamed away for the tests, so the original executable could not be used | pass |
+| 4 | the 15 native acceptance tests (9 runner and STORE/LOAD, 6 tampering on their own disposable copies) on the **restored** executable, in a fresh process | pass, 15/15 |
+| 5 | the restored copy verified again | pass, 0 findings |
+| 6 | `dist/` put back and verified | pass, 0 findings |
+| 7 | the permanent external backup verified again | pass, 0 findings |
+
+**What remains:** ChatGPT's review of this final checkpoint. These are Claude's native Windows results; the executable has not been run on a second Windows computer.

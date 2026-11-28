@@ -3,3 +3,5 @@ project01_ordered_units/*.py text eol=lf
 project01_ordered_units/tests/*.py text eol=lf
 project01_ordered_units/packaging/*.py text eol=lf
 project01_ordered_units/container/*.json -text
+project01_ordered_units/evidence/v1.1.0/final/records/** -text
+project01_ordered_units/evidence/v1.1.0/final/records_index*.json -text
