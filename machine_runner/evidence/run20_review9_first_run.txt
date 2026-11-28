@@ -1,0 +1,26 @@
+........ss..............s......F.....F.........s.....................
+======================================================================
+FAIL: test_genuine_unchanged_row_is_accepted_and_reported (machine_runner.tests.test_review9.RowsAndColumns.test_genuine_unchanged_row_is_accepted_and_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>\PycharmProjects\mathematical_language\machine_runner\tests\test_review9.py", line 151, in test_genuine_unchanged_row_is_accepted_and_reported
+    self.assertEqual(len(rows), 25)  # every required comparison has its own row
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 23 != 25
+
+======================================================================
+FAIL: test_reports_never_contain_seals (machine_runner.tests.test_review9.RowsAndColumns.test_reports_never_contain_seals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>\PycharmProjects\mathematical_language\machine_runner\tests\test_review9.py", line 156, in test_reports_never_contain_seals
+    self.refused(self.runs["B"][1], ia)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\PycharmProjects\mathematical_language\machine_runner\tests\test_review9.py", line 42, in refused
+    self.assertEqual(self.dest.read_bytes(), b"PREVIOUS ACCEPTED RESULT")  # untouched
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'{"format":"machine-exchange","format_vers[376 chars]nt"}' != b'PREVIOUS ACCEPTED RESULT'
+
+----------------------------------------------------------------------
+Ran 69 tests in 14.659s
+
+FAILED (failures=2, skipped=4)

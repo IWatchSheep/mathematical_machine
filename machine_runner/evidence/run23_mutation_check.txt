@@ -1,0 +1,26 @@
+unmodified copy: rc=0 [OK (skipped=4)] (expected pass)
+mutant 'integrity ignores unexpected files': rc=1 [FAILED (failures=2, skipped=4)] -> CAUGHT
+mutant 'integrity compares sizes only, not hashes': rc=1 [FAILED (failures=1, skipped=4)] -> CAUGHT
+mutant 'call manifest digest not checked': rc=1 [FAILED (failures=2, skipped=4)] -> CAUGHT
+mutant 'no verification after the run': rc=1 [FAILED (failures=1, skipped=4)] -> CAUGHT
+mutant 'provenance not checked': rc=1 [FAILED (failures=2, skipped=4)] -> CAUGHT
+mutant 'one shared working directory (stale outputs possible)': rc=1 [FAILED (failures=7, errors=4, skipped=4)] -> CAUGHT
+mutant 'stale files in the working directory ignored': rc=1 [FAILED (failures=1, skipped=4)] -> CAUGHT
+mutant 'publish accepts failed runs (status not compared)': rc=1 [FAILED (failures=5, skipped=4)] -> CAUGHT
+mutant 'output after an abnormal exit is trusted': rc=1 [FAILED (failures=1, skipped=4)] -> CAUGHT
+mutant 'R1: links in the original paths not checked': rc=1 [FAILED (failures=2, skipped=4)] -> CAUGHT
+mutant 'R2: publish trusts the row without checking its seal': rc=1 [FAILED (failures=14, skipped=4)] -> CAUGHT
+mutant 'R2: output bytes not compared with the sealed row': rc=1 [FAILED (failures=1, skipped=4)] -> CAUGHT
+mutant 'R2/R9: seals never checked': rc=1 [FAILED (failures=18, skipped=4)] -> CAUGHT
+mutant 'R9: run_id column not compared': rc=1 [FAILED (failures=6, skipped=4)] -> CAUGHT
+mutant 'R9: expected invocation not checked': rc=1 [FAILED (failures=5, skipped=4)] -> CAUGHT
+mutant 'R9: runner ledger not consulted': rc=1 [FAILED (failures=2, skipped=4)] -> CAUGHT
+mutant 'R9: an invocation may run twice': rc=1 [FAILED (failures=1, skipped=4)] -> CAUGHT
+mutant 'R9: result object not compared with its row': rc=1 [FAILED (failures=3, skipped=4)] -> CAUGHT
+mutant 'R9: input bytes not checked against the invocation': rc=1 [FAILED (failures=1, skipped=4)] -> CAUGHT
+mutant 'R3: predictable temporary name': rc=1 [FAILED (errors=1, skipped=4)] -> CAUGHT
+mutant 'unreadable folders ignored': rc=1 [FAILED (failures=1, skipped=4)] -> CAUGHT
+mutant 'output file type not checked': rc=1 [FAILED (failures=1, skipped=4)] -> CAUGHT
+mutant 'zero timeout silently replaced by the default': rc=1 [FAILED (failures=3, skipped=4)] -> CAUGHT
+mutant 'record failure still reported as success (both layers removed)': rc=1 [FAILED (failures=2, skipped=4)] -> CAUGHT
+MUTATION CHECK: PASS

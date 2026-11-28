@@ -1,0 +1,2 @@
+publication REFUSED; mismatched columns: ['run_id', 'input_sha256', 'result_run_id']
+destination still holds A's answer: True

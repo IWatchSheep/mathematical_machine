@@ -1,0 +1,22 @@
+INFRA-02 demonstration: verified, isolated runs of approved programs
+
+call manifest approves 4 artifacts; its trusted digest is ba2d91e7d1afd2a7...
+  approved program, valid input              status=ok               exit=0
+      output value 13/2, provenance echo 1.0.0, own fresh folder echo-vnneshb5
+      published to accepted_result.json (sha256 31f820d810a38a6d...)
+  a program that crashes                     status=crash            exit=7
+      reason: abnormal exit code 7; any output is not trusted
+  a program that hangs (3 s timeout)         status=timeout          exit=None
+      reason: timed out after 3 s; the process was killed; output not trusted
+  a program that writes a decimal            status=invalid-output   exit=0
+      reason: output document is invalid: $.payload.value: floating-point number '0.5' is not allowed (line 1, column 88)
+      CSV problem report from the runner:
+        role,kind,line,column,path,text,message
+        rejection,float,1,88,$.payload.value,0.5,"floating-point number '0.5' is not allowed (line 1, column 88)"
+      publish refused: refusing to publish the output of a run that did not succeed
+      accepted result unchanged: True
+  the approved program after tampering       status=refused          exit=None, findings: [('modified-file', 'helper.py')]
+      reason: artifact verification failed before the run; not executed
+
+  every run left run_record.json and run_findings.csv in its own folder:
+    ['input.json', 'output.json', 'run_findings.csv', 'run_record.json']

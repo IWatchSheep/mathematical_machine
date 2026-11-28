@@ -1,0 +1,2 @@
+hybrid (A's record, B's verified output) reports ok: True
+publication ACCEPTED; destination now holds B's answer: True

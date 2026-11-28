@@ -1,0 +1,74 @@
+test_child_csv_is_kept_apart_from_runner_reports (machine_runner.tests.test_review8.AdditionalReliability.test_child_csv_is_kept_apart_from_runner_reports) ... ok
+test_hash_error_is_a_finding (machine_runner.tests.test_review8.AdditionalReliability.test_hash_error_is_a_finding) ... ok
+test_ordinary_runner_error_is_recorded_not_raised (machine_runner.tests.test_review8.AdditionalReliability.test_ordinary_runner_error_is_recorded_not_raised) ... ok
+test_output_must_be_a_regular_file (machine_runner.tests.test_review8.AdditionalReliability.test_output_must_be_a_regular_file) ... ok
+test_record_failure_is_never_publishable (machine_runner.tests.test_review8.AdditionalReliability.test_record_failure_is_never_publishable) ... ok
+test_timeout_values (machine_runner.tests.test_review8.AdditionalReliability.test_timeout_values) ... ok
+test_unreadable_folder_is_a_finding (machine_runner.tests.test_review8.AdditionalReliability.test_unreadable_folder_is_a_finding) ... ok
+test_artifact_folder_replaced_by_a_junction (machine_runner.tests.test_review8.R1LinkedPaths.test_artifact_folder_replaced_by_a_junction) ... ok
+test_artifact_folder_replaced_by_a_symbolic_link (machine_runner.tests.test_review8.R1LinkedPaths.test_artifact_folder_replaced_by_a_symbolic_link) ... skipped 'this account cannot create symbolic links'
+test_artifact_manifest_replaced_by_a_symbolic_link (machine_runner.tests.test_review8.R1LinkedPaths.test_artifact_manifest_replaced_by_a_symbolic_link) ... skipped 'this account cannot create symbolic links'
+test_find_link_on_plain_paths (machine_runner.tests.test_review8.R1LinkedPaths.test_find_link_on_plain_paths) ... ok
+test_intermediate_folder_is_a_junction (machine_runner.tests.test_review8.R1LinkedPaths.test_intermediate_folder_is_a_junction) ... ok
+test_junction_inside_the_artifact (machine_runner.tests.test_review8.R1LinkedPaths.test_junction_inside_the_artifact) ... ok
+test_a_failed_run_carries_no_verified_output (machine_runner.tests.test_review8.R2VerifiedIdentity.test_a_failed_run_carries_no_verified_output) ... ok
+test_bytes_forced_into_a_verified_output (machine_runner.tests.test_review8.R2VerifiedIdentity.test_bytes_forced_into_a_verified_output) ... ok
+test_forged_verified_output (machine_runner.tests.test_review8.R2VerifiedIdentity.test_forged_verified_output) ... ok
+test_mismatched_producer_or_document (machine_runner.tests.test_review8.R2VerifiedIdentity.test_mismatched_producer_or_document) ... ok
+test_results_cannot_be_assigned (machine_runner.tests.test_review8.R2VerifiedIdentity.test_results_cannot_be_assigned) ... ok
+test_status_layer_alone (machine_runner.tests.test_review8.R2VerifiedIdentity.test_status_layer_alone) ... ok
+test_status_relabelled_as_ok (machine_runner.tests.test_review8.R2VerifiedIdentity.test_status_relabelled_as_ok) ... ok
+test_verified_output_of_another_runner_is_refused (machine_runner.tests.test_review8.R2VerifiedIdentity.test_verified_output_of_another_runner_is_refused) ... ok
+test_destination_that_is_a_folder (machine_runner.tests.test_review8.R3TemporaryFiles.test_destination_that_is_a_folder) ... ok
+test_failure_before_replacement_keeps_the_destination (machine_runner.tests.test_review8.R3TemporaryFiles.test_failure_before_replacement_keeps_the_destination) ... ok
+test_predictable_temporary_name_is_not_used (machine_runner.tests.test_review8.R3TemporaryFiles.test_predictable_temporary_name_is_not_used) ... ok
+test_symbolic_link_at_the_old_temporary_name (machine_runner.tests.test_review8.R3TemporaryFiles.test_symbolic_link_at_the_old_temporary_name) ... skipped 'this account cannot create symbolic links'
+test_an_invocation_runs_at_most_once_with_its_own_input (machine_runner.tests.test_review9.RowsAndColumns.test_an_invocation_runs_at_most_once_with_its_own_input) ... ok
+test_another_runners_result_is_not_in_this_runners_record (machine_runner.tests.test_review9.RowsAndColumns.test_another_runners_result_is_not_in_this_runners_record) ... ok
+test_comparison_matrix (machine_runner.tests.test_review9.RowsAndColumns.test_comparison_matrix) ... ok
+test_each_single_column_alteration_is_refused (machine_runner.tests.test_review9.RowsAndColumns.test_each_single_column_alteration_is_refused) ... ok
+test_entire_row_substitution (machine_runner.tests.test_review9.RowsAndColumns.test_entire_row_substitution) ... ok
+test_every_invocation_has_its_own_row (machine_runner.tests.test_review9.RowsAndColumns.test_every_invocation_has_its_own_row) ... ok
+test_genuine_unchanged_row_is_accepted_and_reported (machine_runner.tests.test_review9.RowsAndColumns.test_genuine_unchanged_row_is_accepted_and_reported) ... ok
+test_identical_inputs_differ_only_by_run_id (machine_runner.tests.test_review9.RowsAndColumns.test_identical_inputs_differ_only_by_run_id) ... ok
+test_incorrect_seal_bytes_and_status (machine_runner.tests.test_review9.RowsAndColumns.test_incorrect_seal_bytes_and_status) ... ok
+test_missing_or_incorrect_publication_identity (machine_runner.tests.test_review9.RowsAndColumns.test_missing_or_incorrect_publication_identity) ... ok
+test_multiple_column_alterations_are_refused (machine_runner.tests.test_review9.RowsAndColumns.test_multiple_column_alterations_are_refused) ... ok
+test_recording_failure_produces_no_publishable_row (machine_runner.tests.test_review9.RowsAndColumns.test_recording_failure_produces_no_publishable_row) ... ok
+test_reports_never_contain_seals (machine_runner.tests.test_review9.RowsAndColumns.test_reports_never_contain_seals) ... ok
+test_reviewers_swap_same_component_different_input (machine_runner.tests.test_review9.RowsAndColumns.test_reviewers_swap_same_component_different_input) ... ok
+test_artifact_manifest_lists_every_file_and_round_trips (machine_runner.tests.test_runner.Stage1Manifests.test_artifact_manifest_lists_every_file_and_round_trips) ... ok
+test_artifact_manifest_rules (machine_runner.tests.test_runner.Stage1Manifests.test_artifact_manifest_rules) ... ok
+test_call_manifest_needs_the_trusted_digest (machine_runner.tests.test_runner.Stage1Manifests.test_call_manifest_needs_the_trusted_digest) ... ok
+test_call_manifest_rules (machine_runner.tests.test_runner.Stage1Manifests.test_call_manifest_rules) ... ok
+test_manifest_is_not_inside_its_artifact (machine_runner.tests.test_runner.Stage1Manifests.test_manifest_is_not_inside_its_artifact) ... ok
+test_safe_relative_paths (machine_runner.tests.test_runner.Stage1Manifests.test_safe_relative_paths) ... ok
+test_digest_matching_but_invalid_manifest (machine_runner.tests.test_runner.Stage2Integrity.test_digest_matching_but_invalid_manifest) ... ok
+test_intact (machine_runner.tests.test_runner.Stage2Integrity.test_intact) ... ok
+test_links_are_refused (machine_runner.tests.test_runner.Stage2Integrity.test_links_are_refused) ... skipped 'this account cannot create symbolic links'
+test_manifest_digest_identity_and_folder (machine_runner.tests.test_runner.Stage2Integrity.test_manifest_digest_identity_and_folder) ... ok
+test_missing_dependency_and_unexpected_files (machine_runner.tests.test_runner.Stage2Integrity.test_missing_dependency_and_unexpected_files) ... ok
+test_modified_same_size_and_different_size (machine_runner.tests.test_runner.Stage2Integrity.test_modified_same_size_and_different_size) ... ok
+test_crash_and_abnormal_exit (machine_runner.tests.test_runner.Stage3to5Processes.test_crash_and_abnormal_exit) ... ok
+test_fresh_working_directory_every_run (machine_runner.tests.test_runner.Stage3to5Processes.test_fresh_working_directory_every_run) ... ok
+test_missing_entry_program (machine_runner.tests.test_runner.Stage3to5Processes.test_missing_entry_program) ... ok
+test_no_bytecode_written_into_the_artifact (machine_runner.tests.test_runner.Stage3to5Processes.test_no_bytecode_written_into_the_artifact) ... ok
+test_ok_run_in_separate_process (machine_runner.tests.test_runner.Stage3to5Processes.test_ok_run_in_separate_process) ... ok
+test_program_that_modifies_its_artifact (machine_runner.tests.test_runner.Stage3to5Processes.test_program_that_modifies_its_artifact) ... ok
+test_stale_output_file_present_is_refused (machine_runner.tests.test_runner.Stage3to5Processes.test_stale_output_file_present_is_refused) ... ok
+test_stale_output_is_never_read (machine_runner.tests.test_runner.Stage3to5Processes.test_stale_output_is_never_read) ... ok
+test_timeout_kills_the_process (machine_runner.tests.test_runner.Stage3to5Processes.test_timeout_kills_the_process) ... ok
+test_exit_2_and_exit_1 (machine_runner.tests.test_runner.Stage6OutputValidation.test_exit_2_and_exit_1) ... ok
+test_float_output_gets_a_problem_report (machine_runner.tests.test_runner.Stage6OutputValidation.test_float_output_gets_a_problem_report) ... ok
+test_invalid_input_is_not_sent (machine_runner.tests.test_runner.Stage6OutputValidation.test_invalid_input_is_not_sent) ... ok
+test_invalid_outputs (machine_runner.tests.test_runner.Stage6OutputValidation.test_invalid_outputs) ... ok
+test_ok_record_has_output_hash (machine_runner.tests.test_runner.Stage7Reporting.test_ok_record_has_output_hash) ... ok
+test_run_record_and_findings_csv (machine_runner.tests.test_runner.Stage7Reporting.test_run_record_and_findings_csv) ... ok
+test_chained_runs_two_components (machine_runner.tests.test_runner.Stage8Acceptance.test_chained_runs_two_components) ... ok
+test_failed_run_never_overwrites_an_accepted_result (machine_runner.tests.test_runner.Stage8Acceptance.test_failed_run_never_overwrites_an_accepted_result) ... ok
+test_tampered_call_manifest_stops_everything (machine_runner.tests.test_runner.Stage8Acceptance.test_tampered_call_manifest_stops_everything) ... ok
+
+----------------------------------------------------------------------
+Ran 69 tests in 13.389s
+
+OK (skipped=4)

@@ -1,0 +1,23 @@
+........s...E................
+======================================================================
+ERROR: test_crash_and_abnormal_exit (machine_runner.tests.test_runner.Stage3to5Processes.test_crash_and_abnormal_exit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\machine_runner\tests\test_runner.py", line 197, in test_crash_and_abnormal_exit
+    exit3, _ = self.run_echo("exit3")
+               ~~~~~~~~~~~~~^^^^^^^^^
+  File "<repo>\machine_runner\tests\test_runner.py", line 32, in run_echo
+    approved = approved or make_artifact(self.root, behaviour)
+                           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\machine_runner\tests\fixtures.py", line 115, in make_artifact
+    folder.mkdir(parents=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Program Files\Python315\Lib\pathlib\__init__.py", line 1210, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [WinError 183] Cannot create a file when that file already exists: '<home>\\AppData\\Local\\Temp\\tmpj4_j1uf9\\dist\\echo\\v1.0.0\\echo_v1.0.0'
+
+----------------------------------------------------------------------
+Ran 29 tests in 4.968s
+
+FAILED (errors=1, skipped=1)

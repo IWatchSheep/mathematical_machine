@@ -1,0 +1,3 @@
+R1 artifact folder replaced by a junction -> findings []
+R2 changed output_bytes after success -> published: b'not json at all'
+R3 unrelated 'accepted.json.tmp' after publishing -> GONE (consumed by the publish)

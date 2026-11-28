@@ -103,6 +103,28 @@ class TestArchiveTool(unittest.TestCase):
                 for value in row:
                     self.assertNotIn(value[:1], ("=", "+", "-", "@"), row)
 
+    def test_extra_file_is_archived_and_indexed(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = pathlib.Path(d)
+            make_component(root, """
+                import unittest
+                class T(unittest.TestCase):
+                    def test_ok(self): pass
+                """)
+            (root / "PLAN.md").write_text("a reviewed planning document")
+            result = subprocess.run([sys.executable, str(TOOL), "fakecomp", "--extra", "PLAN.md"],
+                                    cwd=root, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            index, _, entries = tables(root)
+            row = [r for r in index if r["path"] == "PLAN.md"][0]
+            self.assertEqual(row["sha256"], hashlib.sha256(entries["PLAN.md"]).hexdigest())
+            self.assertEqual(row["component"], "(root)")
+            for bad in (["--extra"], ["--extra", "missing.md"], ["--extra", "../outside.md"]):
+                with self.subTest(args=bad):
+                    r = subprocess.run([sys.executable, str(TOOL), "fakecomp", *bad], cwd=root,
+                                       capture_output=True, text=True)
+                    self.assertNotEqual(r.returncode, 0)
+
     def test_changes_between_archives(self):
         with tempfile.TemporaryDirectory() as d:
             root = pathlib.Path(d)

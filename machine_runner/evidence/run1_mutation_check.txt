@@ -1,0 +1,10 @@
+unmodified copy: rc=0 [OK (skipped=1)] (expected pass)
+mutant 'integrity ignores unexpected files': rc=1 [FAILED (failures=2, skipped=1)] -> CAUGHT
+mutant 'integrity compares sizes only, not hashes': rc=1 [FAILED (failures=1, skipped=1)] -> CAUGHT
+mutant 'call manifest digest not checked': rc=1 [FAILED (failures=2, skipped=1)] -> CAUGHT
+mutant 'no verification after the run': rc=1 [FAILED (failures=1, skipped=1)] -> CAUGHT
+mutant 'provenance not checked': rc=1 [FAILED (failures=2, skipped=1)] -> CAUGHT
+mutant 'one shared working directory (stale outputs possible)': rc=1 [FAILED (errors=4, skipped=1)] -> CAUGHT
+mutant 'publish_result accepts failed runs': rc=1 [FAILED (failures=1, skipped=1)] -> CAUGHT
+mutant 'output after an abnormal exit is trusted': rc=1 [FAILED (failures=1, skipped=1)] -> CAUGHT
+MUTATION CHECK: PASS

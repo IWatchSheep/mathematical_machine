@@ -21,7 +21,7 @@ spreadsheet program). The script exits 1 if any test fails; the archive is
 still built so the failure can be reviewed.
 
 Run from the repository root:
-    python tools/make_review_archive.py machine_exchange project01_ordered_units tools
+    python tools/make_review_archive.py machine_exchange project01_ordered_units tools [--extra FILE ...]
 """
 
 import csv
@@ -56,7 +56,7 @@ def kind_of(path):
     return "other"
 
 
-def list_files(components):
+def list_files(components, extras=()):
     files = []
     for comp in components:
         root = pathlib.Path(comp)
@@ -64,6 +64,12 @@ def list_files(components):
             sys.exit(f"error: {comp} is not a package folder")
         files += sorted(p for p in root.rglob("*") if p.is_file() and "__pycache__" not in p.parts)
     files += [pathlib.Path(p) for p in EXTRA_FILES if pathlib.Path(p).is_file()]
+    for extra in extras:  # --extra FILE: a single reviewed document outside the packages
+        path = pathlib.Path(extra)
+        if path.is_absolute() or ".." in path.parts or not path.is_file():
+            sys.exit(f"error: --extra {extra!r} must be an existing file given relative to the repository")
+        if path not in files:
+            files.append(path)
     return files
 
 
@@ -139,11 +145,27 @@ def to_csv(header, rows):
     return buf.getvalue().encode("utf-8")
 
 
-def main(components):
+def parse_args(argv):
+    """<component> ... [--extra FILE ...]: components are package folders; extras are files."""
+    components, extras, i = [], [], 0
+    while i < len(argv):
+        if argv[i] == "--extra":
+            if i + 1 >= len(argv):
+                sys.exit("error: --extra needs a file name")
+            extras.append(argv[i + 1])
+            i += 2
+        else:
+            components.append(argv[i])
+            i += 1
+    return components, extras
+
+
+def main(argv):
+    components, extras = parse_args(argv)
     if not components:
-        sys.exit("usage: python tools/make_review_archive.py <component> [<component> ...]")
+        sys.exit("usage: python tools/make_review_archive.py <component> [<component> ...] [--extra FILE ...]")
     sys.path.insert(0, ".")
-    before_tests = digest_map(list_files(components))
+    before_tests = digest_map(list_files(components, extras))
     previous = previous_index()
 
     # 1. tests first
@@ -154,7 +176,7 @@ def main(components):
         all_ok = all_ok and ok
 
     # 2. one snapshot of the exact bytes to archive
-    snapshot = {f.as_posix(): f.read_bytes() for f in list_files(components)}
+    snapshot = {f.as_posix(): f.read_bytes() for f in list_files(components, extras)}
 
     # 3. index from the snapshot
     index_rows = []

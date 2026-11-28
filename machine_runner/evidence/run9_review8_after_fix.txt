@@ -1,0 +1,3 @@
+R1 artifact folder replaced by a junction -> findings [('linked-path', 'dist/echo/v1.0.0/echo_v1.0.0')]
+R2 changing output_bytes after success -> refused at assignment: FrozenInstanceError
+R3 unrelated 'accepted.json.tmp' after publishing -> still present

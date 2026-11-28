@@ -1,0 +1,19 @@
+unmodified copy: rc=0 [OK (skipped=4)] (expected pass)
+mutant 'integrity ignores unexpected files': rc=1 [FAILED (failures=2, skipped=4)] -> CAUGHT
+mutant 'integrity compares sizes only, not hashes': rc=1 [FAILED (failures=1, skipped=4)] -> CAUGHT
+mutant 'call manifest digest not checked': rc=1 [FAILED (failures=2, skipped=4)] -> CAUGHT
+mutant 'no verification after the run': rc=1 [FAILED (failures=1, skipped=4)] -> CAUGHT
+mutant 'provenance not checked': rc=1 [FAILED (failures=2, skipped=4)] -> CAUGHT
+mutant 'one shared working directory (stale outputs possible)': rc=1 [FAILED (failures=5, skipped=4)] -> CAUGHT
+mutant 'stale files in the working directory ignored': rc=1 [FAILED (failures=1, skipped=4)] -> CAUGHT
+mutant 'publish_result accepts failed runs': rc=0 [OK (skipped=4)] -> NOT CAUGHT
+mutant 'output after an abnormal exit is trusted': rc=1 [FAILED (failures=1, skipped=4)] -> CAUGHT
+mutant 'R1: links in the original paths not checked': rc=1 [FAILED (failures=2, skipped=4)] -> CAUGHT
+mutant 'R2: publish trusts the status, not the verified bytes': rc=1 [FAILED (failures=1, errors=1, skipped=4)] -> CAUGHT
+mutant 'R2: seal not checked': rc=1 [FAILED (failures=1, skipped=4)] -> CAUGHT
+mutant 'R3: predictable temporary name': rc=1 [FAILED (errors=1, skipped=4)] -> CAUGHT
+mutant 'unreadable folders ignored': rc=1 [FAILED (failures=1, skipped=4)] -> CAUGHT
+mutant 'output file type not checked': rc=1 [FAILED (failures=1, skipped=4)] -> CAUGHT
+mutant 'zero timeout silently replaced by the default': rc=1 [FAILED (failures=3, skipped=4)] -> CAUGHT
+mutant 'record failure still reported as success': rc=1 [FAILED (failures=1, skipped=4)] -> CAUGHT
+MUTATION CHECK: FAIL
