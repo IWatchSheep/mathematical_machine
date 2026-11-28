@@ -1,0 +1,16 @@
+interpreter: python.exe  (virtual environment: True)
+python:      3.15.2  (CPython)
+platform:    Windows-11-10.0.26300-SP0
+runs:        5
+reference:   f62d9083be9d3d64626b3e42b57dda72587d4dfada3771ca0d71a930b1c3099d
+
+run 1: tests rc=0 [Ran 83 tests in 13.355s / OK (skipped=15)]  fingerprint well-formed, matches reference
+run 2: tests rc=0 [Ran 83 tests in 13.408s / OK (skipped=15)]  fingerprint well-formed, matches reference
+run 3: tests rc=0 [Ran 83 tests in 13.441s / OK (skipped=15)]  fingerprint well-formed, matches reference
+run 4: tests rc=0 [Ran 83 tests in 13.546s / OK (skipped=15)]  fingerprint well-formed, matches reference
+run 5: tests rc=0 [Ran 83 tests in 13.574s / OK (skipped=15)]  fingerprint well-formed, matches reference
+
+all fingerprints well-formed SHA-256: True
+all fingerprints match reference:     True
+identical across 5 runs:         True
+RELIABILITY CHECK: PASS (5 consistent runs, matching reference)

@@ -1,0 +1,31 @@
+ssssssssssss.EE...........
+======================================================================
+ERROR: test_a_mathematically_invalid_request_is_rejected_by_the_program (project01_ordered_units.tests.test_runner_store.SourceLauncher.test_a_mathematically_invalid_request_is_rejected_by_the_program)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_runner_store.py", line 126, in test_a_mathematically_invalid_request_is_rejected_by_the_program
+    err = decode_document(result.error, ERROR_REGISTRY).payload
+          ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\machine_exchange\document.py", line 136, in decode_document
+    obj = loads_strict(data)
+  File "<repo>\machine_exchange\codec.py", line 182, in loads_strict
+    raise TypeError(f"expected bytes, got {type(data).__name__}")
+TypeError: expected bytes, got dict
+
+======================================================================
+ERROR: test_a_request_sent_to_the_wrong_command_is_rejected (project01_ordered_units.tests.test_runner_store.SourceLauncher.test_a_request_sent_to_the_wrong_command_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_runner_store.py", line 115, in test_a_request_sent_to_the_wrong_command_is_rejected
+    self.assertEqual(decode_document(result.error, ERROR_REGISTRY).payload["location"], "$.payload.type")
+                     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\machine_exchange\document.py", line 136, in decode_document
+    obj = loads_strict(data)
+  File "<repo>\machine_exchange\codec.py", line 182, in loads_strict
+    raise TypeError(f"expected bytes, got {type(data).__name__}")
+TypeError: expected bytes, got dict
+
+----------------------------------------------------------------------
+Ran 24 tests in 3.034s
+
+FAILED (errors=2, skipped=12)

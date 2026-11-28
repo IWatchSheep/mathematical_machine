@@ -1,0 +1,160 @@
+{
+ "label": "cand1-onedir",
+ "mode": "onedir",
+ "artifact_version": "1.1.0",
+ "started": "2026-11-28T13:38:06-0800",
+ "source": "uncommitted working tree (parent commit c35056ccf0623de52e294f6e39965d902e196ac7)",
+ "source_files": [
+  {
+   "path": "machine_exchange/__init__.py",
+   "sha256": "a4ed99da480eff32b9f39a99e5496d0c68750187cdf2066f1f55693adfc9cb7b"
+  },
+  {
+   "path": "machine_exchange/codec.py",
+   "sha256": "1c31d35702b13632cb346fba0e812c057af40e45e8b9c894de9779677f510ed3"
+  },
+  {
+   "path": "machine_exchange/demo.py",
+   "sha256": "b655f5a0d7f5318ad41ff0b4ef4b86c6692a3753e0b5035e6061ddee7c90480a"
+  },
+  {
+   "path": "machine_exchange/document.py",
+   "sha256": "307ff644da5cb2694632a87c5fc44c20a88f6d27ed2c03ce4a3f134b6a7cc007"
+  },
+  {
+   "path": "machine_exchange/errors.py",
+   "sha256": "cd17b0ab34a39c5cb27015eb99d3086637b92bb82c0f395f9cdcdb85f903caa0"
+  },
+  {
+   "path": "machine_exchange/locate.py",
+   "sha256": "872fdece267296e5ca3d488fe0185fd5a0ef2af5e69315fafa56839bb425ef1e"
+  },
+  {
+   "path": "machine_exchange/schema.py",
+   "sha256": "47a3bdd35300df08e7d17a12bcfb32b9b0e4e7f3578da92446e15183ad039a13"
+  },
+  {
+   "path": "machine_runner/__init__.py",
+   "sha256": "6da1b5b03aa8e653b51a24b541b70e7635e2fc98dd9eddf2c368edac81f1a4e4"
+  },
+  {
+   "path": "machine_runner/demo.py",
+   "sha256": "67fd68aaa59b370026b95bf1941eea8926b998083476e23784b5d8ade4f2d931"
+  },
+  {
+   "path": "machine_runner/errors.py",
+   "sha256": "7ad7d2bc6557faa36f4b30571a56e8aa32551d79a13aea2db68b36b4133e0862"
+  },
+  {
+   "path": "machine_runner/integrity.py",
+   "sha256": "f9df791c39cd2206631461773ee24e43c94eef87e731cf8b54bf7d65823affa2"
+  },
+  {
+   "path": "machine_runner/manifest.py",
+   "sha256": "32b8f0d044ef1ea5d21e209db4e617057c5c2235dfa60d218f371f419b51b1d5"
+  },
+  {
+   "path": "machine_runner/paths.py",
+   "sha256": "c95fcdfb227068664d64d34530c315e9d8e4dbfefaa9b7dba3109d958ec5b036"
+  },
+  {
+   "path": "machine_runner/rows.py",
+   "sha256": "32397c9ef50ba82ce257926b619b72e049cb926354745ca46e1917a0cd7a2e19"
+  },
+  {
+   "path": "machine_runner/runner.py",
+   "sha256": "2677c211e541ebe983a51abc0009c5d42c9304faa8aa886ae7d22b7780f986f8"
+  },
+  {
+   "path": "machine_sorter/__init__.py",
+   "sha256": "468b305c755e03189f1b3c235eccdde23168666bc1a82118381fbf2b19ee8749"
+  },
+  {
+   "path": "machine_sorter/bootstrap.py",
+   "sha256": "352312ee749c3f12688343992f0c60755a301dfa18d3e70fced6784cd2790dd0"
+  },
+  {
+   "path": "machine_sorter/checker.py",
+   "sha256": "fdb2cc04f7958dd3d7d4c8df3cb5ec538c6caf576bbce15f76a6c99f027328ab"
+  },
+  {
+   "path": "machine_sorter/generator.py",
+   "sha256": "3d8355cdf58c8b60e36d8214aabb7c366d3f32c5d158e79716e0c1d7503f98f0"
+  },
+  {
+   "path": "machine_sorter/meta.py",
+   "sha256": "eaab600ef263e0e91f5e23e5cfd043043349fbba7ce34ebdb9ee83cdf83723df"
+  },
+  {
+   "path": "machine_sorter/router.py",
+   "sha256": "067e3def5ec122d069d15f9f0e3a733dcbf9b312c8147970e82ed31589d69f2a"
+  },
+  {
+   "path": "machine_sorter/sorter.py",
+   "sha256": "ab0baecd90cd003d26abed97ea0302c47f6b0928b8988be842fe4e8d1218e044"
+  },
+  {
+   "path": "machine_sorter/store.py",
+   "sha256": "1b5ac25a979b5fa274e4fe95ce9968e87aed286989f26fed00b2d7ef7a1393b1"
+  },
+  {
+   "path": "machine_sorter/tagged.py",
+   "sha256": "3624f58659e25e917b4a8e469a2fc5a15edde9ac963efc91768c3fa79616d6d8"
+  },
+  {
+   "path": "machine_sorter/tagger.py",
+   "sha256": "d2412cbe214befa86b7f302d2f4dde1a80a587b0edac41d0944c065f34a66116"
+  },
+  {
+   "path": "machine_sorter/values.py",
+   "sha256": "0b78fc7f1d2f9ed622e4a30cc1ad45ad1371a6b72101e78ecae6d7494239e9f0"
+  },
+  {
+   "path": "project01_ordered_units/__init__.py",
+   "sha256": "a6aa22374b8104b6002f31ca706ec968d8389bfa464d02040502dff3ef1d5aef"
+  },
+  {
+   "path": "project01_ordered_units/cli.py",
+   "sha256": "73bafa6393f519d918b696ac1f70defb4ded26ac45e8301fd0aac20a46c8884c"
+  },
+  {
+   "path": "project01_ordered_units/container/project01_reference.json",
+   "sha256": "bbd46231421d5900c76b0fd8934c14fbdce507d943bc4f7d1385298902560d09"
+  },
+  {
+   "path": "project01_ordered_units/container/project01_rules.json",
+   "sha256": "cb315d04107c1c6de50ef9382748583b67941f785fb302c97f8b253c674a8534"
+  },
+  {
+   "path": "project01_ordered_units/core.py",
+   "sha256": "f58f86befc0fe9a6214f9bae311d798048c5b72be384846c1d5c644990ce9c85"
+  },
+  {
+   "path": "project01_ordered_units/demo.py",
+   "sha256": "dcea7844525180a165568a459f93986bee449e87a0069fe518124535b947edfe"
+  },
+  {
+   "path": "project01_ordered_units/reliability_check.py",
+   "sha256": "7069b32d9bc55b2499ce89c5f79c60ff31e30f1aff2d86c264606d76f0669680"
+  }
+ ],
+ "source_fingerprint": "bcbff2ed269db5957aa85c39fd23e1c6d45e2940d26b2813514e8cf6df008d2c",
+ "sorter_fingerprint": "e24a99c17a65e58476238869ec17d2314a2377044de21f616882cb5c40a15dd7",
+ "container": {
+  "rules_sha256": "cb315d04107c1c6de50ef9382748583b67941f785fb302c97f8b253c674a8534",
+  "reference_sha256": "bbd46231421d5900c76b0fd8934c14fbdce507d943bc4f7d1385298902560d09"
+ },
+ "build_python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+ "pyinstaller": "6.22.3",
+ "command": "<repo>\\build\\env-pyinstaller\\Scripts\\python.exe -m PyInstaller --noconfirm --clean --onedir --console --name project01_v1.1.0 --distpath <repo>\\build\\stage\\cand1-onedir\\pyinstaller-dist --workpath <repo>\\build\\stage\\cand1-onedir\\work --specpath <repo>\\build\\stage\\cand1-onedir --paths <repo>\\build\\stage\\cand1-onedir\\src --add-data <repo>\\build\\stage\\cand1-onedir\\src\\project01_ordered_units\\container;project01_ordered_units/container <repo>\\build\\stage\\cand1-onedir\\src\\p01_exe_entry.py",
+ "build_seconds": 9.0,
+ "pyinstaller_exit": 0,
+ "artifact": {
+  "files": 62,
+  "bytes": 23934804,
+  "manifest_sha256": "377537bfef6cea461cc6cf2379442493df0abd42b46667dc5d30e98c838e9641",
+  "exe_sha256": "f2fac1b16067c457532b32f3aea4829fc1bf5e7f1d0dec5157b7e38b83fb6fb0",
+  "release_folder": "build/stage/cand1-onedir/release/project01/v1.1.0"
+ },
+ "platform": "Windows-11-10.0.26300-SP0"
+}

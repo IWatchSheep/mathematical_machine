@@ -1,0 +1,8 @@
+package,version,file,sha256,requires_python,requested
+pyinstaller,6.22.3,pyinstaller-6.22.3-py3-none-win_amd64.whl,500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b,"<3.16,>=3.8",True
+packaging,26.4,packaging-26.4-py3-none-any.whl,81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2,>=3.10,False
+pefile,2024.8.26,pefile-2024.8.26-py3-none-any.whl,76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f,>=3.6.0,False
+pyinstaller-hooks-contrib,2026.10,pyinstaller_hooks_contrib-2026.10-py3-none-any.whl,dfc3cde20a7ce6c92e803016e66eed4b7050467e2c5f886a3745d89b258c6d6d,>=3.8,False
+pywin32-ctypes,0.2.3,pywin32_ctypes-0.2.3-py3-none-any.whl,8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8,>=3.6,False
+setuptools,84.2.1,setuptools-84.2.1-py3-none-any.whl,ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2,>=3.10,False
+altgraph,0.17.5,altgraph-0.17.5-py2.py3-none-any.whl,f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597,,False

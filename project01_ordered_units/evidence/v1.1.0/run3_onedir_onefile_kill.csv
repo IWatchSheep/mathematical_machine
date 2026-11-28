@@ -1,0 +1,5 @@
+build,kill_after_s,processes_while_running,killed_exit_code,processes_surviving_kill,mei_temp_folders_left
+onedir,0.3,1,1,0,0
+onedir,0.8,1,1,0,0
+onefile,0.3,2,1,1,1
+onefile,0.8,2,1,1,1

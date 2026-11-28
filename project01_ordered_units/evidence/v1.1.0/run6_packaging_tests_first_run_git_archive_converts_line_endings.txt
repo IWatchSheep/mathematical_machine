@@ -1,0 +1,26 @@
+test_an_existing_version_is_never_overwritten (project01_ordered_units.tests.test_packaging.Backup.test_an_existing_version_is_never_overwritten) ... ok
+test_backup_then_verify (project01_ordered_units.tests.test_packaging.Backup.test_backup_then_verify) ... ok
+test_damage_to_a_backup_is_found (project01_ordered_units.tests.test_packaging.Backup.test_damage_to_a_backup_is_found) ... ok
+test_untrusted_or_damaged_releases_are_not_copied (project01_ordered_units.tests.test_packaging.Backup.test_untrusted_or_damaged_releases_are_not_copied) ... ok
+test_a_changed_working_tree_entry_does_not_reach_a_commit_snapshot (project01_ordered_units.tests.test_packaging.Snapshot.test_a_changed_working_tree_entry_does_not_reach_a_commit_snapshot) ... FAIL
+test_a_commit_build_refuses_a_changed_recipe (project01_ordered_units.tests.test_packaging.Snapshot.test_a_commit_build_refuses_a_changed_recipe) ... ok
+test_pins_are_read_from_the_requirements (project01_ordered_units.tests.test_packaging.Snapshot.test_pins_are_read_from_the_requirements) ... ok
+test_the_entry_is_part_of_the_snapshot_and_its_fingerprint (project01_ordered_units.tests.test_packaging.Snapshot.test_the_entry_is_part_of_the_snapshot_and_its_fingerprint) ... ok
+test_the_real_entry_is_the_reviewed_one (project01_ordered_units.tests.test_packaging.Snapshot.test_the_real_entry_is_the_reviewed_one) ... ok
+
+======================================================================
+FAIL: test_a_changed_working_tree_entry_does_not_reach_a_commit_snapshot (project01_ordered_units.tests.test_packaging.Snapshot.test_a_changed_working_tree_entry_does_not_reach_a_commit_snapshot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_packaging.py", line 91, in test_a_changed_working_tree_entry_does_not_reach_a_commit_snapshot
+    self.assertEqual({k: v for k, v in commit_files.items() if k != B.ENTRY_NAME},
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     {k: v for k, v in tree_files.items() if k != B.ENTRY_NAME})
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'mac[24 chars]y': 'a337cfebbcba1cbfdebb3e39fc5d068b05912fa54[323 chars]54b'} != {'mac[24 chars]y': '3f9f5df4cfbd7a193c6b9ab05369f2accdc8bfdba[323 chars]ca5'}
+Diff is 830 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.695s
+
+FAILED (failures=1)

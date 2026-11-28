@@ -1,0 +1,16 @@
+test_an_existing_version_is_never_overwritten (project01_ordered_units.tests.test_packaging.Backup.test_an_existing_version_is_never_overwritten) ... ok
+test_an_index_of_another_release_is_refused (project01_ordered_units.tests.test_packaging.Backup.test_an_index_of_another_release_is_refused) ... ok
+test_backup_then_verify (project01_ordered_units.tests.test_packaging.Backup.test_backup_then_verify) ... ok
+test_both_copies_against_the_same_trusted_digests (project01_ordered_units.tests.test_packaging.Backup.test_both_copies_against_the_same_trusted_digests) ... ok
+test_damage_to_a_backup_is_found (project01_ordered_units.tests.test_packaging.Backup.test_damage_to_a_backup_is_found)
+Each damage on a fresh copy, with exactly the expected finding kinds. ... ok
+test_each_required_record_is_needed (project01_ordered_units.tests.test_packaging.Backup.test_each_required_record_is_needed) ... ok
+test_experiment_a_an_empty_record_collection_is_refused (project01_ordered_units.tests.test_packaging.Backup.test_experiment_a_an_empty_record_collection_is_refused) ... ok
+test_experiment_b_deleting_a_record_and_editing_the_local_index_is_found (project01_ordered_units.tests.test_packaging.Backup.test_experiment_b_deleting_a_record_and_editing_the_local_index_is_found) ... ok
+test_the_index_lists_every_record_with_its_category (project01_ordered_units.tests.test_packaging.Backup.test_the_index_lists_every_record_with_its_category) ... ok
+test_untrusted_or_damaged_releases_are_not_copied (project01_ordered_units.tests.test_packaging.Backup.test_untrusted_or_damaged_releases_are_not_copied) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.854s
+
+OK

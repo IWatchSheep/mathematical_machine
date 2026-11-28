@@ -1,0 +1,36 @@
+1  E7 limit off by one  caught  FAILED (failures=1, skipped=1)  16.6
+2  E7 reported as InputError  caught  FAILED (failures=4, skipped=1)  16.6
+3  block_length always present  caught  FAILED (failures=6, errors=2, skipped=1)  14.9
+4  block starts not advanced  caught  FAILED (failures=16, skipped=1)  15.0
+5  block index from 1  caught  FAILED (failures=16, skipped=1)  14.8
+6  block_count wrong  caught  FAILED (failures=13, errors=2, skipped=1)  11.2
+7  refinement arguments swapped  caught  FAILED (failures=6, skipped=1)  12.5
+8  join computed as meet  caught  FAILED (failures=5, skipped=1)  16.2
+9  meet computed as join  caught  FAILED (failures=5, skipped=1)  16.6
+10  input chains altered in join-meet  caught  FAILED (failures=4, skipped=1)  16.4
+11  d | n test inverted  caught  FAILED (failures=5, errors=1, skipped=1)  16.3
+12  one divisor dropped  caught  FAILED (failures=4, skipped=1)  13.1
+13  K_d of the wrong d  caught  FAILED (failures=7, skipped=1)  13.1
+14  partitions counted as tau  caught  FAILED (failures=9, skipped=1)  16.0
+15  tau counted wrong  caught  FAILED (failures=9, skipped=1)  15.9
+16  pair n check removed  caught  FAILED (failures=2, skipped=1)  16.5
+17  empty describe accepted  caught  FAILED (failures=2, skipped=1)  16.5
+18  E8: both input forms accepted  caught  FAILED (failures=1, skipped=1)  16.4
+19  P01-R1: positions of the sorted payload  caught  FAILED (failures=24, skipped=1)  16.5
+20  P01-R1: generated-id location wrong  caught  FAILED (failures=2, skipped=1)  16.5
+21  generated id collision accepted  caught  FAILED (failures=2, skipped=1)  16.5
+22  composition cuts altered  caught  FAILED (failures=4, skipped=1)  14.9
+23  composition size not limited  caught  FAILED (failures=2, skipped=1)  16.5
+24  cut range not checked  caught  FAILED (failures=28, skipped=1)  16.2
+25  request bundle not checked  caught  FAILED (failures=2, skipped=1)  16.4
+26  request SORT ignored  caught  FAILED (failures=3, errors=1, skipped=1)  16.3
+27  SORT refusal is exit 1  caught  FAILED (failures=3, skipped=1)  16.4
+28  no problem report for SORT refusals  caught  FAILED (errors=4, skipped=1)  16.4
+29  result not normalized  caught  FAILED (failures=5, errors=1, skipped=1)  13.8
+30  self-check skipped  caught  FAILED (failures=1, skipped=1)  12.8
+31  provenance names another input  caught  FAILED (failures=14, errors=11, skipped=1)  16.1
+32  source runs claim an exe version  caught  FAILED (failures=1, skipped=1)  16.6
+33  usage error exit code  caught  FAILED (failures=6, skipped=1)  16.5
+34  altered container accepted  caught  FAILED (failures=1, skipped=1)  16.5
+34/34 caught
+exit=0

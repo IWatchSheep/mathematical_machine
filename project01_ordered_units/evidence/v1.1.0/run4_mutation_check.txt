@@ -1,0 +1,34 @@
+1  E7 limit off by one  caught  FAILED (failures=1, skipped=1)  14.1
+2  E7 reported as InputError  caught  FAILED (failures=2, skipped=1)  14.1
+3  block_length always present  caught  FAILED (failures=4, errors=1, skipped=1)  12.9
+4  block starts not advanced  caught  FAILED (failures=10, skipped=1)  13.2
+5  block index from 1  caught  FAILED (failures=10, skipped=1)  13.7
+6  block_count wrong  caught  FAILED (failures=9, errors=1, skipped=1)  9.4
+7  refinement arguments swapped  caught  FAILED (failures=6, skipped=1)  10.4
+8  join computed as meet  caught  FAILED (failures=4, skipped=1)  13.7
+9  meet computed as join  caught  FAILED (failures=4, skipped=1)  13.5
+10  input chains altered in join-meet  caught  FAILED (failures=3, skipped=1)  14.0
+11  d | n test inverted  caught  FAILED (failures=5, errors=1, skipped=1)  14.0
+12  one divisor dropped  caught  FAILED (failures=4, skipped=1)  10.8
+13  K_d of the wrong d  caught  FAILED (failures=7, skipped=1)  10.8
+14  partitions counted as tau  caught  FAILED (failures=9, skipped=1)  13.5
+15  tau counted wrong  caught  FAILED (failures=9, skipped=1)  13.5
+16  pair n check removed  caught  FAILED (failures=1, skipped=1)  14.1
+17  empty describe accepted  caught  FAILED (failures=1, skipped=1)  14.4
+18  chain and composition id collision accepted  caught  FAILED (failures=1, skipped=1)  14.9
+19  generated id collision accepted  caught  FAILED (failures=1, skipped=1)  14.4
+20  composition cuts altered  caught  FAILED (failures=4, skipped=1)  13.2
+21  composition size not limited  caught  FAILED (failures=1, skipped=1)  14.4
+22  cut range not checked  caught  FAILED (failures=2, skipped=1)  14.4
+23  request bundle not checked  caught  FAILED (failures=2, skipped=1)  14.8
+24  request SORT ignored  caught  FAILED (failures=3, errors=1, skipped=1)  14.5
+25  SORT refusal is exit 1  caught  FAILED (failures=3, skipped=1)  14.4
+26  no problem report for SORT refusals  caught  FAILED (errors=4, skipped=1)  14.5
+27  result not normalized  caught  FAILED (failures=5, errors=1, skipped=1)  10.4
+28  self-check skipped  caught  FAILED (failures=1, skipped=1)  11.2
+29  provenance names another input  caught  FAILED (failures=12, errors=9, skipped=1)  14.7
+30  source runs claim an exe version  caught  FAILED (failures=1, skipped=1)  15.1
+31  usage error exit code  caught  FAILED (failures=6, skipped=1)  14.3
+32  altered container accepted  caught  FAILED (failures=1, skipped=1)  14.2
+32/32 caught
+exit=0

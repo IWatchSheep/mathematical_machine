@@ -1,0 +1,5 @@
+group,files,combined_blob_sha256,equals_frozen_sorter_fingerprint,all_files_unchanged
+INFRA-03 sorter (frozen),11,e24a99c17a65e58476238869ec17d2314a2377044de21f616882cb5c40a15dd7,True,True
+PROJECT-01 accepted core and tests,7,da0c01cccc18b0adb7e3ef16aa9862e02b32f89617ac6b3a96e90b7f058e97cf,,True
+INFRA-01 machine_exchange,13,e18f15db12a93890cec41f52096daf96b2162eee96c7569bcaf8f6ef21f09a06,,True
+INFRA-02 machine_runner,16,42e6af3578fdb35862b42a1d4711622abc3f1940c835b0e93b84b319afbd518b,,True

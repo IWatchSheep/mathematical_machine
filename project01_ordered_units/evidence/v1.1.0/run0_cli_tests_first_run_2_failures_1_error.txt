@@ -1,0 +1,54 @@
+..........F.......E....F...
+======================================================================
+ERROR: test_no_temporary_files_are_left (project01_ordered_units.tests.test_cli.ExpectedResults.test_no_temporary_files_are_left)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_cli.py", line 147, in test_no_temporary_files_are_left
+    self.run_cli("count", request_bytes({"type": "CountRequest", "n": 0}), name="bad")
+                          ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\project01_ordered_units\tests\test_cli.py", line 30, in request_bytes
+    return SCHEMA.encode(payload)
+           ~~~~~~~~~~~~~^^^^^^^^^
+  File "<repo>\machine_sorter\generator.py", line 104, in encode
+    check_payload(self, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<repo>\machine_sorter\generator.py", line 263, in check_payload
+    raise SchemaError(f"{problem[0]}: {problem[1]}", f"{base}.{f.name}")
+machine_exchange.errors.SchemaError: $.payload.n: wrong-type: POS needs an integer >= 1
+
+======================================================================
+FAIL: test_p01_e2 (project01_ordered_units.tests.test_cli.Errors.test_p01_e2) [E2-unknown-field]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_cli.py", line 309, in test_p01_e2
+    self.check_refusal(*self.run_cli("count", X.raw(text), name=name), category, kind, location)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\project01_ordered_units\tests\test_cli.py", line 292, in check_refusal
+    self.assertEqual((err.payload["category"], err.payload["kind"], err.payload["location"]),
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     (category, kind, location))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('InputError', 'schema', '$.payload') != ('InputError', 'schema', '$.payload.m')
+
+First differing element 2:
+'$.payload'
+'$.payload.m'
+
+- ('InputError', 'schema', '$.payload')
++ ('InputError', 'schema', '$.payload.m')
+?                                    ++
+
+
+======================================================================
+FAIL: test_v6_equal_partitions (project01_ordered_units.tests.test_cli.VerificationConditions.test_v6_equal_partitions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project01_ordered_units\tests\test_cli.py", line 250, in test_v6_equal_partitions
+    self.assertEqual(rel[f"p{d}.{e}"], e % d == 0, (n, d, e))            # V6: K_d ⊇ K_e ⇔ d | e
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True : (2, 1, 2)
+
+----------------------------------------------------------------------
+Ran 27 tests in 6.301s
+
+FAILED (failures=2, errors=1)

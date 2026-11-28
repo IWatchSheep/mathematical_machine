@@ -1,0 +1,7 @@
+round-3 archive SHA-256 82eb2b73076b82997aa8beecfc7dc35f912aea2ffc2b3f936caa4ef0c1440028
+symlink  |  old  |  SKIPPED  |  cannot create it here: A required privilege is not held by the client
+symlink  |  new  |  SKIPPED  |  cannot create it here: A required privilege is not held by the client
+hardlink  |  old  |  verified=True  |  findings=[]
+hardlink  |  new  |  verified=False  |  findings=['record-shared']
+junction  |  old  |  verified=True  |  findings=[]
+junction  |  new  |  verified=False  |  findings=['record-link', 'record-missing']

@@ -1,0 +1,15 @@
+test_a_genuine_backup_is_independent (project01_ordered_units.tests.test_packaging.Independence.test_a_genuine_backup_is_independent) ... ok
+test_a_record_folder_replaced_by_a_junction (project01_ordered_units.tests.test_packaging.Independence.test_a_record_folder_replaced_by_a_junction) ... ok
+test_a_record_replaced_by_a_hard_link (project01_ordered_units.tests.test_packaging.Independence.test_a_record_replaced_by_a_hard_link) ... ok
+test_an_artifact_library_replaced_by_a_hard_link (project01_ordered_units.tests.test_packaging.Independence.test_an_artifact_library_replaced_by_a_hard_link)
+INFRA-02 verify_artifact accepts identical bytes; the backup check refuses the shared file. ... ok
+test_chatgpt_experiment_a_record_replaced_by_a_symbolic_link (project01_ordered_units.tests.test_packaging.Independence.test_chatgpt_experiment_a_record_replaced_by_a_symbolic_link) ... skipped 'symbolic links are not permitted for this account here: A required privilege is not held by the client'
+test_links_in_the_source_records_are_refused (project01_ordered_units.tests.test_packaging.Independence.test_links_in_the_source_records_are_refused) ... ok
+test_the_index_replaced_by_a_hard_link (project01_ordered_units.tests.test_packaging.Independence.test_the_index_replaced_by_a_hard_link) ... ok
+test_the_index_replaced_by_a_symbolic_link (project01_ordered_units.tests.test_packaging.Independence.test_the_index_replaced_by_a_symbolic_link) ... skipped 'symbolic links are not permitted for this account here: A required privilege is not held by the client'
+test_the_records_folder_replaced_by_a_junction (project01_ordered_units.tests.test_packaging.Independence.test_the_records_folder_replaced_by_a_junction) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.650s
+
+OK (skipped=2)

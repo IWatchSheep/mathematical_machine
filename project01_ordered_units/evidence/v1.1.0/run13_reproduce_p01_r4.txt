@@ -1,0 +1,6 @@
+round-2 archive SHA-256 799b370d39e64ddcf8f9548ff7973cba846873a2930f6d0625297eb070287879
+A  |  old  |  verified=True  |  findings=[]
+A  |  new  |  index refused  |  the record collection is incomplete: [('required-record-missing', 'records/source_commit.t
+A  |  new  |  backup refused  |  the records are not the trusted, complete collection ([('record-missing', 'records/build_e
+B  |  old  |  verified=True  |  findings=[]
+B  |  new  |  verified=False  |  findings=['records-index-mismatch']
