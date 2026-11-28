@@ -164,7 +164,7 @@ Record project ID; source theorem and assumptions; approved interface; implement
 
 ## E. First step
 
-PROJECT-01 is complete as version 1.0.0 (the core). Its version 1.1.0 (CLI and executable) has completed every acceptance step of §F.0 steps 4–7 and awaits the final checkpoint review. The next steps are in §F.0. The original source remains read-only. The following embedded documents are historical reference text; internal paths, old commands and historical approval instructions are not instructions to execute in this repository. Original relative links may refer to the source repository, not local files here. The embedded study is included in full so its cross-references can be resolved by searching the document titles and section numbers below.
+PROJECT-01 is complete as version 1.0.0 (the core). Its version 1.1.0 (CLI and executable) is **fully accepted and frozen** (ChatGPT's final independent acceptance, 2026-11-28). The next steps are in §F.0. The original source remains read-only. The following embedded documents are historical reference text; internal paths, old commands and historical approval instructions are not instructions to execute in this repository. Original relative links may refer to the source repository, not local files here. The embedded study is included in full so its cross-references can be resolved by searching the document titles and section numbers below.
 
 ## F. Integration master plan
 
@@ -181,7 +181,8 @@ PROJECT-01 is complete as version 1.0.0 (the core). Its version 1.1.0 (CLI and e
 5. Test both packaging forms (onedir and onefile) on PROJECT-01 (§F.2.6 E-G.3). **Done:** **onedir** accepted. The onefile build was six times slower, ran as two processes, and on a runner timeout its child process survived and left its temporary folder.
 6. Freeze, verify and back up the selected accepted artifact (§F.2.6 E-A). **Done:** built from the committed blobs of `62f7292` (PyInstaller 6.22.3, CPython 3.15.2, hash-pinned build environment) and preserved in `dist/project01/v1.1.0/`. Its artifact manifest `e0436267d18a65c08d91924d8b5219e74323520669220dbc4e0eb15023bb5427` and its evidence-records index `e5b42e216c46bb73ed148ea770332d6101663e150a8da03a0546107aba17113a` are the **trusted fingerprints** (ChatGPT's evidence approval). Two independent backups (a local folder outside the repository, and an external USB drive) each verify against both, and a restore test from the external copy passed. **Preservation procedure:** `project01_ordered_units/packaging/backup_artifact.py` (`index`, `backup`, `verify`); details in PROJECT-01's COMPLETION_RECORD §16 and §24–§26.
 7. Demonstrate safe process execution and rejection of altered artifacts (§F.2.6 E-E, E-F). **Done** on the final executable, its `dist` copy and its restored copy: INFRA-02 runs, STORE/LOAD of the real results, and refusal of altered, missing and unexpected files and of altered sections. These are Claude's native Windows runs; ChatGPT verified the source on Linux. The executable has not been run on a second Windows computer.
-8. Only then proceed to PROJECT-02, and so on through PROJECT-10 and final acceptance (§F.8). **Next, after the final checkpoint review of PROJECT-01 1.1.0.**
+**PROJECT-01 1.1.0: FULL ACCEPTANCE** (ChatGPT, 2026-11-28). The accepted executable must not be rebuilt or overwritten. Known limits: native Windows execution was performed by Claude, not independently; portability to a second Windows computer is unverified; on Windows a clone must lie in a folder whose path is shorter than about 107 characters (the longest repository path is 152); the executable and the backup mechanisms are not security sandboxes.
+8. Only then proceed to PROJECT-02, and so on through PROJECT-10 and final acceptance (§F.8). **Next: PROJECT-02, authorized by the Author (2026-11-28).**
 
 There are still ten mathematical projects. The infrastructure is supporting engineering, not an additional project. Phase 2 (§F.10) is outside the authorized scope.
 
@@ -928,7 +929,7 @@ Order is explicit: either a `LIST⟨T⟩` column, when order is part of the valu
 | INFRA-01 | exact documents; problem reports | library | — | — | all | — | 1.0.0 / bundled | verified | **[A]** `adada2c` |
 | INFRA-02 | verified isolated runs; rows; publication | library | — | INFRA-01 | P10, tests | INFRA-01 | 1.0.0 / bundled | verified (independent Linux regression: 162 tests, 159 passed, 3 skipped) | **[A]** `a46656a` |
 | INFRA-03 | universal tagged-data sorter + rule checker (Author's proposal, §G.4.4) | library (`check`, `sort`, `tag`, `route`, `assemble`, `store`, `load`) | §G.4.4 | INFRA-01; uses INFRA-02 for routing published outputs | all executables' CLIs; P10 | INFRA-01, INFRA-02 | rule language 1.1.0; frozen code fingerprint `e24a99c1…5dd7` (§G.4.4.14) / bundled | verified (independent Linux regression: 405 tests, 402 passed, 3 skipped) | **[A]** frozen, `c35056c` |
-| PROJECT-01 | ordered units, partitions | `describe`, `equal-partitions`, `refine`, `join-meet`, `count` | §G.5.1 | — | 02, 03, 05, 06, 07, 09 | INFRA-01, INFRA-02, INFRA-03 | core 1.0.0 **[A]**; CLI 1.1.0 **[A]** `62f7292`; executable 1.1.0: every acceptance step done (built from `62f7292`; manifest `e0436267…5427`, trusted records index `e5b42e21…113a`; two verified backups; restore test passed), **final checkpoint under review** | core and CLI verified (independent Linux regression of the source: 485 tests, 468 passed, 0 failures) | core and CLI **[A]**; executable: final checkpoint under review |
+| PROJECT-01 | ordered units, partitions | `describe`, `equal-partitions`, `refine`, `join-meet`, `count` | §G.5.1 | — | 02, 03, 05, 06, 07, 09 | INFRA-01, INFRA-02, INFRA-03 | core 1.0.0 **[A]**; CLI 1.1.0 **[A]** `62f7292`; executable 1.1.0 **[A]** (built from `62f7292`; manifest `e0436267…5427`, trusted records index `e5b42e21…113a`; two verified backups; restore test passed) | core and CLI verified (independent Linux regression of the source: 485 tests, 468 passed, 0 failures) | core, CLI and executable 1.1.0 **[A]**, fully accepted and frozen |
 | PROJECT-02 | uniform fitting (Stage A) | `fit-rows`, `fit-set`, `skeleton` | §G.5.2 | 01 (BUNDLED, skeleton only) | 03, 04 | 01, INFRA-01 | 1.0.0 [P] | specified | [P] |
 | PROJECT-03 | merger, cycles (Stage B) | `merge` | §G.5.3 | 02 (BUNDLED + DATA), 01 (BUNDLED) | 04, 06, 09 | 01, 02, INFRA-01 | 1.0.0 [P] | specified | [P] |
 | PROJECT-04 | Row 1, terminal span (Stage C) | `row1` | §G.5.4 | 02 (BUNDLED + DATA), 03 (DATA) | 05, 06, 07, 09 | 01, 02, INFRA-01 | 1.0.0 [P] | specified | [P] |
@@ -1610,7 +1611,7 @@ Adding supported tables, columns, keys, relationships, conditions, commands or c
 
 ### G.5 Executables
 
-#### G.5.1 PROJECT-01 — Ordered units and partitions (core **[A]**; CLI 1.1.0 **[A]** `62f7292`; executable 1.1.0: final checkpoint under review)
+#### G.5.1 PROJECT-01 — Ordered units and partitions (core **[A]**; CLI and executable 1.1.0 **[A]**, fully accepted and frozen)
 
 **Commands**
 

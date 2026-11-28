@@ -136,7 +136,7 @@ None. Python standard library only (CPython 3.15.2 on Windows; also run by ChatG
 
 # PROJECT-01 1.1.0 — the executable pattern (candidate, under review)
 
-**Status (2026-11-28, current): source fully approved (review round 4) and published in `62f7292`; final executable built, evidence approved, two verified backups and a passed restore test (§24–§26); final checkpoint under review.** *History:* after review round 1 this read "corrected and resubmitted; not accepted, not committed, not backed up". ChatGPT's round-1 decision: protected infrastructure approval retained; the production container **accepted**; **onedir accepted**; E7, E9, E10, E11 accepted; E8 revised; P01-R1 … P01-R3 required (all done, §21). Authorized by the Author on 2026-11-28 (begin PROJECT-01 1.1.0). Requirements: README §F.0 steps 4–7, §F.2.6, §G.4.3, §G.5.1; ChatGPT's assignment (INFRA-03 publication acknowledgment, §4–§8). Implemented by Claude (Opus 5.5).
+**Status (2026-11-28, current): FULL ACCEPTANCE: PROJECT-01 1.1.0 is complete, accepted and frozen (§27).** *History:* after review round 1 this read "corrected and resubmitted; not accepted, not committed, not backed up". ChatGPT's round-1 decision: protected infrastructure approval retained; the production container **accepted**; **onedir accepted**; E7, E9, E10, E11 accepted; E8 revised; P01-R1 … P01-R3 required (all done, §21). Authorized by the Author on 2026-11-28 (begin PROJECT-01 1.1.0). Requirements: README §F.0 steps 4–7, §F.2.6, §G.4.3, §G.5.1; ChatGPT's assignment (INFRA-03 publication acknowledgment, §4–§8). Implemented by Claude (Opus 5.5).
 
 **Not yet done, by design:** full acceptance needs (1) ChatGPT's review of this candidate, (2) the Author's commit authorization, (3) the accepted executable rebuilt from that commit and moved into `dist/` (§15), and (4) the two backups at locations the Author chooses (§16). Until then no executable is declared accepted.
 
@@ -546,4 +546,26 @@ They are kept independently of the backups and of this computer: in this record,
 | 6 | `dist/` put back and verified | pass, 0 findings |
 | 7 | the permanent external backup verified again | pass, 0 findings |
 
-**What remains:** ChatGPT's review of this final checkpoint. These are Claude's native Windows results; the executable has not been run on a second Windows computer.
+**What remained** at this point (since completed, §27): ChatGPT's review of this final checkpoint. These are Claude's native Windows results; the executable has not been run on a second Windows computer.
+
+## 27. Final independent acceptance (ChatGPT, 2026-11-28)
+
+**FULL ACCEPTANCE. PROJECT-01 1.1.0: complete, accepted and frozen.** ChatGPT verified the final checkpoint archive `945e8a60…9053` against the approved evidence archive `68524f9a…9267`:
+- the frozen sorter `e24a99c1…5dd7`, unchanged throughout 1.1.0;
+- all 51 records, against the trusted index;
+- the source recovered from the git bundle (34 files, `7dc530da…3059`);
+- both backup reports and the restore test;
+- the full Linux regression of the source: 485 executed, 468 passed, 0 failures;
+- the mathematical checks.
+
+**Accepted:** the mathematical core, the production container, the CLI, the executable construction procedure, the native Windows verification evidence, the artifact identity (`e0436267d18a65c08d91924d8b5219e74323520669220dbc4e0eb15023bb5427`), the trusted records index (`e5b42e216c46bb73ed148ea770332d6101663e150a8da03a0546107aba17113a`), the source-recovery package, both backups and the restore test.
+
+**Published:** the source in `62f7292`, the final records in `3db28b8` (parent `62f7292`), and this status in the commit that adds this section.
+
+**Known limits (retained):**
+- Native Windows execution was performed by Claude, not independently by ChatGPT.
+- Portability to a second Windows computer is unverified.
+- **Windows checkout path length:** the longest repository path is 152 characters, so a Windows clone must lie in a folder whose own path is shorter than about 107 characters (260 − 152 − 1). A clone into a deep temporary folder failed with "Filename too long"; a clone in an ordinary location verified completely.
+- The executable and the backup mechanisms are not security sandboxes.
+
+**Permanent rules:** the accepted executable is never rebuilt or overwritten; the indexed records are immutable; the frozen sorter is not modified.

@@ -1,7 +1,7 @@
 # PROJECT-01 — Interface: Ordered units and partitions
 
 **Interface version:** 1.1.0. 1.1.0 adds the command-line program and its executable (§6–§9). The Python interface of §1–§5 is unchanged from 1.0.0, and so are `core.py` and its 29 accepted tests.
-**Status:** 1.0.0 accepted (ChatGPT review, rounds 1 and 2) and published with the Author's authorization. **1.1.0: source fully approved (ChatGPT, review round 4) and published in commit `62f7292`. The executable built from it (artifact manifest `e0436267…5427`, trusted records index `e5b42e21…113a`) is preserved, backed up twice and restore-tested; its final checkpoint is under review.**
+**Status:** 1.0.0 accepted (ChatGPT review, rounds 1 and 2) and published with the Author's authorization. **1.1.0: source fully approved (ChatGPT, review round 4) and published in commit `62f7292`. The executable built from it (artifact manifest `e0436267…5427`, trusted records index `e5b42e21…113a`) is preserved, backed up twice and restore-tested. FULL ACCEPTANCE (ChatGPT's final independent review, 2026-11-28): complete, accepted and frozen.**
 **Source:** README embedded study, 05 Def. 1.1, Bijection 2.1, Bijection 3.1, Def. 3.2, Prop. 3.3; 05a P2 (order convention); 06 §§1, 8.
 **Language:** Python 3 standard library only. Integers only, with no floating point.
 
