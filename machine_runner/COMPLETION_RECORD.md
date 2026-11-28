@@ -1,7 +1,7 @@
 # INFRA-02 — Completion Record: `machine_runner`
 
 **Review decision:** **ACCEPTED: FULL APPROVAL** of `machine_runner` 1.0.0 within its documented scope (ChatGPT; see section 9b).
-**Authorized commit ID:** none. Nothing is committed; publication needs review and the Author's authorization.
+**Authorized commit ID:** `a46656adc356bcba5f885b7068c5079e98f715a1` (published with the Author's authorization, 2026-11-27). *This line was corrected by a later documentation-only commit; the published commit itself was not amended.*
 **Date:** 2026-11-27 · **Implemented by:** Claude (Opus 5.5) · **Authorized to begin by:** the Author (after INFRA-01 publication, commit `adada2c`)
 
 ## 1. Scope and source

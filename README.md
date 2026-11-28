@@ -1,6 +1,6 @@
 # Mathematical Machine
 
-**Status: approved active specification (agreed by the Author, ChatGPT and Claude, 2026-11-27).** Each further implementation stage, and every commit or push, still requires the Author's explicit authorization.
+**Status: approved active specification (agreed by the Author, ChatGPT and Claude, 2026-11-27).** Each further implementation stage, and every commit or push, still requires the Author's explicit authorization. Section G (the row-and-column architecture) is the approved baseline for all remaining work.
 
 This repository develops small, independently finished mathematical projects and then combines their verified components. It is separate from the stopped Music Project. Its reference is [the published mathematical study](https://github.com/IWatchSheep/music/tree/9a514bd102e96cff7be01a06b848f616cc34263a/mathematical_language) at `9a514bd102e96cff7be01a06b848f616cc34263a`. The previous machine checkpoint is `38301ae5b5306dbe073f68839bf7c73c7ad1b44f`. Neither reference repository nor its local changes may be modified by this project.
 
@@ -16,6 +16,7 @@ This single document contains the active specification, the original README and 
 - Separate definitions, conditional theorems, engineering decisions, analogies and untested empirical hypotheses. A passing test is not validation of music or narrative meaning. Preserve source data and report limitations.
 - Each component gets its own directory, small independent demonstration, tests, interface description and completion record. No large interface is required to finish a component. Integration consumes documented interfaces and does not rewrite completed components without an explicit reviewed change.
 - Verify with independent expected results, counterexamples, small exhaustive cases where feasible, and regression tests. Record interpreter/environment, commands, results and failures. A previously reported runtime reliability issue means unexplained crashes or inconsistent numerical results block acceptance; use independent checks and a known-reliable environment when necessary. Do not infer hardware root cause from a single failure.
+- **Permanent independent review rule.** Every new independent review archive, including documentation-only revisions, must receive archive-integrity verification and complete independent regression testing. Record the actual environment, commands, passes, failures, skips and incomplete checks. Independently verify the relevant mathematics, and compare results between reviewers. Required verification that is incomplete blocks final acceptance.
 - Before accepting a component, review the actual source and evidence, not merely its author's report. Preserve accepted checkpoints, keep failed evidence, and never stage unrelated changes. The Author explicitly authorizes every commit and push. Keep local identity configured with the GitHub noreply address, and exclude private paths, virtual environments, ZIPs and credentials from publication.
 - **Mathematical Fallback and Return Method** (proposed by the Author, permanent). When an engineering problem cannot be resolved confidently, do not keep changing code in the hope of stumbling on the right mathematics. Instead:
   1. Stop modifying the affected implementation.
@@ -172,9 +173,11 @@ PROJECT-01 is complete (version 1.0.0). The next steps are in §F.0. The origina
 ### F.0 Agreed implementation sequence
 
 1. Publish PROJECT-01 1.0.0. **Done** (commit `5a4fe40`).
-2. Consolidate this plan into the README. *(this section)*
-3. Build and independently verify the shared infrastructure, `machine_exchange/` and `machine_runner/` (§F.2.6 E-G.1).
-4. Add PROJECT-01's CLI and executable as version 1.1.0, with `core.py` and its accepted tests unchanged.
+2. Consolidate this plan into the README. **Done** (commit `015185d`).
+3. Build and independently verify the shared infrastructure, `machine_exchange/` and `machine_runner/` (§F.2.6 E-G.1). **Done:** INFRA-01 (commit `adada2c`) and INFRA-02 (commit `a46656a`).
+3a. Agree the complete row-and-column architecture (section G). **Done:** revision 9 approved.
+3b. Build INFRA-03, the universal sorter and section store, in stages S-1 … S-7 (§G.4.4.11), with independent reviews after S-2, S-5 and S-7. **Next.**
+4. Add PROJECT-01's CLI (using INFRA-03) and executable as version 1.1.0, with `core.py` and its accepted tests unchanged.
 5. Test both packaging forms (onedir and onefile) on PROJECT-01 (§F.2.6 E-G.3).
 6. Freeze, verify and back up the selected accepted artifact (§F.2.6 E-A).
 7. Demonstrate safe process execution and rejection of altered artifacts (§F.2.6 E-E, E-F).
@@ -193,7 +196,7 @@ There are still ten mathematical projects. The infrastructure is supporting engi
 | 03 Common subdivisions and cycles | 01, 02 | 2 |
 | 04 Row 1 and boundary preservation | 02, 03 | 3 |
 | 05 Polygon and staircase trajectories | 01, 04 | 4 |
-| 06 Divisibility and counting identities | 01, 05 | 5 |
+| 06 Divisibility and counting identities | 01; **03, 04 (data, AR-9)**; 05 (verification only, AR-9) | 5 |
 | 07 Main and terminal journeys | 01, 04, 05 | 5 |
 | 08 Goals, outcomes and catalogue logic | 05, 07 | 6 |
 | 09 Common mathematical representations | 01–08 | 7 |
@@ -209,7 +212,9 @@ graph LR
   P01 --> P05[05 Trajectories]
   P04 --> P05
   P01 --> P06[06 Divisibility]
-  P05 --> P06
+  P05 -.->|verify only| P06
+  P03 --> P06
+  P04 --> P06
   P01 --> P07[07 Journeys]
   P04 --> P07
   P05 --> P07
@@ -518,8 +523,8 @@ Every value below was calculated independently by hand and then checked with a s
 | Item | Value |
 |---|---|
 | Piece span | [0, 13] |
-| Row 2, Group A (phase A) | groups [0,2], [2,4]; sounds [0, 3/2], [2, 7/2] |
-| Row 3, Group B (phase B) | groups [4, 11/2], [11/2, 7], [7, 17/2], [17/2, 10]; sounds [4,5], [11/2, 13/2], [7,8], [17/2, 19/2] |
+| Row 2, Group A (phase A) | groups [0,2], [2,4]; sounds [0, 3/2], [3/2, 2], [2, 7/2], [7/2, 4] *(corrected, AR-1: each group is the span of its sounds, 02 Prop 1)* |
+| Row 3, Group B (phase B) | groups [4, 11/2], [11/2, 7], [7, 17/2], [17/2, 10]; sounds [4, 5], [5, 11/2], [11/2, 13/2], [13/2, 7], [7, 8], [8, 17/2], [17/2, 19/2], [19/2, 10] *(corrected, AR-1)* |
 | Finish line | t* = b₃ = 10 |
 | Terminal end | t_b = 13 |
 | Terminal composition | c = (2, 2, 2) |
@@ -539,7 +544,7 @@ Every value below was calculated independently by hand and then checked with a s
 
 E5, the incomplete episode, is **not** in C. It is a separate fixture: path (A, A1, M, B1), no terminal, no β.
 
-**Sound-alignment variant M′:** fixture M with Row 2's first sound changed to [0, 5/4]. G-fit, M1 and Row 1 are unchanged, because sounds are not required under G-fit. Under S-fit the Row 2 width would change.
+**Sound-alignment variant M′:** fixture M with Row 2's group 0 sounds changed to [0, 5/4], [5/4, 2] (AR-1 form). G-fit, M1 and Row 1 are unchanged, because sounds are not required under G-fit. Under S-fit the Row 2 width would change.
 
 #### F.5.2 Expected results
 
@@ -566,7 +571,7 @@ E5, the incomplete episode, is **not** in C. It is a separate fixture: path (A, 
 |---|---|---|
 | M-C1 | Row 1 columns covering [0, 13] | 26 |
 | M-C2 | Required (group) boundary indices | Row 2 {0, 4, 8}; Row 3 {8, 11, 14, 17, 20}; source coordinates unchanged |
-| M-C2s | Sound boundaries under G-fit | all `Aligned`: Row 2 {0, 3, 4, 7}; Row 3 {8, 10, 11, 13, 14, 16, 17, 19}. In this fixture alignment happens because g^S = w₁; it is not required |
+| M-C2s | Sound boundaries under G-fit | all `Aligned`: Row 2 {0, 3, 4, 7, 8}; Row 3 {8, 10, 11, 13, 14, 16, 17, 19, 20} (corrected with the AR-1 fixture). In this fixture alignment happens because g^S = w₁; it is not required |
 | M-C5 | Variant M′ | Row 2 sound end 5/4 → `NonAligned(5/4)`, since 5/4 ÷ 1/2 = 5/2. Not rounded, not a cut; Row 1 still has 26 columns |
 | M-C3 | Finish index | t* = 10 → 20 (a shared M2 line, which is a property of this constructed fixture and *not* evidence for Statement 21) |
 | M-C4 | Terminal span | [20, 26], N₁ = 6 |
@@ -767,7 +772,1646 @@ The idea: the abstract machine becomes the **engine**, and each Phase 2 project 
 | E-21 | Backup locations | one folder outside the repository, plus an off-machine copy chosen by the Author | the Author's choice; private paths are not recorded in the repository |
 
 
-## G. Embedded mathematical study
+## G. Row-and-column architecture (approved baseline)
+
+**Status: approved for staged implementation** (ChatGPT, review of architecture revision 9; the Author's direction). It is the specification that every remaining executable, every job and the universal sorter (INFRA-03) must follow. **It is a baseline, not a completed implementation:** INFRA-03 is not built yet (stages S-1 … S-7, §G.4.4.11), and PROJECT-02 … PROJECT-10 are planned.
+
+**Status markers:** **[A]** accepted and published · **[R]** implemented, accepted in review, not yet published · **[P]** planned, specified here only. **Verification states:** *specified* (in this section) · *implemented* (tests exist) · *verified* (tests pass and are independently reviewed).
+
+**Precedence:** where this section and §F differ, **this section governs**, because it is the later agreed refinement. The corrections it made to §F are applied there too: the master-example sounds (AR-1) in §F.5, the dependency edges (AR-9) in §F.1.1, and the sequence in §F.0. Within this section, `§G.x` refers to its own subsections, and references such as `06 §3` refer to the embedded study (section H).
+
+The Author's method, in brief: **describe the mathematics, the rows, the columns and their relationships; agree on them; then write code that references them.** One universal sorter, following approved rules, organizes the data of every executable into independently owned job sections, kept as separate sealed files.
+
+### G.0 How to read this document
+
+| § | Contents |
+|---|---|
+| 1 | Universal rules: table format, column types, **coordinate systems and units**, **source references**, order, absence |
+| 2 | Master executable table |
+| 3 | Dependency kinds and the dependency table (reconciled) |
+| 4 | Shared infrastructure as tables; the common command contract; **§G.4.4 the universal tagged-data sorter (INFRA-03)** |
+| 5 | PROJECT-01 … PROJECT-10: **for every command a request bundle and a result bundle**, then tables A–G |
+| 6 | Integration table: every DATA edge with complete source and destination fields |
+| 7 | The master example as tables, through all ten projects, plus the coordinate fixtures |
+| 8 | Negative fixtures and valid counterexamples: each with its request bundle |
+| 9 | Architecture verification: the nine checks plus the completeness checks |
+| 10 | Cross-reference of the historical 24 jobs |
+| 11 | Decisions AR-1 … AR-16 and their status |
+| 12 | How code and tests reference this architecture |
+| 13 | Changes from revision 1 |
+
+---
+
+### G.1 Universal rules
+
+#### G.1.1 How every table is specified
+
+Every table has an **ID** (`P02.T.Boundary`) and a **row statement** ("one row = …"). Columns are given as:
+
+| Column | Type | Unit | Req | Key | Meaning and constraints |
+|---|---|---|---|---|---|
+
+- **Req:** **R** required · **O** optional (with the condition for presence) · **C** conditional (present iff the stated condition holds).
+- **Key:** **PK** primary-key part · **FK→T** foreign key into table T of the same document.
+
+Uniqueness = the primary key. Invariants are listed in the table's verification category (E).
+
+**On the wire,** a table is a JSON list of tagged row objects inside a `machine_exchange` document. A command's request or result is **one bundle object** whose fields are its tables and scalar parameters (§G.4.3). **In CSV** (inspection only), the same columns appear in the same order. JSON is authoritative; CSV explains.
+
+#### G.1.2 Column types
+
+| Type | Wire | Python | Meaning / constraint |
+|---|---|---|---|
+| `ID` | string `[A-Za-z0-9][A-Za-z0-9_.-]*`, at most 64 characters | `str` | an identifier |
+| `RUN` | string, 32 lowercase hex | `str` | an INFRA-02 `run_id` |
+| `SHA` | string, 64 lowercase hex | `str` | a SHA-256 digest |
+| `VER` | string `X.Y.Z` | `str` | a semantic version |
+| `NAT` | JSON integer ≥ 0 | `int` | |
+| `POS` | JSON integer ≥ 1 | `int` | |
+| `INT` | JSON integer | `int` | |
+| `RAT` | canonical fraction string | `Fraction` | |
+| `TIME` | `RAT` | `Fraction` | an absolute time coordinate (§G.1.3) |
+| `WIDTH` | `RAT` > 0 | `Fraction` | |
+| `OFFSET` | `RAT`, 0 ≤ φ < its width | `Fraction` | |
+| `HEIGHT` | `RAT` in [0, 1] | `Fraction` | |
+| `BOOL` | `true`/`false` | `bool` | never an integer |
+| `ENUM(…)` | listed strings | `str` | closed set |
+| `TEXT` | string | `str` | safe-escaped free text |
+| `LIST⟨T⟩` | ordered JSON array | `list` | only where order is part of the value |
+| `KEY` | `LIST⟨KeyPart⟩` | `list` | a typed primary-key value (§G.1.4) |
+
+Rationals are always strings; no floats anywhere.
+
+#### G.1.3 Coordinate systems and units (AR-14)
+
+**Rule U1.** A column's unit is part of its meaning. Two columns are compared or combined only when their units are equal or a named conversion below exists.
+**Rule U2.** Counts with the same unit but different meanings (N₁ terminal count, ℓ cycle count, m′ and n′ row-unit counts) are never compared without a stated assumption.
+
+| Unit | Kind | Meaning | Conversion from absolute time t (exact; `off-grid` if not an integer) |
+|---|---|---|---|
+| `u` | coordinate | absolute time in the piece's abstract unit | — |
+| `nat(L)` | index | **native lattice index** on lattice L = (φ_L, w_L) | i = (t − φ_L)/w_L |
+| `abs1` | index | **absolute Row 1 index** on Λ₁ = (φ₁, w₁) | i_abs(t) = (t − φ₁)/w₁ |
+| `piece` | index | **local piece column index** (0 at the piece start a) | i_piece(t) = i_abs(t) − i_abs(a) |
+| `term` | index | **local terminal index** (0 at the terminal start t_s) | i_term(t) = i_abs(t) − i_abs(t_s) |
+| `cols1` | count | a number of Row 1 columns (a difference of `abs1` indices; origin-free) | — |
+| `cols(L)` | count | a number of columns of L | — |
+| `unit(N)` | index/count | units of a chain [N] (PROJECT-01) | — |
+| `level` | index | levels 0 … J | — |
+| `transition` | count | transitions | — |
+| `step` | index/count | steps of a story path | — |
+| `—` | none | dimensionless | — |
+
+All conversions from `u` go through **`P02.OP.INDEX`** (§G.5.2), the only u → integer function. `piece` and `term` indices are differences of `abs1` indices and are never used as `abs1` values (fixtures S-1, S-2 in §G.7.3 exercise this).
+
+#### G.1.4 Identity and source references (AR-13)
+
+**Within a document,** every table has a primary key (possibly composite). **A typed key value** is written `KEY`, a list of `KeyPart` rows in primary-key column order:
+
+`X.T.KeyPart`: one row = one primary-key column of one key value.
+
+| Column | Type | Unit | Req | Key | Meaning and constraints |
+|---|---|---|---|---|---|
+| `column` | ID | — | R | | the primary-key column name |
+| `int` | INT | — | C | | present iff that column's type is integer-like |
+| `rat` | RAT | — | C | | present iff that column's type is rational-like |
+| `text` | TEXT | — | C | | present iff that column's type is string-like (ID, ENUM, …) |
+
+Exactly one of `int`, `rat` and `text` is present.
+
+**Across documents,** a derived row is linked to the rows it came from by a relationship table that every result bundle may contain:
+
+`X.T.SourceRef`: one row = one link from one row of this document to one source row. **Primary key: `ref_id`** (an ID). The full tuple (`derived_table`, `derived_key`, `role`, `source_document_sha256`, `source_table`, `source_key`) must be **unique** (corrected in revision 4, R2-1: the earlier three-column key collided when one role had several sources).
+
+| Column | Type | Unit | Req | Key | Meaning and constraints |
+|---|---|---|---|---|---|
+| `ref_id` | ID | — | R | PK | |
+| `derived_table` | ID | — | R | | a table of this document |
+| `derived_key` | KEY | — | R | | its row's primary key |
+| `role` | ID | — | R | | why the source is used (for example `lattice_a`) |
+| `origin` | ENUM(fixture, upstream) | — | R | | `fixture`: supplied by the person or test; `upstream`: an earlier run's published output |
+| `source_document_sha256` | SHA | — | R | | the exact source document's bytes (fixture file or published output) |
+| `source_run` | RUN | — | C | | present iff origin = upstream |
+| `source_table` | ID | — | R | | |
+| `source_key` | KEY | — | R | | |
+
+- A row with **no** SourceRef rows is **locally produced** by this run.
+- A derived row may have **several** SourceRef rows (several roles, or several sources for one role).
+- Request bundles carry the same table, so an executable knows the provenance of every input row and copies it forward. Result rows derived from input rows get SourceRef rows pointing at **the original sources**, not at the intermediate request document.
+
+**Reference rules** (checked by PROJECT-10 on every edge, and by tests):
+
+| ID | Rule |
+|---|---|
+| X.V1 | the source document's SHA-256 equals `source_document_sha256`; for `upstream`, that document is the published output of `source_run` (INFRA-02 publication check passed) |
+| X.V2 | `source_table` exists in that document's schema, and exactly one row of it has `source_key` (existence and uniqueness) |
+| X.V3 | every value the destination copied from the source row equals the source value exactly (copied-value equality) |
+| X.V4 | each KeyPart's value kind matches the source table's key column type |
+
+#### G.1.5 Order
+
+Order is explicit: either a `LIST⟨T⟩` column, when order is part of the value, or an `*_index` NAT column from 0 plus a uniqueness condition. Rows appear on the wire sorted by primary key unless stated otherwise.
+
+#### G.1.6 Absence and non-existence
+
+- **JSON `null` is never used;** an optional column is absent.
+- **Mathematical non-existence** is a row with a `status` ENUM and a `reason`, never a missing row or an exception, and never replaced by a number.
+- **Malformed input** is an error document (exit 2) plus a problems CSV.
+- **Conditional columns** state exactly which status values they appear with (for example `P04.T.TerminalSpan`).
+
+---
+
+### G.2 Master executable table
+
+| ID | Purpose | Commands | Request → result bundles | Upstream (kind) | Downstream | Bundled | Interface / artifact | Verification state | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| INFRA-01 | exact documents; problem reports | library | — | — | all | — | 1.0.0 / bundled | verified | **[A]** `adada2c` |
+| INFRA-02 | verified isolated runs; rows; publication | library | — | INFRA-01 | P10, tests | INFRA-01 | 1.0.0 / bundled | verified (independent Linux regression: 162 tests, 159 passed, 3 skipped) | **[A]** `a46656a` |
+| INFRA-03 | universal tagged-data sorter + rule checker (Author's proposal, §G.4.4) | library (`check`, `sort`, `tag`, `route`) | §G.4.4 | INFRA-01; uses INFRA-02 for routing published outputs | all executables' CLIs; P10 | INFRA-01 | 1.0.0 [P] / bundled | specified | [P] |
+| PROJECT-01 | ordered units, partitions | `describe`, `equal-partitions`, `refine`, `join-meet`, `count` | §G.5.1 | — | 02, 03, 05, 06, 07, 09 | INFRA-01 | core 1.0.0 **[A]**; CLI 1.1.0 [P] | core verified; CLI specified | core **[A]** |
+| PROJECT-02 | uniform fitting (Stage A) | `fit-rows`, `fit-set`, `skeleton` | §G.5.2 | 01 (BUNDLED, skeleton only) | 03, 04 | 01, INFRA-01 | 1.0.0 [P] | specified | [P] |
+| PROJECT-03 | merger, cycles (Stage B) | `merge` | §G.5.3 | 02 (BUNDLED + DATA), 01 (BUNDLED) | 04, 06, 09 | 01, 02, INFRA-01 | 1.0.0 [P] | specified | [P] |
+| PROJECT-04 | Row 1, terminal span (Stage C) | `row1` | §G.5.4 | 02 (BUNDLED + DATA), 03 (DATA) | 05, 06, 07, 09 | 01, 02, INFRA-01 | 1.0.0 [P] | specified | [P] |
+| PROJECT-05 | trajectories (Stage D) | `trajectory`, `refine`, `census` | §G.5.5 | 01 (BUNDLED), 04 (DATA) | 06 (VERIFY), 07, 08, 09 | 01, INFRA-01 | 1.0.0 [P] | specified | [P] |
+| PROJECT-06 | divisibility, counting | `arithmetic` | §G.5.6 | 01 (BUNDLED), 03 (DATA), 04 (DATA), 05 (VERIFY) | 09 | 01, INFRA-01 | 1.0.0 [P] | specified | [P] |
+| PROJECT-07 | journeys, episode | `journey` | §G.5.7 | 01 (BUNDLED), 04 (DATA), 05 (DATA) | 08, 09 | 01, INFRA-01 | 1.0.0 [P] | specified | [P] |
+| PROJECT-08 | outcomes, catalogue | `outcome`, `catalogue` | §G.5.8 | 05 (DATA), 07 (DATA) | 09 | INFRA-01 | 1.0.0 [P] | specified | [P] |
+| PROJECT-09 | correspondences, losses | `project`, `correspond`, `losses` | §G.5.9 | 01 (BUNDLED), 01–08 (DATA) | 10 | 01, INFRA-01 | 1.0.0 [P] | specified | [P] |
+| PROJECT-10 | coordination; machine report | `machine` | §G.5.10 | 01–09 (subprocess) | — | INFRA-01, INFRA-02, INFRA-03 | 1.0.0 [P] | specified | [P] |
+
+---
+
+### G.3 Dependency kinds and dependency table (reconciled with §G.2 and §G.6)
+
+| Kind | Meaning | Mechanism |
+|---|---|---|
+| **BUNDLED** | imports the upstream package's code | frozen copy inside the exe |
+| **DATA** | consumes rows of another executable's published run | PROJECT-10 edge (§G.6) with SourceRef rows |
+| **VERIFY** | a cross-component relationship checked in tests and checkpoints only | no runtime call |
+| **subprocess** | PROJECT-10 runs the executable | INFRA-02 |
+
+| From → to | Kind | What crosses | §G.6 edges |
+|---|---|---|---|
+| 01 → 02 | BUNDLED | `SegmentedChain` for `skeleton` only (AR-12); the fitting itself does not use 01 | — |
+| 01 → 03 | BUNDLED | `SegmentedChain`, `join` (union) | — |
+| 02 → 03 | BUNDLED + DATA | `Lattice`, `index_of` (code); Fit and Lattice rows (data) | I-01, I-02 |
+| 02 → 04 | BUNDLED + DATA | `index_of`, row model (code); Row, Sound, Group, Boundary, Fit (data) | I-04 |
+| 03 → 04 | DATA | M1 | I-03 |
+| 01 → 05 | BUNDLED | `SegmentedChain` | — |
+| 04 → 05 | DATA | TerminalSpan | I-05 |
+| 01 → 06 | BUNDLED | equal partitions | — |
+| **03 → 06** | **DATA** (AR-9) | RowUnits, M2 | I-08 |
+| **04 → 06** | **DATA** (AR-9) | TerminalSpan.n1 | I-09 |
+| 05 → 06 | **VERIFY** (AR-9) | affine structures ↔ census | — |
+| 01 → 07 | BUNDLED | episode chain | — |
+| 04 → 07 | DATA | TerminalSpan, GroupSpan (one producer; P07 computes Phase) | I-06 |
+| 05 → 07 | DATA | Curve, Knot | I-07 |
+| 05 → 08 | DATA | Curve (composition) and Shape | I-10 |
+| 07 → 08 | DATA | Journey, Episode | I-11 |
+| 01 → 09 | BUNDLED + DATA | chains for projections (code); P01 CountResult (data, `correspond`) | I-20 |
+| 02, 03, 04, 05, 06, 07, 08 → 09 | DATA | Sound (02); Union + Chain (03); Row1 (04); census (05); arithmetic rows (06); Episode, skeleton Chain, Phase, State, Edge, Goal, Journey (07); Outcome (08); each edge has one producer, assembled per request | I-12 … I-15, I-17 … I-19, I-21 |
+| 01–09 → 10 | subprocess | runs | I-16 |
+| INFRA-03 → every executable's CLI, P10 | BUNDLED | the sorter, generated schemas, rule checker (§G.4.4) | all edges, as EdgeRule rows |
+
+Every edge goes from a lower to a higher project number, so there are **no cycles**.
+
+---
+
+### G.4 Shared infrastructure as tables
+
+#### G.4.1 INFRA-01 **[A]**
+
+| Table | One row = | Columns |
+|---|---|---|
+| `X.T.Document` | one exchange document | `format` · `format_version` · `schema` · `schema_version` · `payload` · `provenance` (O) |
+| `X.T.Provenance` | a producer statement | `producer` (component, interface_version, artifact_version) · `inputs` LIST⟨(name, sha256)⟩ |
+| `X.T.Error` | one rejection | `category` · `kind` (14 kinds) · `message` · `location` · `line`, `column` (O) |
+| `X.T.Problem` (CSV) | one located problem | `role`, `kind`, `line`, `column`, `path`, `text`, `message` |
+| `X.T.KeyPart`, `X.T.SourceRef` | §G.1.4 | **new in this architecture:** a shared schema to be defined in each project's registry (a reserved table name); no change to INFRA-01 |
+
+#### G.4.2 INFRA-02 **[A]** (`a46656a`)
+
+| Table | One row = | Primary key | Other columns |
+|---|---|---|---|
+| `R.T.ApprovedArtifact` | one approved executable | `component` | versions, paths, `manifest_sha256` |
+| `R.T.ArtifactFile` | one artifact file | (`component`, `artifact_version`, `path`) | `size`, `sha256` |
+| `R.T.Invocation` | one question (sealed before running) | `run_id` | component, versions, command, both manifest digests, input digest |
+| `R.T.Result` | one answer (sealed after verification and recording) | `run_id` (FK→Invocation) | the invocation columns, output digest, exit code, status, completion flags, record digest |
+| `R.T.Finding` (CSV) | one artifact or run problem | (`run_id`, row number) | `source`, `kind`, `path`, `detail` |
+| `R.T.PublicationCheck` (CSV) | one of the 23 comparisons | (`run_id`, `field`) | `expected`, `actual`, `match`, `reason` |
+
+Status ENUM (10 values) as in INFRA-02; only `ok` with an intact sealed row is publishable.
+
+#### G.4.3 Common command contract
+
+| Item | Rule |
+|---|---|
+| invocation | `projectNN.exe <command> --input <dir>/input.json --output <dir>/output.json` |
+| request document | schema `projectNN.io` 1.0.0; payload = the command's request bundle (§G.5); fixture or coordinator-built, with a `SourceRef` table for every non-local row |
+| result document, exit 0 | the same schema with provenance; payload = the command's result bundle, which includes `SourceRef` |
+| exit 2 / 1 / other | error document plus problems CSV / error document if possible / crash, nothing trusted |
+| bundle naming | `<Command>Request`, `<Command>Result` (for example `FitRowsRequest`) |
+
+#### G.4.4 INFRA-03 `machine_sorter`: the universal tagged-data sorter (the Author's proposal) [P]
+
+**Idea (the Author):** tag every piece of data with what it is, hand it to **one** sorter, and let the sorter put it into the right rows and columns by following approved rules. The sorter is written and verified once. Each new kind of data needs new **rule rows**, not new sorting code.
+
+**Status:** accepted in principle by ChatGPT (review of revision 3). This is revision 4 of the section.
+
+| Mechanism | Responsibility | Never does |
+|---|---|---|
+| **Bootstrap reader** (§G.4.4.2) | reads rule documents with a small, fixed, hand-written, independently reviewed schema | depend on the checker, the generator or the sorter |
+| **Rule checker** (S.OP.CHECK) | verifies the rule tables | sort data |
+| **Schema generator** (S.OP.GENERATE) | builds each project's `machine_exchange` registry from checked rules | — |
+| **Sorter** (S.OP.SORT, TAG, ROUTE) | organizes tagged data into bundles and routes results between executables, reporting every rejection | mathematics; guessing, correcting, converting or overwriting |
+| **Executables** (P01–P10) | mathematical operations | data organization |
+| **Runner** (INFRA-02) | runs and publishes the programs | — |
+
+**No circular dependency:** bootstrap reader → checker → generator → sorter. The sorter can *also* sort rule documents through a meta rule set describing the rule tables. That is only a **cross-check** (S.V10), never the trusted path.
+
+**Built on, not duplicating:** INFRA-01 provides every document, exact number, canonical form and error; INFRA-02 provides every run and publication.
+
+##### G.4.4.1 The data flow
+
+```
+raw data ──tag──▶ tagged records ──SORT (request rules)──▶ request bundle ──▶ executable (math)
+                                                                                 │
+  next request ◀──SORT◀──ROUTE (edge rules: select, join, map)◀──TAG◀───────────┘ published result bundle
+```
+
+**Honest limit (ChatGPT):** routing replaces hand-written *data transfer* only where every transformation can be expressed in the rule language of §G.4.4.4: selection, joins, copying and key mapping. **Any computation is an operation of an executable, never of routing.** PROJECT-10 keeps hand-written *scheduling* (order, invocation, recording). Writing the routing rules for I-06 exposed one computation (step → group column ranges); it is now a P04 output table (`P04.T.GroupSpan`, §G.5.4), so that routing only copies.
+
+##### G.4.4.2 Bootstrap schema and rule tables
+
+The **bootstrap schema** (`machine-sorter.rules` 1.0.0) is a fixed `machine_exchange` registry written by hand in INFRA-03 and reviewed on its own. It defines exactly the rule tables below. A rule document is decoded with it, then checked by S.OP.CHECK, then approved by SHA-256 in trusted configuration. Each rule table has a primary key, and **uniqueness of rule-table keys is the checker's S.K1**.
+
+`S.T.RuleSet`: `ruleset_id`, `version` PK · `schema` ID · `schema_version` VER · `description` TEXT (O).
+
+`S.T.TableRule`: (`ruleset_id`, `version`, `table`) PK · `architecture_id` ID (for example `P02.T.Sound`) · `row_statement` TEXT · `key_columns` LIST⟨ID⟩ (non-empty; their order is the key order) · `producers`, `consumers` LIST⟨ID⟩.
+
+`S.T.ColumnRule`: one row = one column of one table; its **cell tag is `<table>.<column>`**.
+
+| Column | Type | Req | Meaning |
+|---|---|---|---|
+| (`ruleset_id`, `version`, `table`, `column`) | | PK | |
+| `rule_id` | ID | R, unique | for example `P02.R.Sound.end` |
+| `position` | NAT | R | column order (unique within the table) |
+| `type` | ENUM(§G.1.2 types) | R | `OFFSET` is not used here: the offset range is a relation rule (below), because it depends on another column |
+| `list_item_type` | ENUM(§G.1.2 scalar types) | C: type = LIST | lists hold scalars only; no lists of lists, no objects in lists. **The only structured column type is `KEY`** (a list of KeyPart rows, §G.1.4); the bootstrap schema, the generator and the sorter support it directly. Typed literal values inside rule tables (condition values, routing filters) are written as `S.T.Literal` rows: exactly one of `int`, `rat`, `text`, `bool` (revision 5) |
+| `unit` | ENUM(§G.1.3 units) | R | |
+| `presence` | ENUM(required, optional, conditional) | R | key columns are required |
+| `is_key` | BOOL | R | iff the column is in `key_columns` |
+| `enum_values` | LIST⟨TEXT⟩ | C: type = ENUM | |
+| `constraints` | LIST⟨ID⟩ | R | from the closed catalogue S.C (may be empty) |
+
+`S.T.ForeignKeyRule`: one row = **one whole relationship**, whatever its number of columns.
+
+| Column | Type | Req | Meaning |
+|---|---|---|---|
+| (`ruleset_id`, `version`, `fk_id`) | | PK | |
+| `table` | ID | R | the referencing table |
+| `columns` | LIST⟨ID⟩ | R | ordered referencing columns (they may be key columns) |
+| `target_table` | ID | R | |
+| `target_columns` | LIST⟨ID⟩ | R | must equal the target's `key_columns` in order; equal types and units |
+| `presence` | ENUM(required, optional) | R | optional: if all referencing columns are absent, there is no check; partly absent is a `bad-reference` |
+| `scope` | ENUM(same-bundle, upstream, either) | R | where the target row may be: this bundle, an upstream published document through SourceRef, or either |
+
+**The whole tuple must match one target row.** With target keys (R2, 0) and (R3, 1), the reference (R2, 1) is refused, even though R2 and 1 each appear somewhere (acceptance example E-S9).
+
+`S.T.ConditionRule`: (`ruleset_id`, `version`, `table`, `column`) PK · `when_column` ID · `when_values` LIST⟨TEXT⟩. The column is **present iff** `when_column`'s value is in the list and **absent otherwise**. Values are typed: ENUM values verbatim, BOOL as `true`/`false`. Conditions may depend on conditional columns, but the dependency graph must be **acyclic** (S.K5).
+
+`S.T.RelationRule`: one row = one comparison between two columns of the same row.
+- (`ruleset_id`, `version`, `table`, `relation_id`) PK · `left` ID · `op` ENUM(lt, le) · `right` ID.
+- Both columns must have the same rational type and unit.
+- Example: `Lattice`: offset `lt` width, with offset ≥ 0 by `S.C.nonneg`.
+- This makes the OFFSET range explicit (ChatGPT). Relations are structural comparisons only, never mathematical derivations.
+
+`S.T.BundleRule`: one row = one field of one bundle.
+
+| Column | Type | Req | Meaning |
+|---|---|---|---|
+| (`ruleset_id`, `version`, `bundle`, `field`) | | PK | |
+| `field_kind` | ENUM(table, scalar) | R | |
+| `table` | ID | C: table | **each table appears in at most one field of a bundle** (S.K6), so a row's field is determined by its table |
+| `scalar_type`, `scalar_unit` | ENUM | C: scalar | for example `CountRequest.n`: POS, `unit(n)` |
+| `presence` | ENUM(required, optional) | R | |
+| `min_rows`, `max_rows` | NAT | C: table (max optional) | |
+
+**Closed constraint catalogue S.C** (single values only): `S.C.nonneg`, `S.C.nonzero`, `S.C.unit-interval`, `S.C.nonempty-list`, `S.C.strictly-increasing`, `S.C.unique-elements`. None has parameters in 1.0.0. The checker verifies applicability: numeric constraints on numeric types; list constraints on LIST. **Mathematical invariants are not here;** they belong to each executable's category E.
+
+##### G.4.4.3 Tagged records: five record kinds
+
+**Destination identity (ChatGPT C).** Because each table appears in at most one bundle field, the identity of a row is (`table`, `key`) and of a cell (`table`, `key`, `column`); the field follows from BundleRule. Records therefore carry no `bundle_field` column, so it can never disagree with the rule.
+
+`S.T.TaggedDocument` (schema `machine-sorter.tagged` 1.0.0): `ruleset_id`, `ruleset_version`, `ruleset_sha256` · `bundle` ID · `records`: TaggedRecord · `sources`: SourceRef.
+
+`S.T.TaggedRecord`: one row = one record.
+
+| Column | Type | Req | Meaning |
+|---|---|---|---|
+| `record_id` | ID | R PK | |
+| `kind` | ENUM(cell, row, scalar, empty-table) | R | see the table below |
+| `tag` | ID | R | cell: `<table>.<column>`; row and empty-table: `<table>`; scalar: `<bundle>.<field>` |
+| `key` | KEY | C: cell, row | typed key values in key order |
+| `int` / `rat` / `text` / `bool` / `list` | per type | C: cell, scalar | exactly one, matching the rule's type; a `list` holds scalars of `list_item_type` and **may be empty** |
+| `unit` | ENUM(§G.1.3) | C | iff the rule's unit ≠ `—`; must equal it |
+| `source_refs` | LIST⟨ID⟩ | O | `ref_id`s of SourceRef rows to attach to the destination row |
+
+| Kind | Represents | Rules |
+|---|---|---|
+| **cell** | one non-key value of one row | the key comes from `key`; **key columns are never sent as cells** (`key-tagged`) |
+| **row** | a row's existence | required for tables whose columns are all key columns (P07 Edge, Goal, State); allowed for any table; a row is created by any of its cells, or by a row record |
+| **scalar** | a bundle scalar field | for example `CountRequest.n` = 6 |
+| **empty-table** | a table field present with **zero rows** | it is a `cardinality` error to combine it with rows of the same table |
+| *(no record)* | an **absent** optional field | an absent required field is a `cardinality` error, even when its `min_rows` is 0: zero rows must be stated with an empty-table record |
+
+**An empty list is not an empty table:** `fit-set` with no boundary points is one BoundarySet row whose `points` cell is the empty list `[]` (E-S10). **Nesting:** bundle → field (table or scalar) → rows → cells (scalar, list of scalars, or KEY). There is nothing deeper; relationships between rows are foreign keys, never nesting.
+
+`X.T.SourceRef` **(corrected in this revision):** it gains `ref_id` ID as its **primary key**, with the full tuple (`derived_table`, `derived_key`, `role`, `source_document_sha256`, `source_table`, `source_key`) **unique**. Revision 2 used (`derived_table`, `derived_key`, `role`) as the key, which collided when one role had several sources (inferred finding R2-1).
+
+##### G.4.4.4 Routing rules (select, join, map)
+
+An edge is an **ordered relational pipeline** over **one** producer's published result bundle. It produces a **contribution**: validated tagged records for one planned consumer stage. A consumer request may need contributions from several edges, and from the fixture; they are **assembled** and only then sorted as a whole (S.OP.ASSEMBLE, below).
+
+**One producer per edge** (revision 6). An edge never joins across documents. Information from several producers arrives as several edges, and any combination is an operation of the consuming executable. I-06 and I-18 are re-specified in this form (§G.6).
+
+| Table | One row = | Columns |
+|---|---|---|
+| `S.T.Edge` | one edge | `edge_id` PK (I-xx) · `from_ruleset`, `from_bundle` (exactly one producer bundle) · `to_ruleset`, `to_bundle` |
+| `S.T.EdgeStep` | one pipeline step | (`edge_id`, `pipeline` ID, `step` NAT) PK · `op` ENUM(start, join, filter, expect, status) · `table` (start, join) · `on_left`, `on_right` LIST⟨ID⟩ (join; ordered `Table.column` lists; equal types and units) · `column` (filter, status) · `values` LIST⟨Literal⟩ (filter) · `cardinality` ENUM(exactly-one, zero-or-one, one-or-more, zero-or-more) (expect) · `ok_values`, `blocked_values` LIST⟨Literal⟩ (status) · `scope` ENUM(each) (status) |
+| `S.T.EdgeMap` | one copied column | (`edge_id`, `pipeline`, `item`) PK · `from` (`Table.column` of the pipeline's tuples, or a key column) · `to_kind` ENUM(cell, scalar) · `to_table`, `to_column` or `to_field` · `to_key` ENUM(same-key, from-columns, fixture-qualified) · `key_columns` (C) · `role` |
+
+An edge may have several **pipelines** (for example I-04: one each for Row, Sound and Group). Each pipeline is evaluated independently over the same producer bundle.
+
+| Op | Effect | Failure |
+|---|---|---|
+| `start` | tuple set = the rows of `table` | — |
+| `join` | pairs each tuple with the rows of `table` whose `on_right` values equal the tuple's `on_left` values | — (checked by a later `expect`) |
+| `filter` | keeps tuples whose `column` value is in `values` (**structural selection**) | — |
+| `expect` | checks the number of tuples against the cardinality: **exactly-one** (a single object), **zero-or-one** (an optional object), **one-or-more** (a non-empty collection), **zero-or-more** (a collection that may be empty) | violation → **routing-error** |
+| `status` | inspects a mathematical status column **of each tuple in the current set** (`scope` = each) | any tuple in `blocked_values` → **blocked**; any value in neither list → **routing-error** |
+
+**Mapping over collections:**
+- `fixture-qualified` (corrected in revision 9) prepends the **source fixture's** `fixture_id`, taken from the trusted source context of the contribution (the P10 StagePlan row of the **producing** stage, whose fixture produced `from_run`), **not** the consumer stage's fixture. The qualifier must agree with the contribution's SourceRef chain back to that fixture document (X.V1); otherwise `routing-error`. Example (P09 `losses`, one shared consumer stage): fixture M's Sound (row2, 0, 0) → (M, row2, 0, 0); the integer twin's → (Twin, row2, 0, 0). Both survive assembly, with their original SourceRefs.
+- Each EdgeMap is applied **to every tuple** of its pipeline's final set.
+- Maps into a **table** field need the last `expect` to be any cardinality. Maps into a **scalar** field need `exactly-one` or `zero-or-one`.
+- `same-key` copies the source row's key unchanged (destination-key preservation). `from-columns` builds it from the named columns.
+- Two tuples mapping to the **same destination cell** → **routing-error** (`map-collision`), even if the values are equal, because it means the pipeline is ambiguous.
+- A collection field whose pipeline yields **zero** tuples, under `zero-or-more` or `zero-or-one`, contributes an **explicit empty-table record**, so that "routed, but empty" is never confused with "not routed".
+
+**Outcomes per edge:** **routed** (a contribution), **blocked** (only from `status`), or **routing-error** (from `expect`, an unknown status value, or a map collision).
+
+**I-01**, a singleton pipeline in evaluation order:
+
+| step | op | detail | on failure |
+|---|---|---|---|
+| 1 | start | Row | |
+| 2 | filter | Row.phase ∈ [A] | |
+| 3 | expect | exactly-one | routing-error |
+| 4 | join | Fit on Row.row_id = Fit.row_id | |
+| 5 | filter, expect | Fit.mode ∈ [G]; exactly-one | routing-error (a missing Fit is **not** non-existence) |
+| 6 | status | Fit.status: ok [fitted], blocked [unconstrained] | blocked |
+| 7 | join | Lattice on Fit.lattice_id = Lattice.lattice_id | |
+| 8 | expect | exactly-one | routing-error |
+| 9 | maps | Lattice.lattice_id → scalar `lattice_a`; Lattice.width, Lattice.offset → `Lattice` cells (same-key); role `lattice_a` | |
+
+Fit is joined to the phase-A row **before** the cardinality check, so the master example's four Fit rows give one match. *(Revision 4 got this order wrong.)*
+
+**I-04**, a collection edge (P02 `fit-rows` result → P04 `Row1Request`), with three pipelines:
+
+| pipeline | steps | maps |
+|---|---|---|
+| `rows` | start Row · expect one-or-more | Row.phase → `rows` (same-key) |
+| `sounds` | start Sound · expect one-or-more | Sound.start, Sound.end, Sound.attribute → `sounds` (same-key) |
+| `groups` | start Group · expect one-or-more | Group.span_start, Group.span_end → `groups` (same-key) |
+
+On fixture M this routes 2 Row, 12 Sound and 6 Group rows. Their existence is **not** an ambiguity, because the cardinality is a collection.
+
+**Contribution and assembly:**
+
+`S.T.Contribution`: (`fixture_id`, `to_stage`, `contribution_id`) PK · `source` ENUM(edge, fixture) · `edge_id` (C: edge) · `from_run` RUN (C: edge) · `outcome` ENUM(routed, blocked, routing-error) · `records`: the tagged records (C: routed) · `reason` (C).
+
+Validation happens at two levels:
+
+| Level | When | Checks |
+|---|---|---|
+| **contribution** | after each edge (or for each fixture document) | the source document (X.V1); the pipeline outcome; **record-level** SORT checks 3–6 against the consumer's rules (tag, key, value, unit); no duplicate cell **within** the contribution. **Not** checked: required fields, foreign keys, cardinality, because other contributions may supply them |
+| **request** | once all required contributions of the planned stage are present (S.OP.ASSEMBLE) | (a) the same cell from two contributions → `contribution-conflict`, **always** (two producers must never both claim a cell); (b) the SourceRefs of all contributions are kept; (c) the full SORT over the union of records, which covers required fields, foreign keys **across** contributions, conditions, relations and cardinality |
+
+The consumer is **prepared and executed only after the request-level SORT succeeds**.
+
+##### G.4.4.5 Operations
+
+| Op ID | Definition |
+|---|---|
+| S.OP.READ | the bootstrap decode of a rule document (INFRA-01 strict) |
+| S.OP.CHECK | §G.4.4.7; produces a CSV of checks; must pass before the rule set's SHA may be approved |
+| S.OP.GENERATE | a registry for each rule set: tables → `ObjectSchema`, columns → kinds, bundles → `ObjectSchema` with ListOf/scalar fields |
+| S.OP.SORT | the steps below |
+| S.OP.TAG | bundle payload → records: a cell record per present non-key cell; a row record for every row of an all-key table, and for any row with no present non-key cell; a scalar record per present scalar; an empty-table record per present field with zero rows |
+| S.OP.ROUTE | one edge over one published producer bundle → a Contribution (routed records with SourceRef: origin upstream, run, table, key, document SHA), or `blocked`, or `routing-error` (§G.4.4.4) |
+| S.OP.ASSEMBLE | all Contributions for one planned consumer stage, **each with its own trusted WriterContext** (edge + from_run + to_stage, or fixture) → (1) **each context is authorized separately** for the target input section and stage (SectionWriter); one authorized edge never authorizes content from another source → `unauthorized-writer` for that contribution; (2) `contribution-conflict`; (3) the full S.OP.SORT of the union → the complete request. The coordinator then STOREs it with an **assembled** WriterContext that lists every contributor (§G.4.4.13) |
+
+**S.OP.SORT steps** (rejections are collected; no partial bundle is ever produced):
+
+1. The rule set's SHA equals the trusted approved digest and the document's `ruleset_sha256`; otherwise `ruleset-not-approved`, and stop.
+2. INFRA-01 strict decoding (its errors go to the exit-2 path unchanged).
+3a. **Writer** (§G.4.4.12): the trusted **WriterContext** passed by the caller (never the records' SourceRefs) is a permitted writer of this section → otherwise `unauthorized-writer` for the whole document.
+3. Each record: the tag resolves to a rule of its kind; a tag for a key column → `key-tagged`; otherwise `unknown-tag`.
+4. **Key** (cell, row): names, order and value kinds equal the key columns → `bad-key`. **A record failing steps 3–4 forms no row; its later checks are skipped** (no cascade).
+5. **Value** (cell, scalar): exactly one value field of the right type (INFRA-01 exact) → `wrong-type`; ENUM membership → `bad-enum`; S.C constraints → `constraint`.
+6. **Unit** equals the rule's → `wrong-unit`.
+7. **Group** into rows by (table, key). The same cell twice: equal → `duplicate`; different → `conflict` (**never overwritten**). The same scalar twice: likewise.
+8. **Row** checks: required columns present → `missing-required`; conditional presence → `condition`; relation rules → `relation`. A cell rejected in steps 5–7 counts as present for this step.
+9. **Foreign keys:** every whole tuple matches one target row within the scope → `missing-reference`; partly present → `bad-reference`.
+10. **Fields and cardinality:** each present table field within [min, max]; required fields present (empty-table counts as present); empty-table together with rows → `cardinality`.
+11. If there were no rejections: attach SourceRefs, encode the payload **canonically** through the generated registry, and record Placements.
+
+##### G.4.4.6 Verification of the sorter (qualified per ChatGPT)
+
+| ID | Condition |
+|---|---|
+| S.V1 | **same sorter, different rules:** one unchanged build sorts the acceptance examples of at least three rule sets (P01, P02, P07) |
+| S.V2 | **round trip, payload level, on the canonical order:** SORT(TAG(p)) = **normalize(p)**, where normalize sorts every table's rows by the canonical order of S.V3 and leaves everything else unchanged (scalars, empty tables, absent optional fields, SourceRef rows, list contents). For payloads already in canonical order, which **every published result is**, because executables emit their results through the generator's canonical encoder, this is byte-for-byte equality of payloads. Whole-document equality is not claimed (the envelope is regenerated) |
+| S.V3 | **canonical table order:** rows are sorted by primary key under the typed order: key parts compared in key order; INT and NAT numerically; RAT numerically; TEXT, ID and ENUM by code point; BOOL false < true. Mathematically meaningful order is never carried by row position: it lives in index key columns (for example `group_index`, `step_index`) or in LIST values, both preserved. Shuffling the records gives the same payload |
+| S.V4 | **placement correspondence:** cell records ↔ non-key cells is a bijection; key values come from the rows' keys; every row arises from at least one cell or row record; scalars ↔ scalar fields; empty-table records ↔ empty fields |
+| S.V5 | **all rejections reported**, for the constructed example E-S6 (8 faults on 8 different sounds → exactly 8 rejections). **No general claim** that every malformed input has a well-defined number of faults; the no-cascade rules of steps 4 and 8 define which later checks are skipped |
+| S.V6 | **no partial output** for a rejected input |
+| S.V7 | **routing and assembly:** ROUTE + ASSEMBLE give exactly the §G.7.2 request rows of the next stage, with SourceRefs satisfying X.V1–X.V4. Singletons (I-01) and collections (I-04: 2 Row, 12 Sound, 6 Group rows) are both covered. A multi-producer request (P09 `correspond` from I-13, I-14, I-20) is sorted only when complete. `blocked`, `routing-error`, `map-collision`, explicit empty contributions and `contribution-conflict` are produced exactly as specified |
+| S.V8 | the generated schemas accept exactly the documents whose **per-field structure and value kinds** match the rules (property test). **Table-wide invariants are not schema properties:** primary-key uniqueness, foreign keys, conditional presence, relations and cardinality are enforced by SORT steps 7–10, and routing invariants by ROUTE. S.V8 does not claim them |
+| S.V9 | **mutation:** removing any of SORT steps 3–10, any S.K check, or a ROUTE cardinality check is caught by the tests |
+| S.V10 | **self-description (cross-check only):** the meta rule set, sorted by the sorter, reproduces the bootstrap-decoded rule tables |
+
+##### G.4.4.7 Rule checker (S.OP.CHECK)
+
+| ID | Check |
+|---|---|
+| S.K1 | every rule-table primary key is unique (all rule tables); tags and `rule_id`s are unique |
+| S.K2 | types, list item types (scalars only), units and constraint IDs are in their closed lists, and each constraint suits its type |
+| S.K3 | key columns exist, are required, are not LIST, and agree with `is_key` |
+| S.K4 | **composite FKs:** columns exist in order; `target_columns` equal the target's key columns in order; types and units equal; presence and scope are valid |
+| S.K5 | **conditions:** `when_column` is in the same table and is ENUM or BOOL; `when_values` are typed members of its values; the conditional column has presence `conditional`; the condition dependency graph is acyclic |
+| S.K6 | **bundles:** each field is a table or a scalar (never both); each table appears in at most one field of a bundle; scalar types and units are valid; min ≤ max |
+| S.K7 | **relations:** both columns exist, with the same rational type and unit |
+| S.K8 | **routing:** every edge has exactly one producer bundle; every EdgeStep references a table of that bundle and columns of tables already in its pipeline's tuples; join columns are pairwise equal in type and unit; no table occurs twice in one pipeline; every `status` step has disjoint `ok` and `blocked` sets; every EdgeMap's source is reached through an `expect` of a suitable cardinality (any for table fields; exactly-one or zero-or-one for scalars); map source and destination types and units are equal; across all edges and the fixture feeding a planned stage, every required consumer field has at least one contributor; the edge graph is acyclic |
+| S.K9 | every TableRule's `architecture_id` exists in this document, and its columns match the §G.5 dictionary |
+| S.K11 | **sections:** every bundle has exactly one SectionRule, whose `command` is one of the rule set's commands; an output section has exactly one SectionWriter, of kind job, with component = owner (the rule set's executable) and command = the section's command; input writers are `fixture` or edges whose `to_bundle` is this bundle; no two commands share a section; the listed operations exist (§G.4.4.12) |
+| S.K10 | every executable command (§G.2) has exactly one request and one result bundle rule set |
+
+##### G.4.4.8 Errors
+
+| `check` | Meaning |
+|---|---|
+| `ruleset-not-approved` | the rule set's SHA does not match the trusted digest |
+| `unknown-tag` | no rule for the tag |
+| `key-tagged` | a key column sent as a cell |
+| `bad-key` | key names, order or kinds wrong |
+| `wrong-type` · `bad-enum` · `constraint` | the value does not fit its rule |
+| `wrong-unit` | the unit differs (no conversion) |
+| `duplicate` · `conflict` | the same cell or scalar twice, equal / different |
+| `missing-required` | a required column is absent |
+| `condition` | a conditional column present or absent wrongly |
+| `relation` | a relation rule fails (for example offset ≥ width) |
+| `missing-reference` · `bad-reference` | an FK tuple has no target / is partly present |
+| `cardinality` | field row counts, missing required fields, or empty-table together with rows |
+| `unauthorized-writer` | a record from a writer not allowed for that section (§G.4.4.12) |
+
+Rejections are rows of `S.T.Rejection` (`rejection_id`, `check`, `record_id` (C), `table`, `key`, `column` (C), `rule_id` (C), `expected`, `actual`, `reason`) and a neutralized CSV. Front ends report them with exit code 2.
+
+##### G.4.4.9 Acceptance examples
+
+Keys are written `name=value` in key order.
+
+| ID | Rule set / bundle | Records | Expected |
+|---|---|---|---|
+| E-S1 | `project02.io` / FitRowsRequest | Row.phase {row_id=row2} = A; Sound.start and Sound.end for {row2, 0, 0} = 0, 3/2 and {row2, 0, 1} = 3/2, 2 (u); scalar `FitRowsRequest.modes` = [G, S] | sorted; two sounds stay apart because their keys differ |
+| E-S2 | `project01.io` / DescribeRequest | Chain.n {c1} = 6; Chain.cuts {c1} = [2, 4] | sorted (the range of the cuts is checked by P01, not the sorter) |
+| E-S3 | `project03.io` / MergeRequest | Lattice width and offset cells for {row2.G} and {row3.G}, each with a SourceRef to the P02 run; scalars `lattice_a`, `lattice_b` | sorted; a third lattice → `cardinality`; offset 2 with width 2 → `relation` |
+| E-S4 | `project07.io` / JourneyRequest | **row** records for State {A} … {B} and Edge {A, A1} …; PathStep.state cells | sorted; Edge rows exist without any cells |
+| E-S5 | `project04.io` result | TerminalSpan status `off-grid` together with an `n1` cell | `condition` |
+| E-S6 | `project02.io` | 8 faults, one on each of 8 different sounds (unknown tag, key-tagged, bad key, wrong type, wrong unit, conflict, missing `end`, a Sound of `row9` with no Row `row9`) | exactly 8 rejections; no bundle |
+| E-S7a | routing I-01 on the published P02 `fit-rows` result of fixture M (**four** Fit rows: row2 G and S, row3 G and S) | | **routed**: the §G.7.2 Stage B request, SourceRef role `lattice_a` to (P02 run, Lattice, row2.G); the steps of §G.4.4.4 select row2 before checking that exactly one G Fit exists |
+| E-S7b | the same, but the P02 run was asked for modes [S] only | | **routing-error** at step 5 (no G Fit): a missing Fit is a data or plan defect, **not** mathematical non-existence |
+| E-S7c | a **test edge** over a P02 `fit-set` result (N-2: set s0 has no points) with its own pipeline: start Fit · filter Fit.set_id ∈ [s0] · expect exactly-one · **status** Fit.status (ok [fitted], blocked [unconstrained]) · join Lattice · expect zero-or-one | | **blocked** at the status step (`unconstrained`). It starts from Fit, which `fit-set` publishes, so it reaches the status check instead of failing earlier. *Note:* via `fit-rows` a G Fit is never unconstrained, so I-01's blocked branch cannot occur there |
+| **E-S7d** | I-04 on fixture M; then the same with a P02 result containing no Group rows | | routed: 2 + 12 + 6 rows (collections). Without groups → **routing-error** (`one-or-more`) |
+| **E-S7e** | P09 `correspond`: contributions from I-20 (P01), I-13 (P05), I-14 (P06), with I-14 still missing; then complete; then with I-13 and I-14 both supplying a `Class` cell | | missing I-14: each present contribution is valid at the contribution level, and the request is **not yet sorted** (the stage waits). Complete: SORT succeeds. Both claiming a cell: `contribution-conflict` |
+| **E-S8** | `project01.io` / CountRequest | **scalar** `CountRequest.n` = 6 | sorted: the payload holds n = 6 and no tables (ChatGPT A) |
+| **E-S9** | a test rule set with Group key (row_id, group_index) and FK Sound(row_id, group_index) → Group | Groups (R2, 0), (R3, 1); a Sound referring to (R2, 1) | `missing-reference` (the whole tuple is checked) |
+| **E-S10** | `project02.io` / FitSetRequest | BoundarySet.mode {s0} = given; BoundarySet.points {s0} = `[]` | sorted (an empty **list**, a valid input; P02 then reports `unconstrained`) |
+| **E-S11** | a bundle with an optional table field | (a) no records for the field; (b) an empty-table record; (c) an empty-table record plus a row of that table | (a) field absent; (b) field present, 0 rows; (c) `cardinality`. Round trip S.V2 keeps (a) and (b) distinct |
+
+##### G.4.4.10 Limits
+
+- **"Made once, works every time" holds for the frozen sorter code.** Every new or changed rule set must pass the checker and its own acceptance examples.
+- **The sorter checks structure, not meaning.**
+- **Routing covers selection, joins, copying and key mapping only;** computations stay in executables, and scheduling stays in P10.
+- A strict tagged-CSV reader for people is deferred (S-AR-3).
+
+##### G.4.4.11 Implementation sequence (each stage independently reviewable)
+
+| Stage | Builds | Accepted when |
+|---|---|---|
+| S-1 | the bootstrap schema and S.OP.READ | valid and invalid rule documents are read or refused (INFRA-01 errors with paths) |
+| S-2 | the checker S.K1–S.K10 | each check has a passing rule set and a failing one; mutation of every check is caught |
+| S-3 | the generator | S.V8 property test |
+| S-4 | SORT | E-S1 … E-S6, E-S8 … E-S11; S.V3 … S.V6; mutation of steps 3–10 |
+| S-5 | TAG | S.V2 on every master-example payload; S.V4 |
+| S-6 | ROUTE + ASSEMBLE | E-S7a (routed), E-S7b (routing-error), E-S7c (blocked), E-S7d (collection), E-S7e (multi-producer); S.V7 |
+| S-7 | the meta rule set | S.V10 |
+| then | PROJECT-01 1.1.0 | its CLI uses READ, GENERATE and SORT/TAG with the transcribed P01 rule set |
+
+Reviews are proposed after S-2, after S-5 and after S-7.
+
+##### G.4.4.12 Sections and ownership (the Author's master-sorter proposal; a clarification, not a new mechanism)
+
+**The Author's idea:** the sorter is one master rows-and-columns structure, divided into sections. Each executable and each of its jobs owns a section, so that no other job can write over it, and the sorter moves the data from the protected section into rows and columns.
+
+**Interpretation:** the master structure is **logical**. A section is not a region of one shared, changeable table, where one fault could reach every section. Instead:
+- **a section is a type:** one executable, one job, and the job's role (input or output), defined by rules;
+- **a section instance is one sealed, immutable document:** that section filled by **one** invocation.
+
+Protection comes from three things: who may write (checked by the sorter), sealing (INFRA-02), and immutability (a new run makes a new instance and never changes an old one).
+
+**The address hierarchy, which revision 6 already provides:**
+
+| Level | Given by | Already in revision 6? |
+|---|---|---|
+| machine | the approved rule sets as a whole | yes |
+| **executable section** | the rule set (`project02.io`) | yes |
+| **job subsection** | the bundle (`FitRowsRequest`, `FitRowsResult`): one command = one job, named by its operation IDs (§G.5) | yes |
+| **section instance** | the invocation's `run_id` (INFRA-02) for outputs; the fixture document's SHA, or the planned stage, for inputs | yes |
+| table → row → column → value | TableRule → KEY → ColumnRule → typed value | yes |
+
+So a value's **full address** is (rule set, bundle, run or document, table, key, column). The tag carries only `table.column`, because the rest is fixed for the whole document (S-AR-3, S-AR-7). *"Job" here means a command or operation of §G.5, not one of the historical JOB-01 … JOB-24.*
+
+**What was missing: one explicit ownership rule.** `TableRule.producers` lists who may supply rows of a table, but it does not say who owns a whole section, or which writers may fill each input section. Added:
+
+`S.T.SectionRule`: one row = one section (one job's input or output). *Revision 8:* the writer list is a separate table, and the writer is established from **trusted context**, never from provenance.
+
+| Column | Type | Req | Key | Meaning |
+|---|---|---|---|---|
+| (`ruleset_id`, `version`, `bundle`) | | R | PK, FK→BundleRule | the section |
+| `owner` | ID | R | | the executable that owns it (P01 … P10) |
+| `operations` | LIST⟨ID⟩ | R | | the operation IDs of the job (for example [P02.OP.BOUNDARIES, P02.OP.FIT]) |
+| `role` | ENUM(input, output) | R | | |
+| `command` | ID | R | | the job (the §G.2 command) whose request or result this section is |
+| *(writers)* | | | | given by `S.T.SectionWriter` rows (below), not by a list |
+| `verification_tables` | LIST⟨ID⟩ | O | | the output tables that record checks (for example P02 `memberships`, `gaps`; P03 `identities`) |
+
+`S.T.SectionWriter`: one row = one permitted writer of one section.
+
+| Column | Type | Req | Key | Meaning |
+|---|---|---|---|---|
+| (`ruleset_id`, `version`, `bundle`) | | R | PK, FK→SectionRule | |
+| `writer_id` | ID | R | PK | |
+| `kind` | ENUM(job, fixture, edge) | R | | **output sections have exactly one writer, of kind `job`**, which is (owner, command). Input sections have `fixture` and/or `edge` writers |
+| `component`, `command` | ID | C: job | | must equal the section's owner and command |
+| `edge_id` | ID | C: edge | | an edge whose `to_bundle` is this bundle |
+
+**Writer identity ≠ provenance (ChatGPT, review of revision 7).** SourceRef rows record **where values came from**: fixtures and earlier runs. They are kept in a result, and they never grant permission to write. **The writer is the trusted context of the whole document**, handed to the sorter by its trusted caller (the INFRA-02 runner or the P10 coordinator), and never read from the records:
+
+`S.T.WriterContext` (an argument of SORT and STORE, not part of the tagged document):
+
+| Column | Type | Req | Meaning |
+|---|---|---|---|
+| `kind` | ENUM(invocation, fixture, edge, assembled) | R | `assembled` (revision 9): an input section built by ASSEMBLE; it carries `contributors`, the list of the individual fixture and edge contexts, each already authorized |
+| `invocation` | the sealed INFRA-02 Invocation row | C: invocation | provides component, **command**, `run_id`, call- and artifact-manifest digests |
+| `ruleset_sha256` | SHA | R | the approved rule set in use |
+| `fixture_document_sha256` | SHA | C: fixture | |
+| `edge_id`, `from_run` | ID, RUN | C: edge | |
+| `to_stage` | ID | C: fixture, edge | the planned consumer stage (P10 StagePlan), whose command must be the section's command |
+
+**Output check:** kind = invocation; component = owner; **command = the section's command** (so two jobs of one executable cannot write each other's outputs); the bundle = that command's result bundle; `ruleset_sha256` = the approved rule set; and the instance ID will be the invocation's `run_id`.
+**Input check:** a `fixture` context needs a fixture writer; an `edge` context needs that `edge_id` among the writers, with the edge's `to_bundle` = this bundle and `to_stage`'s command = the section's command.
+
+**Sorter check** (SORT step 3a, before any record is examined): the **WriterContext** satisfies the output or input check above → otherwise **`unauthorized-writer`**, and the whole document is refused. SourceRefs are kept as provenance and checked by X.V1–X.V4, but never used to decide the writer.
+
+**New checker rule S.K11:**
+- every bundle has exactly one SectionRule;
+- an output section's `writers` = [`owner`], and `owner` is the executable of the rule set;
+- every input writer is `fixture` or an edge whose `to_bundle` is this bundle;
+- every listed operation exists in §G.5 for that executable.
+
+**Protection summary (corrected in revision 8).** Three **different** guarantees, stated precisely:
+
+| Guarantee | Meaning | Provided by | Not provided |
+|---|---|---|---|
+| **Logical write protection** | only the permitted job or route can **create** a section's content | WriterContext + SORT step 3a; the section store refuses an existing path (§G.4.4.13) | — |
+| **Alteration detection** | a changed section is **detected and refused** before use, including after a restart | SHA-256 in the section ledger, with a hash chain (§G.4.4.13); INFRA-02's in-process seals during a run | **prevention**: a person or another program with file access can still change or delete files |
+| **Operating-system access protection** | other programs cannot open or write the files | — | **out of scope**; separate files are not a security boundary |
+
+| Threat | What happens | Where |
+|---|---|---|
+| another program, or another job of the same program, writes my output section | refused: `unauthorized-writer` | SORT step 3a |
+| forged SourceRefs try to grant permission | no effect: permission comes from WriterContext only | §G.4.4.12 |
+| a second run produces results | a **new instance** at a new path (new `run_id`); the old one is untouched | §G.4.4.13 |
+| storing at an existing section path | refused: `section-exists` (no-overwrite creation) | §G.4.4.13 |
+| a stored section's bytes are later changed | **detected** on load: `section-modified`; refused before use | §G.4.4.13 |
+| two writers fill the same input cell | `contribution-conflict` | ASSEMBLE |
+| a duplicate or conflicting cell within a section | `duplicate` / `conflict`, never overwritten | SORT step 7 |
+
+*Revision 7 said that replacing a sealed output was "impossible". That was wrong:* INFRA-02's `publish` writes with `os.replace`, which **can** replace an existing file (its accepted contract, unchanged), and its HMAC seal only proves which verified bytes belonged to which run **within one process**. Sections therefore use the section store of §G.4.4.13.
+
+**Worked example 1: PROJECT-01, job `count`** (operation P01.OP.COUNT)
+
+| Section | Owner | Role | Writers | Instance |
+|---|---|---|---|---|
+| `project01.io` / CountRequest | P01 | input | fixture, I-xx (none planned) | the fixture document's SHA |
+| `project01.io` / CountResult | P01 | output | [P01] | run r1 |
+
+1. The tagged input is one **scalar** record `CountRequest.n` = 6, writer fixture. The sorter checks that the writer is allowed, sorts it into the input section, and verifies it complete.
+2. P01 runs P01.OP.COUNT.
+3. It returns the result record CountResult {n=6}: partitions = 32, equal_partitions = 4, written by P01 run r1.
+4. The sorter places it in the **output section instance r1**; INFRA-02 seals it.
+5. A later run r2 for n = 6 creates instance r2; r1 stays as it was.
+
+**Worked example 2: PROJECT-02, job `fit-rows`** (P02.OP.BOUNDARIES, P02.OP.FIT)
+
+| Section | Owner | Role | Writers | Verification tables |
+|---|---|---|---|---|
+| `project02.io` / FitRowsRequest | P02 | input | fixture | — |
+| `project02.io` / FitRowsResult | P02 | output | [P02] | `memberships`, `gaps` |
+
+1. The fixture M records (Row.phase for row2 and row3; 12 × Sound.start and Sound.end; the scalar `modes` = [G, S]) are sorted into the input section.
+2. P02 runs.
+3. Its tagged results (Rows and Sounds copied; Groups, Boundaries, 4 Fits, 4 Lattices, Memberships, Gaps) go into **output instance r2**; INFRA-02 seals it.
+4. The routing edge I-01 then **reads** this sealed instance to build P03's input section. It reads only; it can never write into it.
+
+**Negative example:** a P03 run's result contains a `Lattice` record addressed to `project02.io` / FitRowsResult → `unauthorized-writer` (the writer is P03, the owner is P02). The P02 section is untouched.
+
+##### G.4.4.13 Section store: no-overwrite creation and a restart-proof ledger (within INFRA-03)
+
+A small **section-publication policy** built on the accepted infrastructure. **INFRA-02's `publish` contract is not changed;** it stays available for person-named destinations, where replacement is intended.
+
+**Layout:** `sections/<ruleset_id>/<bundle>/<instance_id>.json`.
+- **Outputs:** `instance_id` is the invocation's `run_id` (128 random bits, unique).
+- **Inputs (revision 9):** a fresh `in-<128 random bits>` for every stored input, because a fixture-SHA prefix plus a reusable stage name could collide across repeated machine runs. The **full** fixture document SHA-256, the stage, the machine run and the full approved rule-set SHA-256 are kept in the ledger entry, not in the name.
+- The path is checked by the INFRA-02 safe-path and no-links rules.
+
+| Op ID | Definition |
+|---|---|
+| S.OP.STORE | **Output sections (revision 9):** STORE(runner, result, expected_invocation) reuses INFRA-02 unchanged:
+1. WriterContext check (§G.4.4.12), from the expected Invocation;
+2. the final path; if it exists → `section-exists`;
+3. **`runner.publish(result, <unique new temp name in the section folder>, expected=invocation)`**, so the accepted INFRA-02 publication check runs in full: result seal, runner ledger, invocation identity, verification and recording completed, output SHA-256, and its 23 compared columns, with its CSV evidence;
+4. the temp file's SHA-256 equals the sealed row's `output_sha256`;
+5. `os.link(temp, final)` (no-overwrite), then remove the temp;
+6. read back the final file and compare;
+7. ledger append.
+
+**The stored section is exactly the verified output document's bytes.** Sorting a published output (TAG → SORT) is a **validation only** (S.V2): if it would give different bytes → `normalization-mismatch`, and nothing is stored; no derived document is ever stored under the original result identity.
+
+**Input sections:** the WriterContext (fixture, edge, or assembled) check; then the same temp, link, read-back and ledger steps on the canonical request document. Filesystems without links → `store-unsupported` (fail closed) |
+| S.OP.LOAD | (1) the ledger chain is intact from entry 1 to the head; (2) a ledger entry exists for the section → otherwise `section-unrecorded`; (3) the file's SHA-256 and size equal the entry → otherwise **`section-modified`**; (4) if the caller supplies a **trusted head digest**, the head equals it → otherwise `ledger-mismatch`. Only then are the bytes decoded (INFRA-01) and used. **Loading never writes** |
+
+`S.T.SectionRecord`: one row = one ledger entry, stored as `ledger/<seq>.json`, each created exclusively, append-only.
+
+| Column | Type | Req | Meaning |
+|---|---|---|---|
+| `seq` | POS | R PK | 1, 2, 3, … with no gaps |
+| `ruleset_id`, `bundle`, `instance_id` | ID | R | the section instance (unique) |
+| `ruleset_sha256` | SHA | R | the approved rule set used |
+| `writer_kind` | ENUM(invocation, fixture, edge, assembled) | R | from the WriterContext |
+| `contributors_sha256` | SHA | C: assembled | the SHA-256 of the canonical list of contributor contexts, stored as `S.T.SectionContributor` rows (below) |
+| `machine_run` | ID | C: input | the P10 machine execution that stored it |
+| `component`, `command`, `run_id` | | C: invocation | |
+| `fixture_document_sha256` / `edge_id`, `from_run` / `to_stage` | | C | |
+| `path` | TEXT | R | the relative section path |
+| `sha256`, `size` | SHA, NAT | R | the stored bytes |
+| `previous_entry_sha256` | SHA | C: seq > 1 | the SHA-256 of the previous entry's canonical bytes (**hash chain**) |
+
+**Checked on this Windows machine (NTFS, CPython 3.15.2) during planning:** `os.link` onto an existing name raises `FileExistsError` and the original bytes remain, while `os.replace` overwrites. **Confirmed independently on Linux by ChatGPT** (CPython 3.13.5), including a concurrent race in which exactly one of two `os.link` writers succeeded. This verifies the primitive, not the unwritten STORE.
+
+**After a restart:** INFRA-02's HMAC keys are per process and are **not** used for saved sections. A section is verified by its SHA-256 against the ledger, and the ledger by its hash chain.
+
+`S.T.SectionContributor`: (`seq`, `contributor_index`) PK · `kind` ENUM(fixture, edge) · `fixture_document_sha256` (C) · `edge_id`, `from_run` (C) · `to_stage`. These are the contributors of an assembled input, recorded beside its ledger entry.
+
+**Trust model (honest):**
+- The chain shows that **no recorded entry was changed or removed in the middle**.
+- Anchoring the chain needs a **trusted head digest held elsewhere**: recorded in completion records and the backups (README E-A.5), or supplied by the person.
+- Without an anchor, LOAD reports `chain-intact-unanchored`. That is accepted for ordinary-error protection, and says nothing about someone who rewrites both files and ledger.
+- **Without an independently trusted head digest, a hash chain cannot detect that its final entries were removed** (truncation). Only the anchor detects that (ChatGPT).
+- An interrupted STORE (file created, ledger not yet appended) leaves a file that LOAD refuses as `section-unrecorded`, and the instance can never be re-stored at that path, so a new run is needed. Such files are never deleted automatically.
+
+**Section-store implementation acceptance conditions** (checked at stage S-6; the design above is not extended):
+
+| # | Condition |
+|---|---|
+| SS-1 | **one ledger writer at a time:** an append first creates `ledger/.lock` exclusively (O_EXCL), and removes it afterwards. A lock that already exists → `ledger-busy`: refuse, never break it automatically, and report it for the person to resolve |
+| SS-2 | **no partial ledger entry is ever committed:** an entry is written to a unique temp file, fsynced and read back, then committed by `os.link(temp, ledger/<seq>.json)`. Its sequence number is the next after the verified head. A partially written temp is never a committed entry |
+| SS-3 | **interruption tests at every persistence boundary:** before the temp; temp written; final linked but temp left; temp removed but ledger not written; entry temp written but not linked; entry linked but lock left. Each restarts to a defined state: leftover temps are untrusted and may be listed; final-without-entry → `section-unrecorded`; a stale lock → `ledger-busy` |
+| SS-4 | **three distinct states:** `file-created` (the final link exists) → `ledger-recorded` (its committed entry exists) → **`accepted`** (recorded, read back and verified, and for outputs the INFRA-02 publication check passed). Only `accepted` sections may be LOADed for use |
+| SS-5 | input instance IDs are unique across repeated machine executions (`in-<random>`), and the full fixture and rule-set digests are in the entry |
+| SS-6 | restart verification uses the trusted head digest (recorded in the MachineReport and in the backup records, README E-A.5); without it LOAD reports `chain-intact-unanchored` and states the truncation limit |
+| SS-7 | tests: concurrency (two STOREs to one path: exactly one succeeds), concurrent appends (lock), interruption (SS-3), repeated invocation (new instances), and earlier sections byte-for-byte unchanged after every test |
+
+**Ownership and preservation acceptance tests** (ChatGPT, review of revision 7). Every refusal leaves all existing sections and ledger entries byte-for-byte unchanged:
+
+| ID | Case | Expected |
+|---|---|---|
+| E-S12 | P02 `fit-rows` invocation stores its FitRowsResult | stored; ledger entry seq n with writer (P02, fit-rows, run) |
+| E-S13 | a P03 invocation context stores into `project02.io`/FitRowsResult | `unauthorized-writer` |
+| E-S14 | a P02 **`fit-set`** invocation context stores into FitRowsResult | `unauthorized-writer` (right program, wrong job) |
+| E-S15 | a P03 result whose SourceRefs claim origin `fixture` and component P02, stored with a P03 context into P02's section | `unauthorized-writer`: provenance cannot grant permission |
+| E-S16 | P02 FitRowsResult containing SourceRefs to fixture M | stored, with the SourceRefs preserved (provenance ≠ writer) |
+| E-S17 | two P02 `fit-rows` runs | two instances, two paths, two ledger entries; the first is unchanged |
+| E-S18 | STORE again at an existing instance path | `section-exists` |
+| E-S19 | one byte of a stored section changed, then LOAD | `section-modified`; not used |
+| E-S20 | P03 reads P02's section (LOAD + ROUTE I-01) | P02's file, ledger and SHA are unchanged afterwards |
+| E-S21 | a new process (new HMAC key) LOADs earlier sections with the trusted head digest | verified by SHA + chain + anchor; a deliberately broken chain → `ledger-mismatch` |
+
+New rejection kinds: `section-exists`, `section-unrecorded`, `section-modified`, `ledger-mismatch`, `store-unsupported`, `ledger-busy`, `normalization-mismatch`, plus the status `chain-intact-unanchored` and the section states `file-created`, `ledger-recorded`, `accepted`. Stage S-6 of §G.4.4.11 gains S.OP.STORE and S.OP.LOAD, with E-S12 … E-S21 and SS-1 … SS-7.
+
+---
+
+### G.5 Executables
+
+#### G.5.1 PROJECT-01 — Ordered units and partitions (core **[A]**; CLI [P])
+
+**Commands**
+
+| Command | Request bundle | Result bundle | Operations |
+|---|---|---|---|
+| `describe` | `chains`: Chain (cuts given) **or** `compositions`: Composition | `chains`: Chain · `blocks`: Block · `properties`: ChainProperties | OP.DESCRIBE |
+| `equal-partitions` | `n` POS · `d` POS (O; absent = all divisors) | `chains`, `blocks`, `properties` | OP.EQUAL |
+| `refine` | `chains`: Chain · `pairs`: ChainPair | `refinements`: Refinement | OP.REFINE |
+| `join-meet` | `chains`: Chain · `pairs`: ChainPair | `chains` (the input, join and meet chains) · `joinmeet`: JoinMeet | OP.JOINMEET |
+| `count` | `n` POS | `counts`: CountResult | OP.COUNT |
+
+**A. Objects**
+- `P01.T.Chain`: `chain_id` ID PK · `n` POS (`unit(n)`) · `cuts` LIST⟨NAT⟩ (strictly increasing, in 1 … n−1).
+- `P01.T.Composition` (request only): `chain_id` ID PK · `parts` LIST⟨POS⟩ (non-empty).
+- `P01.T.Block`: (`chain_id` FK→Chain, `block_index` NAT) PK · `start` NAT · `length` POS (`unit(n)`).
+
+**B. Properties**
+- `P01.T.ChainProperties`: `chain_id` PK · `block_count` POS · `is_equal` BOOL · `block_length` POS (C: iff `is_equal`) · `composition` LIST⟨POS⟩.
+- `P01.T.CountResult`: `n` POS PK · `partitions` POS (= 2^(n−1)) · `equal_partitions` POS (= τ(n)).
+
+**C. Relationships**
+- `P01.T.ChainPair` (request): `pair_id` PK · `a_chain_id`, `b_chain_id` FK→Chain (same n). The chains are rows of the `chains` field, never nested inside the pair (S-AR-7).
+- `P01.T.Refinement`: `pair_id` PK · `a_refines_b`, `b_refines_a` BOOL.
+- `P01.T.JoinMeet`: `pair_id` PK · `join_id`, `meet_id` FK→Chain.
+
+**D. Operations** (map to the accepted functions)
+
+| Op | Definition | Accepted function |
+|---|---|---|
+| OP.DESCRIBE | blocks are the differences of 0, K, n; cuts are the partial sums | `SegmentedChain`, `cuts_to_composition`, `composition_to_cuts` |
+| OP.EQUAL | K_d = {d, 2d, …} ∩ [1, n−1] for d ∣ n | `equal_partition_cuts`, `equal_partitions` |
+| OP.REFINE | a refines b ⇔ cuts(b) ⊆ cuts(a) | `refines` |
+| OP.JOINMEET | join = cuts(a) ∪ cuts(b); meet = cuts(a) ∩ cuts(b) | `join`, `meet` |
+| OP.COUNT | 2^(n−1); τ(n) | `count_partitions`, `count_equal_partitions` |
+
+**E. Verification**
+
+| ID | Condition |
+|---|---|
+| P01.V1 | Σ `length` = n; every length ≥ 1 |
+| P01.V2 | `start₀` = 0; `start_{k+1}` = `start_k` + `length_k` |
+| P01.V3 | cuts → composition → cuts and composition → cuts → composition are identities |
+| P01.V4 | `is_equal` ⇔ all lengths equal; then `block_length` ∣ n |
+| P01.V5 | refines ⇔ inclusion of cut sets (05a P2) |
+| P01.V6 | K_d ⊇ K_e ⇔ d ∣ e (Prop 3.3) |
+| P01.V7 | **join:** refines a and b; every common refinement refines it. **meet:** refined by a and b; it refines every common coarsening (lattice property, 05 Def 3.2) |
+| P01.V8 | **count:** `partitions` = the number of enumerated cut sets; `equal_partitions` = the number of divisors (exhaustive oracles; accepted tests for n ≤ 8) |
+
+**F. Errors:** P01.E1 InputError/`schema` (n ≤ 0, cut out of range, duplicate cut, malformed composition, sum mismatch, d not a divisor, pair with different n) · P01.E2 any INFRA-01 error.
+
+**G. Integration:** bundled by 02 (skeleton only), 03, 05, 06, 07, 09.
+
+#### G.5.2 PROJECT-02 — Independent uniform column fitting [P]
+
+**Commands**
+
+| Command | Request bundle | Result bundle | Operations |
+|---|---|---|---|
+| `fit-rows` | `rows`: Row · `sounds`: Sound · `modes` LIST⟨ENUM(G, S)⟩ | `rows`, `sounds` (both copied; consumed by I-04 and I-18), `groups`, `boundaries`, `fits`, `lattices`, `memberships`, `gaps` | OP.BOUNDARIES, OP.FIT |
+| `fit-set` | `sets`: BoundarySet (direct boundary sets; **may be empty or a singleton**) | `fits`, `lattices`, `memberships`, `gaps` | OP.FIT |
+| `skeleton` | `rows`, `sounds` (as `fit-rows`, G-fit) | `skeletons`: GroupSkeleton · `chains`: P01 Chain | OP.BOUNDARIES, OP.FIT, OP.SKELETON |
+
+**A. Objects**
+- `P02.T.Row`: `row_id` ID PK · `phase` ENUM(A, B). For the episode model, exactly one A row and exactly one B row (AR-4).
+- `P02.T.Sound`: (`row_id` FK, `group_index` NAT, `sound_index` NAT) PK · `start` TIME (u) · `end` TIME (u) · `attribute` TEXT (O). end > start.
+- `P02.T.BoundarySet` (request): `set_id` ID PK · `mode` ENUM(G, S, given) · `points` LIST⟨TIME⟩ (strictly increasing; **may have 0 or 1 points**).
+- `P02.T.Group` (derived): (`row_id`, `group_index`) PK · `span_start` = min start · `span_end` = max end of the group's sounds (02 Prop 1). **No requirement that sounds fill the span** (AR-1 qualification): gaps inside a group are allowed; only the outer endpoints define the span.
+- `P02.T.Boundary` (derived): (`set_id`, `boundary_index`) PK · `t` TIME. For `fit-rows`, `set_id` = `<row_id>.<mode>`; G = group span endpoints, S = all sound endpoints.
+
+**B. Properties**
+- `P02.T.Fit`: `set_id` PK · `row_id` ID (C: from `fit-rows`; FK→Row) · `mode` ENUM(G, S, given) (R) · `status` ENUM(fitted, unconstrained) · `lattice_id` ID (C: fitted) · `reason` TEXT (C: unconstrained, "fewer than 2 boundary points").
+- `P02.T.Lattice`: `lattice_id` PK · `width` WIDTH (u) = the generator of D(B) · `offset` OFFSET (u) = B₀ mod width.
+
+**C. Relationships**
+- `P02.T.Membership`: (`set_id`, `boundary_index`) PK, FK→Boundary · `native_index` INT (`nat(L)`).
+- `P02.T.Gap`: (`set_id`, `gap_index`) PK · `gap` RAT (u, > 0) · `multiple` POS = gap/width.
+- `P02.T.GroupSkeleton`: `row_id` PK · `chain_id` FK→Chain, where n = (last span_end − first span_start)/width_G, with a cut at **every** group start and end inside the span (native index minus that of the first start). **Corrected (R2-3):** with gaps between groups (allowed by AR-2), the gap intervals are blocks too, so the skeleton has group blocks **and gap blocks**.
+- `P02.T.SkeletonBlock`: (`row_id`, `block_index`) PK · `kind` ENUM(group, gap) · `group_index` NAT (C: kind = group) · `length` POS (`cols(L)`).
+
+  M-A4 (no gaps): row2 → (1, 1) on [2]; row3 → (1, 1, 1, 1) on [4], all `group`. Example with a gap: groups [0, 2] and [4, 6], width 2 → chain (1, 1, 1) on [3] with kinds group, gap, group.
+
+**D. Operations**
+
+| Op | Definition | Notes |
+|---|---|---|
+| OP.BOUNDARIES | groups from sounds; B^G = span endpoints; B^S = all sound endpoints | |
+| OP.FIT | width g = gcd of consecutive gaps (exact rational gcd); offset = B₀ mod g; fewer than 2 points → unconstrained | 02 Prop 2, Cor 2.1 |
+| OP.INDEX | (lattice, t) → INT, or `off-grid`: q = (t − φ)/w is an integer iff its denominator = 1 | **library function**; the only u → integer conversion (U1) |
+| OP.SKELETON | the GroupSkeleton via P01 `SegmentedChain` | BUNDLED 01 (AR-12) |
+
+**E. Verification**
+
+| ID | Condition | Source |
+|---|---|---|
+| P02.V1 | every sound has end > start | |
+| P02.V2 | B^G ⊆ B^S | 02 Prop 1 |
+| P02.V3 | every `native_index` is an integer | exact fit |
+| P02.V4 | **coarsest:** gcd of all `multiple` = 1 | 02 Cor 2.1 |
+| P02.V5 | for a row fitted in both modes: width_G / width_S is a positive integer | 02 Prop 3 |
+| P02.V6 | 0 ≤ offset < width | E-3 |
+| P02.V7 | groups of a row do not overlap: span_end_k ≤ span_start_{k+1} (AR-2, a modelling restriction) | |
+| P02.V8 | skeleton: group blocks have length (span_end − span_start)/width_G; gap blocks have the gap length / width_G; blocks are in **chronological order**; group blocks may be adjacent (no gap block between groups that meet), while two gap blocks are never adjacent; Σ lengths = n | M-A4; AR-18 |
+
+**F. Errors and non-existence**
+
+| ID | Kind | Condition |
+|---|---|---|
+| P02.E1 | InputError/`schema` | **malformed sound data:** end ≤ start; key gaps (group or sound indices not 0 … k−1); a row with no sounds; overlapping groups; phase not unique when `skeleton` or the episode needs it |
+| P02.E2 | InputError/`schema` | `fit-set` points not strictly increasing |
+| P02.N1 | non-existence (exit 0) | `unconstrained`: **only** from an empty or singleton boundary set; malformed rows never become `unconstrained` |
+| P02.E3 | UnsupportedInput | a float |
+
+**G. Integration:** Lattice and Fit → 03 (I-01, I-02); Row, Sound, Group, Boundary, Fit → 04 (I-04).
+
+#### G.5.3 PROJECT-03 — Common subdivisions and cycles [P]
+
+**Command `merge`**
+
+| Request bundle `MergeRequest` | Result bundle `MergeResult` |
+|---|---|
+| `lattices`: exactly 2 Lattice rows (copied from P02 with SourceRef roles `lattice_a`/`lattice_b`, **or** given directly with origin `fixture`, as for N-1) · scalars `lattice_a`, `lattice_b` ID (FK→Lattice; which row is a and which is b) · `cycle_start` TIME (O) | `m1`, `period`, `m2`, `row_units`, `identities`, `union` (C), `cycle_check` (C), `SourceRef` |
+
+**A. Objects:** the two input lattices (`a`, `b`) are kept with their input `lattice_id`s.
+
+**B. Properties**
+- `P03.T.M1`: `lattice_id` PK · `width` WIDTH (u) = gcd(w_a, w_b, φ_a − φ_b) · `offset` OFFSET (u) = φ_a mod width.
+- `P03.T.Period`: `lcm` WIDTH (u) = lcm(w_a, w_b); a common period of the widths, **not** a claim of shared lines.
+- `P03.T.M2`: `status` ENUM(exists, no-common-cycle) · `base` TIME (C: exists; the canonical shared line in [0, lcm)) · `period` WIDTH (C: exists; = lcm) · `cycle_units` POS (C: exists; `cols1`, ℓ = lcm/w₁) · `reason` (C: no-common-cycle).
+- `P03.T.RowUnits`: `lattice` ENUM(a, b) PK · `units` POS (`cols1`) = w/w₁.
+- `P03.T.Identity`: `identity` ENUM(width-product, m1-product, coprime-units, cycle-units) PK · `applicable` BOOL · `holds` BOOL (C: applicable). Only width-product applies when M2 does not exist.
+
+**C. Relationships**
+- `P03.T.CycleCheck` (C: `cycle_start` given): `cycle_start` TIME · `on_a`, `on_b` BOOL · `status` ENUM(shared, not-shared).
+- `P03.T.Union` (C: M2 exists and, if a `cycle_start` was given, it is shared): `start` TIME (= `cycle_start` if given and shared, else `base`) · `chain_id` FK→P01 Chain on [ℓ] · `uniform` BOOL.
+
+**D. Operations**
+
+| Op | Definition |
+|---|---|
+| OP.M1 | w₁ = gcd(w_a, w_b, φ_a − φ_b); offset φ_a mod w₁ (02 Prop 7, F2) |
+| OP.PERIOD | lcm(w_a, w_b) |
+| OP.M2 | exists iff (φ_a − φ_b)/gcd(w_a, w_b) is an integer (02 Prop 8); base = the shared line in [0, lcm) |
+| OP.CYCLE | cycle_start on both lattices? (via P02.OP.INDEX) |
+| OP.UNION | on [ℓ] from the start: K = K_{m′} ∪ K_{n′} (P01 join; 05 Prop 6.1) |
+
+**E. Verification**
+
+| ID | Condition |
+|---|---|
+| P03.V1 | w_a/w₁, w_b/w₁, (φ_a − φ₁)/w₁ **and (φ_b − φ₁)/w₁** are integers: M1 contains both lattices (corrected, R2-2: revision 2 omitted φ_b; the φ_a term holds by construction) |
+| P03.V2 | gcd(w_a/w₁, w_b/w₁, (φ_a − φ_b)/w₁) = 1 (coarsest) |
+| P03.V3 | the width-product identity always holds |
+| P03.V4 | if M2 exists: base is on both lattices; m1-product, coprime-units and cycle-units hold |
+| P03.V5 | if not: those three are `applicable = false`; there is no Union |
+| P03.V6 | **(corrected, AR-15)** `uniform` ⇔ one of m′, n′ divides the other; since gcd(m′, n′) = 1 here, ⇔ min(m′, n′) = 1. Checked exhaustively for m′, n′ ≤ 30 (no exception). Master example (4, 3): not uniform; N-12 (1, 3): uniform |
+| P03.V7 | a given `cycle_start` is used only if `shared` |
+
+**F. Errors and non-existence:** P03.E1 InputError/`schema` if there are not exactly 2 lattices, or `lattice_a` = `lattice_b` · P03.N1 `no-common-cycle` · P03.N2 `not-shared` (no Union is built from it).
+
+**G. Integration:** M1 → 04 (I-03); RowUnits, M2 → 06 (I-08); Union → 09 (I-12).
+
+#### G.5.4 PROJECT-04 — Row 1 and boundary preservation [P]
+
+**Command `row1`**
+
+| Request bundle `Row1Request` | Result bundle `Row1Result` |
+|---|---|
+| `lattice`: the M1 Lattice (SourceRef role `row1_lattice`) · `fit_mode` ENUM(G, S) · `rows`, `sounds`, `groups` (copied from P02) · `piece`: Piece | `row1`, `columns`, `alignments`, **`group_spans`** (consumed by I-06), `terminal`, `SourceRef` |
+
+**A. Objects:** `P04.T.Piece`:
+
+| Column | Type | Unit | Req | Meaning |
+|---|---|---|---|---|
+| `piece_id` | ID | — | R PK | |
+| `span_start` (a) | TIME | u | R | on Λ₁; any coordinate, including negative ones (AR-3) |
+| `span_end` | TIME | u | R | on Λ₁; > a |
+| `finish` (t*) | TIME | u | O | default: span_end of the last group of the unique phase-B row (A4, AR-4) |
+| `terminal_start` (t_s) | TIME | u | O | default: = finish. A different value is allowed and is reported as `not-at-finish` (N-5) |
+| `terminal_end` (t_b) | TIME | u | O | absent → terminal status `absent` |
+
+**B. Properties**
+- `P04.T.Row1`: `row1_id` PK · `fit_mode` · `start_abs` INT (`abs1`) = i_abs(a) · `column_count` POS (`cols1`) = i_abs(span_end) − i_abs(a).
+- `P04.T.Column`: `piece_index` NAT PK (`piece`) · `abs_index` INT (`abs1`) · `start`, `end` TIME (u); end = start + w₁.
+
+**C. Relationships**
+- `P04.T.Alignment`: (`row_id`, `kind` ENUM(group, sound), `boundary_index`) PK · `t` TIME (u; the **source coordinate, unaltered**) · `required` BOOL (true for the fit mode's set) · `status` ENUM(aligned, non-aligned) · `abs_index` INT (`abs1`, C: aligned) · `piece_index` INT (`piece`, C: aligned).
+- `P04.T.TerminalSpan`, one row (conditional columns):
+
+| Column | Type | Unit | Present when |
+|---|---|---|---|
+| `status` | ENUM(valid, absent, not-at-finish, off-grid, invalid-span, outside-piece) | — | always |
+| `finish` | TIME | u | always (the designated t*) |
+| `finish_abs` | INT | `abs1` | always (t* is on Λ₁, P04.V4) |
+| `terminal_start` | TIME | u | all except `absent` |
+| `terminal_end` | TIME | u | all except `absent` |
+| `start_abs`, `end_abs` | INT | `abs1` | `valid`, `invalid-span` |
+| `start_piece`, `end_piece` | INT | `piece` | `valid` |
+| `n1` | POS | `cols1` | `valid` (= end_abs − start_abs) |
+| `reason` | TEXT | — | all except `valid` |
+
+The status is decided **in this order**: no terminal_end → `absent`; t_s ≠ t* → `not-at-finish`; t_s or t_b off Λ₁ → `off-grid`; t_b ≤ t_s → `invalid-span`; **t_s < a or t_b > span_end → `outside-piece`** (R2-4: Row 1 covers only the piece, so a terminal must lie inside it); otherwise `valid`.
+
+- `P04.T.GroupSpan`: one row = one group seen on Row 1: (`row_id`, `group_index`) PK · `phase` ENUM(A, B) (copied from the Row) · `span_start`, `span_end` TIME (u, copied) · `start_abs`, `end_abs` INT (`abs1`) · `start_piece`, `end_piece` INT (`piece`). Present for every group, because group span endpoints are required boundaries under G-fit.
+
+**D. Operations:** OP.ROW1 (Λ₁ over the piece; Columns; Alignments via P02.OP.INDEX) · OP.TERMINAL (the status order above; N₁).
+
+**E. Verification**
+
+| ID | Condition | Source |
+|---|---|---|
+| P04.V1 | a and span_end are on Λ₁ | E-6 |
+| P04.V2 | every `required` alignment is `aligned` | F.3 |
+| P04.V3 | `t` equals the copied source coordinate (X.V3) | Statement 8 |
+| P04.V4 | t* is on Λ₁ (conditional on A4; 02 Prop 11, 02a K5) | |
+| P04.V5 | `piece_index` = `abs_index` − `start_abs` for every row; never interchanged (U1) | AR-14 |
+| P04.V6 | valid: n1 = end_abs − start_abs > 0, and a ≤ t_s < t_b ≤ span_end | 02a K5; R2-4 |
+| P04.V7 | coverage ≠ occupancy (no claim of sound in every column) | 02a K4 |
+
+**F. Errors and non-existence:** P04.E1 InputError/`schema`: a required boundary off Λ₁; span endpoints off Λ₁; t* off Λ₁; no unique phase-B row when finish is defaulted · P04.N1–N5 terminal statuses `absent`, `not-at-finish`, `off-grid`, `invalid-span`, `outside-piece`.
+
+**G. Integration:** TerminalSpan → 05 (I-05), 06 (I-09), 07 (I-06); GroupSpan → 07 (I-06); Row1 → 09 (I-21).
+
+#### G.5.5 PROJECT-05 — Polygon and staircase trajectories [P]
+
+**Commands**
+
+| Command | Request bundle | Result bundle |
+|---|---|---|
+| `trajectory` | `curves`: Curve (with SourceRef role `terminal_span` when n1 comes from P04) | **`curves`** (copied; consumed by I-07, I-10), `knots`, `samples`, `second_differences`, `shapes`, `SourceRef` |
+| `refine` | `curve`: Curve · `factor` POS | `curves` (original and refined) · `knots`, `samples`, `shapes` for both · `refined`: Refined |
+| `census` | `n` POS | `census`: CensusRow |
+
+**A. Objects:** `P05.T.Curve`: `curve_id` PK · `n1` POS (`cols1`) · `composition` LIST⟨POS⟩ (the c_j; sum = n1; J = its length).
+
+**B. Properties**
+- `P05.T.Knot`: (`curve_id`, `j` NAT 0 … J) PK · `column` NAT (`term`) = C_j · `height` HEIGHT = j/J.
+- `P05.T.Sample`: (`curve_id`, `representation` ENUM(polygon, staircase), `k` NAT 0 … n1) PK · `height` HEIGHT. `k` is a `term` index.
+- `P05.T.SecondDifference`: (`curve_id`, `representation`, `k` 1 … n1−1) PK · `value` RAT.
+- `P05.T.Shape`: (`curve_id`, `representation`) PK · `class` ENUM(affine, convex, concave, mixed), exclusive.
+- `P05.T.CensusRow`: (`n`, `class`) PK · `count` NAT. **Polygon classification only** (the stated counts concern polygons).
+
+**C. Relationships:** `P05.T.Refined`: (`curve_id`, `factor`) PK · `refined_curve_id` FK→Curve (each c_j × factor) · `polygon_class_same` BOOL · `staircase_class_same` BOOL.
+
+**D. Operations**
+
+| Op | Definition |
+|---|---|
+| OP.POLYGON | for C_j ≤ k ≤ C_{j+1}: y_k = j/J + (k − C_j)/(c_{j+1} J) |
+| OP.STAIRCASE | y_k = j/J with j = max{ j : C_j ≤ k } (02a K6a) |
+| OP.CLASSIFY | Δ²: all 0 → affine; all ≥ 0 → convex; all ≤ 0 → concave; else mixed |
+| OP.REFINE | multiply every c_j by `factor`; classify both representations; compare |
+| OP.CENSUS | classify the polygons of all 2^(n−1) compositions of n |
+
+**E. Verification**
+
+| ID | Condition | Source |
+|---|---|---|
+| P05.V1 | y₀ = 0, y_{n1} = 1, samples non-decreasing | |
+| P05.V2 | polygon affine ⇔ all c_j equal | 02 Prop 13 |
+| P05.V3 | staircase affine ⇔ all c_j = 1 | 02a K6a |
+| P05.V4 | refine: `polygon_class_same` is always true; `staircase_class_same` may be false | 02 Prop 14; F1 |
+| P05.V5 | census: Σ counts = 2^(n−1); affine = τ(n); affine + convex = p(n); affine + concave = p(n) | 06 §5 |
+
+**F. Errors:** P05.E1 InputError/`schema`: composition sum ≠ n1, a part ≤ 0, an empty composition, factor ≤ 0.
+
+**G. Integration:** Curve and Knot → 07 (I-07); Curve and Shape → 08 (I-10); census → 09 (I-13); VERIFY with 06.
+
+#### G.5.6 PROJECT-06 — Divisibility and counting identities [P]
+
+**Command `arithmetic`**
+
+| Request bundle | Result bundle |
+|---|---|
+| `integers`: Integer rows (any number, each with a role) · `pairs`: RowPair requests (O) | for **every** Integer: Divisor, PrimePower, Class, FactorPair, CoprimePair, SquareFactor, AffineStructure; for every pair: PairCheck; `SourceRef` |
+
+**A. Objects:** `P06.T.Integer`: `integer_id` PK · `value` POS · `role` ENUM(terminal-count, cycle-count, row-units, other). The role keeps N₁, ℓ and m′/n′ apart (U2). **Every integer is analysed in full whatever its role**: the row-unit counts 4 and 3 are analysed even if no common cycle exists.
+
+**B. Properties**
+- `P06.T.Divisor`: (`integer_id`, `d`) PK.
+- `P06.T.PrimePower`: (`integer_id`, `p`) PK · `exponent` POS.
+- `P06.T.Class`: `integer_id` PK · `class` ENUM(unit, prime, composite) · `tau` POS · `omega` NAT · `B` POS = 2^ω · `squarefree` BOOL.
+
+**C. Relationships**
+- `P06.T.FactorPair`: (`integer_id`, `a`) PK · `b` (a·b = value).
+- `P06.T.CoprimePair`: (`integer_id`, `a`) PK · `b`.
+- `P06.T.SquareFactor`: (`integer_id`, `d`, `u`) PK · `v` (d²uv = value, gcd(u, v) = 1).
+- `P06.T.AffineStructure`: (`integer_id`, `J`) PK · `c` (J·c = value).
+- `P06.T.PairCheck`: `pair_id` PK · `m_id`, `n_id` FK→Integer · `coprime` BOOL · `product` POS · `product_integer_id` FK→Integer (C: an Integer with that value and role cycle-count is supplied) · `is_coprime_pair_of_product` BOOL (C: same).
+
+**D. Operations:** OP.ARITHMETIC (trial division; exact).
+
+**E. Verification**
+
+| ID | Condition | Source |
+|---|---|---|
+| P06.V1 | tau = #Divisor = #FactorPair = #AffineStructure | 03 §4–5 |
+| P06.V2 | B = #CoprimePair ≤ tau, with equality ⇔ squarefree | 03a B1 |
+| P06.V3 | #SquareFactor = tau | 03a B3; 04a M11 |
+| P06.V4 | prime ⇔ exactly 2 divisors (value ≥ 2); 1 is a unit | 06 §5 |
+| P06.V5 | PairCheck: if coprime and product = ℓ, then (m, n) is a CoprimePair of ℓ | 03 Prop 8.2 |
+| P06.V6 | VERIFY with 05: the AffineStructure rows = the affine census count τ | 05 → 06 |
+
+**F. Errors:** P06.E1 InputError/`schema` for value ≤ 0, or duplicate `integer_id`. ζ identities are reference material only.
+
+**G. Integration:** from 03 (I-08) and 04 (I-09); → 09 (I-14).
+
+#### G.5.7 PROJECT-07 — Main and terminal journeys [P]
+
+**Command `journey`**
+
+| Request bundle `JourneyRequest` | Result bundle `JourneyResult` |
+|---|---|
+| `states`, `edges`, `goals`, `path`: PathStep · `step_groups`: StepGroup (fixture) · `group_spans`: P04 GroupSpan (I-06, collection) · `terminal`: the P04 TerminalSpan (I-06, zero-or-one) · `curve`: the P05 Curve and Knots (I-07, optional) | `journey`, `prefix` (C), **`phases`** (computed by OP.PHASES), `terminal_steps` (C), `episode` (C), `chains` (C: episode produced), `states`, `edges`, `goals` (copied), `SourceRef` |
+
+**A. Objects**
+- `P07.T.State`: `state` ID PK.
+- `P07.T.Edge`: (`from_state`, `to_state`) PK.
+- `P07.T.Goal`: `state` PK.
+- `P07.T.PathStep`: `step_index` NAT PK · `state` FK.
+- `P07.T.StepGroup` (fixture, supplied): `step` POS PK · `row_id` ID · `group_index` NAT. It says which group each step corresponds to (phase assignment, E-8; never inferred).
+- `P07.T.Phase` (**result**, computed by OP.PHASES): `step` POS PK (step i joins PathStep i−1 and i) · `phase` ENUM(A, B) · `start_abs`, `end_abs` INT (`abs1`). For each step, its StepGroup (row_id, group_index) is looked up in the routed GroupSpan rows. A missing or duplicate lookup is an InputError; the lookup is an operation of P07, because routing does not join across documents.
+
+**B. Properties:** `P07.T.Journey`: `journey_id` PK · `status` ENUM(main-journey, not-first-arrival, not-arrived) · `first_arrival_index` NAT (C: not `not-arrived`) · `last_index` NAT · `episode_status` ENUM(produced, journey-not-main, not-arrived, terminal-not-valid, no-terminal-supplied).
+
+**C. Relationships**
+- `P07.T.Prefix` (C: `not-first-arrival`): `step_index` NAT PK (0 … first_arrival_index) · `state`. This is the main journey contained in the path; it is reported and **never silently substituted** for the path.
+- `P07.T.TerminalStep` (C: episode produced): `level` NAT PK · `knot_term` NAT (`term`) = C_level · `knot_abs` INT (`abs1`) = finish_abs + C_level.
+- `P07.T.Episode` (C: episode produced): `episode_id` PK · `journey_id` FK · `n2`, `n3`, `n1` POS (`cols1`) · `skeleton_chain_id` FK→P01 Chain (n₂ + n₃ + n₁; cuts {n₂, n₂ + n₃}).
+
+**D. Operations:** OP.PHASES (StepGroup ⋈ GroupSpan → Phase) · OP.JOURNEY (edges, first arrival, status, prefix) · OP.EPISODE (only if status = main-journey **and** the terminal is supplied with status valid: n₂, n₃ from the phase ranges; terminal steps; skeleton via P01).
+
+**E. Verification**
+
+| ID | Condition |
+|---|---|
+| P07.V1 | every consecutive PathStep pair is an Edge |
+| P07.V2 | main-journey ⇔ first goal index = last_index (04a M1; 05a P4) |
+| P07.V3 | all A steps precede all B steps; step ranges are contiguous; the first B step starts where the last A step ends (A3) |
+| P07.V4 | the terminal starts at the finish: TerminalSpan status valid and its start_abs = finish_abs, which equals the end of the last B step |
+| P07.V5 | the skeleton composition = (n₂, n₃, n₁) (05a P7) |
+| P07.V6 | episode rows exist ⇔ `episode_status` = produced |
+
+**F. Errors:** P07.E1 InputError/`schema`: a path through a missing edge (N-7); a step without a phase; an unknown state · non-existence: `not-first-arrival`, `not-arrived` (journey); `journey-not-main`, `terminal-not-valid` (episode).
+
+**G. Integration:** from 04 (I-06), 05 (I-07); → 08 (I-11); → 09 (I-15).
+
+#### G.5.8 PROJECT-08 — Goals, outcomes and catalogue logic [P]
+
+**Commands**
+
+| Command | Request bundle | Result bundle |
+|---|---|---|
+| `outcome` | `journey` (P07 Journey; required) · `episode` (**conditional:** present iff the journey's episode_status = produced) · `curve`: the **terminal Curve** (P05, role `terminal_curve`; **optional field, required when `episode` is present**) · `shape`: its polygon Shape (P05; same rule as `curve`) · `valuation`: Valuation (required) | `outcome`: Outcome, `SourceRef` |
+| `catalogue` | `items`: CatalogueItem · `complements`: Complement · `implications`: ImplicationRequest | `shared`: Shared · `implications`: Implication |
+
+**A. Objects**
+- `P08.T.Valuation`: `episode_ref` ID PK · `valence` ENUM(success, disappointment) (O; **supplied, never inferred**) · `reference_c` POS (O; c*).
+- `P08.T.CatalogueItem`: (`item_id`, `attribute`) PK.
+- `P08.T.Complement`: (`attribute`, `complement`) PK.
+- `P08.T.ImplicationRequest`: `implication_id` PK · `premise`, `conclusion` LIST⟨ID⟩.
+
+**B. Properties:** `P08.T.Outcome`:
+
+| Column | Type | Req | Meaning |
+|---|---|---|---|
+| `evaluation` | ENUM(evaluated, not-evaluated) | R | `not-evaluated` iff the journey is `not-first-arrival` (it is not a main journey; reason given) |
+| `outcome` | ENUM(incomplete, success, disappointment) | C: evaluated | incomplete ⇔ journey `not-arrived` |
+| `shape` | ENUM | C: completed | the terminal curve's polygon class |
+| `training_match` | BOOL | C: completed and c* given | all c_j of the **terminal composition** = c* |
+| `reason` | TEXT | C: not-evaluated | |
+
+**C. Relationships**
+- `P08.T.Shared`: `attribute` PK (I(C)).
+- `P08.T.Implication`: `implication_id` PK · `valid` · `vacuous` BOOL · `counterexample` ID (C: not valid).
+
+**D. Operations:** OP.OUTCOME · OP.CATALOGUE.
+
+**E. Verification**
+
+| ID | Condition |
+|---|---|
+| P08.V1 | not-arrived ⇔ incomplete; valence then absent |
+| P08.V2 | training_match ⇒ shape affine; with n1 = J·c* fixed, affine ⇔ match (04a M6) |
+| P08.V3 | `valid` ⇔ every item having the premise has the conclusion; `vacuous` ⇔ no item has the premise |
+| P08.V4 | every item has exactly one attribute of each complement pair (05a P5) |
+| P08.V5 | the curve's SourceRef is the same curve as the episode's terminal (X.V2 via I-10/I-11) |
+
+**F. Errors:** P08.E1 InputError: a valence on an incomplete or not-evaluated journey; an outcome requested on a completed episode without a valence (N-10); a training match requested without a terminal curve.
+
+**G. Integration:** from 05 (I-10), 07 (I-11); → 09.
+
+#### G.5.9 PROJECT-09 — Common mathematical representations [P] (completed in this revision)
+
+**Commands**
+
+| Command | Request bundle | Result bundle |
+|---|---|---|
+| `project` | `fixtures`: FixtureReadings (Episode, skeleton **Chain** and Phase from P07; composition) · `unions` (O): P03 Union with its **Chain** (I-12) | `projections`: Projection · `chains` · `witnesses`: Witness |
+| `correspond` | `n` POS · `counts`: P01 CountResult (**I-20**) · `census`: P05 CensusRow (I-13) · `arithmetic`: P06 Class, CoprimePair, FactorPair, SquareFactor (I-14) — all with SourceRef | `correspondences`: Correspondence |
+| `losses` | *(every table of this request is keyed by (`fixture_id`, source key…), filled by `fixture-qualified` maps)* · `fixtures`: two FixtureReadings; their full objects arrive as contributions: `sounds` (P02, I-18), `row1` (P04, I-21), `journeys`, `states`, `edges`, `goals` (P07, I-19), `outcomes` (P08, I-17) | `losses`: Loss |
+
+**A. Objects:** `P09.T.FixtureReading`: `fixture_id` PK · the referenced rows above (by SourceRef only; P09 never recomputes them).
+
+**B. Properties**
+- `P09.T.Projection`: (`fixture_id`, `reading` ENUM(row1-columns, arithmetic, story-steps, boundary-union)) PK · `chain_id` FK→Chain · `unit` ENUM(`cols1`, `unit(n)`, `step`). `boundary-union` comes from I-12; it is informational, with unit `cols1` on [ℓ], and is never treated as Row 1 (06 §8).
+- `P09.T.Correspondence`: (`name` ENUM(cuts-compositions, equal-divisors, affine-divisors, coprime-subsets, factor-square), `n`) PK · `left_count` NAT · `right_count` NAT · `method` TEXT · `holds` BOOL = (left_count = right_count).
+
+| name | left_count from | right_count from |
+|---|---|---|
+| cuts-compositions | P01 `count.partitions` | 2^(n−1) by P09's own enumeration |
+| equal-divisors | P01 `equal_partitions` | P06 `tau` |
+| affine-divisors | P05 census `affine` | P06 `tau` |
+| coprime-subsets | P06 #CoprimePair | 2^ω from P06 `omega` |
+| factor-square | P06 #FactorPair | P06 #SquareFactor |
+
+**C. Relationships**
+- `P09.T.Witness`: `witness_id` PK · `fixture_a`, `fixture_b` FK · `same_skeleton` BOOL · `differs_in` LIST⟨ID⟩ (properties whose full values differ).
+- `P09.T.Loss`: (`fixture_pair`, `property`) PK · `status` ENUM(preserved, forgotten): **forgotten** iff the full objects differ in the property and the projections are equal.
+
+**D. Operations**
+
+| Op | Definition |
+|---|---|
+| OP.PROJECT | row1-columns: the Episode skeleton chain; arithmetic: the same n and composition read as a sum (n = n₂ + n₃ + n₁); story-steps: from the Phase rows, the number of steps in A and B, as a chain on [steps] |
+| OP.CORRESPOND | as in the table above: counts taken from upstream rows and compared |
+| OP.LOSSES | for each property in {n, block order, block lengths, equality, cuts, w₁, durations, sound attributes, heights, offsets, fit mode, states, graph, goal, valence}, compare the full values and the projections of the two fixtures |
+
+**E. Verification**
+
+| ID | Condition |
+|---|---|
+| P09.V1 | the row1-columns and arithmetic readings have the same n and composition |
+| P09.V2 | story-steps uses unit `step`; any difference from row1-columns is reported, not forced (README M-H2) |
+| P09.V3 | every Correspondence `holds` (05 Bijections 2.1, 3.1, 4.1, 6.2, 7.1) |
+| P09.V4 | at least one Witness has `same_skeleton` and a non-empty `differs_in` (05 Prop 13.1) |
+| P09.V5 | Loss: n, order, lengths, equality and cuts are never `forgotten` (06 §9) |
+
+**F. Errors:** P09.E1 InputError: a reading with an unknown reading type; comparing chains of different n as the same fixture; a missing upstream row for `correspond`.
+
+**G. Integration:** from 01, 03, 05, 06, 07 (I-12 … I-15); → 10.
+
+#### G.5.10 PROJECT-10 — Integration [P] (completed in this revision)
+
+**Command `machine`**
+
+| Request bundle `MachineRequest` | Result bundle `MachineReport` |
+|---|---|
+| `fixtures`: fixture input documents (by SHA) · `plan`: StagePlan · **`requirements`: StageRequirement** · `edges`: the approved edge rule set (by SHA) | `stages`: Stage · `contributions`: Contribution (outcomes only) · `edges`: EdgeCheck · `status`: MachineStatus · `assumptions`: Assumption · `limitations`: Limitation |
+
+**A. Objects:**
+- `P10.T.StagePlan`: one row = one **planned stage** (the planned identity, known before anything runs): (`fixture_id`, `stage_id`) PK · `component` ID · `command` ID.
+- `P10.T.StageRequirement`: (`fixture_id`, `stage_id`, `requires_stage`, **`edge_id`**) PK (one row per carrying edge; revision 8, A) · `mode` ENUM(required, optional). **Scheduling follows the optional-dependency rules table below** (revision 8, C): a required requirement that is blocked makes this stage blocked; a required requirement that is not-run, routing-error or failed makes it not-run; an optional requirement that is blocked lets the stage run without that field; an optional requirement that is not-run, routing-error or failed makes the stage not-run. Examples: P07 `journey` requires P04 (required) and P05 (**optional**), so with N-4 (blocked P05) the journey still runs and reports episode_status `terminal-not-valid`. P08 `outcome` requires P07 (required) and P05 (optional), so with N-11 it runs and reports `incomplete`. P06 requires P03 (required) and P04 (optional: terminal-count only if valid).
+
+**B. Properties:** `P10.T.Stage` (**scheduling status ≠ execution status**):
+
+| Column | Type | Req | Meaning |
+|---|---|---|---|
+| `fixture_id`, `stage_id` | ID | R PK | |
+| `schedule` | ENUM(completed, blocked, not-run, routing-error, failed) | R | **completed:** ran and published. **blocked:** a required input is a mathematical non-existence result. **not-run:** a requirement was not-run, routing-error or failed (see the optional-dependency table below). **routing-error:** a required contribution failed to route, or the request-level SORT failed, **before** any invocation (no run_id). **failed:** prepared and executed, with a non-ok execution status or a refused publication (has a run_id) |
+| `run_id` | RUN | C | completed or failed only; **a blocked or not-run stage has no invocation** |
+| `execution` | INFRA-02 status ENUM | C | completed or failed only |
+| `publication` | ENUM(accepted, refused) | C | completed or failed only |
+| `blocked_by` | ID | C | blocked or not-run: the requirement stage |
+| `reason` | TEXT | C | not completed |
+
+**Optional-dependency rules** (a requirement with `mode` = optional):
+
+| The optional dependency … | The consumer … | Report |
+|---|---|---|
+| completed (published) | runs, with the input included | normal |
+| **blocked** (mathematical non-existence) | runs **without** that input; its field is absent | stage note: "optional input absent: blocked by <stage>" |
+| **routing-error** | is **not-run** | the defect stays visible; it is never treated as non-existence |
+| **failed** (execution or publication) | is **not-run** | the failure stays visible |
+| not-run | is **not-run** | |
+
+Only legitimate mathematical non-existence lets a stage proceed without an input; every defect stops its dependants.
+
+`P10.T.MachineStatus` (one row): `status` ENUM(complete, complete-with-nonexistence, incomplete) · `completed`, `blocked`, `not_run`, `routing_error`, `failed` NAT (stage counts).
+- **complete:** every stage completed.
+- **complete-with-nonexistence:** some stages blocked or skipped optional inputs only because of mathematical non-existence, and nothing failed.
+- **incomplete:** any routing-error, failed or not-run caused by a defect.
+
+**C. Relationships**
+- `P10.T.EdgeCheck`: one row = one routing attempt for one planned consumer stage: (`fixture_id`, `edge_id`, `to_stage`) PK · `from_run` RUN (the producer's published run; R) · `outcome` ENUM(routed, blocked, routing-error) · `to_run` RUN (**C: only once the consumer has been prepared**, which happens only after `routed`) · `reason` (C).
+- `P10.T.EdgeCheckItem`: (`fixture_id`, `edge_id`, `to_stage`, `check`) PK · `check` ENUM(X.V1, X.V2, X.V3, X.V4, version, units, assumptions) · `passed` BOOL · `detail` TEXT.
+- (`StageRequirement` replaces the revision-4 StageDependency.)
+
+**D. Operations:** OP.SCHEDULE (topological order of StagePlan) · OP.RUN (INFRA-02 `prepare` → `execute` → `publish`) · OP.BUILD-INPUT (copy published rows, add SourceRef) · OP.CHECK-EDGE (§G.6 checks).
+
+**E. Verification**
+
+| ID | Condition |
+|---|---|
+| P10.V1 | every completed stage has a published, intact result row (INFRA-02) |
+| P10.V2 | every edge's EdgeCheck passed before its consumer ran |
+| P10.V3 | a non-existence result blocks dependants; it never becomes `failed` or a number |
+| P10.V4 | blocked, not-run and **routing-error** stages have no `run_id`; an EdgeCheck has a `to_run` only after the consumer was prepared |
+| P10.V5 | the report lists assumptions A1–A6 and the limitations |
+
+**F. Errors:** a failed stage (crash, timeout, invalid output, refused publication) gives `schedule` = failed, and dependants are not-run. P10 itself exits 0 with the report, unless its own trusted configuration is broken (exit 1).
+
+**G. Integration:** runs 01–09 (I-16). Contains no mathematics.
+
+---
+
+### G.6 Integration table (DATA edges, complete fields)
+
+| Edge | Producer: table(columns) | Consumer: bundle.field (columns) | SourceRef role | Precondition |
+|---|---|---|---|---|
+| I-01 | P02 Fit(status, lattice_id) + Lattice(width, offset), row of phase A | P03 MergeRequest.lattices[a] (width, offset) | `lattice_a` | Fit status = fitted; mode = the requested fit mode |
+| I-02 | the same, phase B row | P03 MergeRequest.lattices[b] | `lattice_b` | as I-01; a different row |
+| I-03 | P03 M1(width, offset) | P04 Row1Request.lattice | `row1_lattice` | the P03 run's SourceRefs are I-01/I-02 of the same fixture |
+| I-04 | P02 Row, Sound, Group (all columns) | P04 Row1Request.rows, sounds, groups | `row`, `sound`, `group` | the same P02 run(s) as I-01/I-02 |
+| I-05 | P04 TerminalSpan(n1, status) | P05 Curve.n1 | `terminal_span` | status = valid; otherwise the P05 stage is **blocked** |
+| I-06 | P04 TerminalSpan (pipeline `terminal`, zero-or-one) + GroupSpan (pipeline `group_spans`, one-or-more): **one producer** | P07 JourneyRequest.terminal, .group_spans | `terminal_span`, `group_span` | the same P04 run; P07 computes Phase from StepGroup ⋈ GroupSpan (OP.PHASES) |
+| I-07 | P05 Curve(composition) + Knot(j, column) | P07 JourneyRequest.curve | `terminal_curve` | the curve's `terminal_span` SourceRef = the I-06 P04 row |
+| I-08 | P03 RowUnits(units) + M2(cycle_units, status) | P06 Integer (role row-units; role cycle-count, C: M2 exists) | `row_units`, `cycle` | row-units always; cycle-count only if M2 exists |
+| I-09 | P04 TerminalSpan(n1) | P06 Integer (role terminal-count) | `terminal_count` | status = valid |
+| I-10 | P05 Curve(composition) + Shape(polygon class) | P08 OutcomeRequest.curve, shape | `terminal_curve`, `terminal_shape` | the same curve as I-07 |
+| I-11 | P07 Journey, Episode | P08 OutcomeRequest.journey, episode | `journey`, `episode` | — |
+| I-12 | P03 Union + its Chain | P09 `ProjectRequest.unions` → Projection reading `boundary-union` | `union` | M2 exists; otherwise the field is absent (optional requirement) |
+| I-13 | P05 CensusRow | P09 CorrespondRequest | `census` | n equal |
+| I-14 | P06 Class, CoprimePair, FactorPair, SquareFactor | P09 CorrespondRequest | `arithmetic` | n equal |
+| I-15 | P07 Episode(skeleton), Phase | P09 ProjectRequest | `episode`, `phases` | — |
+| I-16 | every stage | P10 report | — | — |
+| **I-17** | P08 Outcome(evaluation, outcome, shape) | P09 LossesRequest | `outcome` | the same fixture (R2-5) |
+| **I-18** | P02 Sound (one-or-more): **one producer** | P09 LossesRequest.sounds | `sound` | the same fixture |
+| **I-21** | P04 Row1 (exactly-one) | P09 LossesRequest.row1 | `row1` | the same fixture (split from the revision-5 I-18, which had two producers) |
+| **I-19** | P07 Journey(status) + State, Edge, Goal (published by P07 `journey`) | P09 LossesRequest | `journey`, `graph` | the same fixture |
+| **I-20** | P01 CountResult(partitions, equal_partitions) | P09 `CorrespondRequest.counts` | `counts` | n equal (AR-20) |
+
+**Every edge** checks X.V1–X.V4 (§G.1.4), interface versions, units (U1, U2), the recorded assumptions, and propagates non-existence as `blocked`, never as numbers.
+
+---
+
+### G.7 Master example as tables (fixture `M`, corrected per AR-1)
+
+#### G.7.1 Input rows (fixture M)
+
+**P02.T.Row:** `row2` phase A · `row3` phase B.
+
+**P02.T.Sound** (u)
+
+| row_id | group_index | sound_index | start | end |
+|---|---|---|---|---|
+| row2 | 0 | 0 | 0 | 3/2 |
+| row2 | 0 | 1 | 3/2 | 2 |
+| row2 | 1 | 0 | 2 | 7/2 |
+| row2 | 1 | 1 | 7/2 | 4 |
+| row3 | 0 | 0 | 4 | 5 |
+| row3 | 0 | 1 | 5 | 11/2 |
+| row3 | 1 | 0 | 11/2 | 13/2 |
+| row3 | 1 | 1 | 13/2 | 7 |
+| row3 | 2 | 0 | 7 | 8 |
+| row3 | 2 | 1 | 8 | 17/2 |
+| row3 | 3 | 0 | 17/2 | 19/2 |
+| row3 | 3 | 1 | 19/2 | 10 |
+
+**P04.T.Piece:** span [0, 13]; finish default (= 10); terminal_start default; terminal_end 13.
+**P05:** composition (2, 2, 2).
+**P07:**
+- states A, A1, M, B1, B2, B3, B;
+- edges A→A1, A1→M, M→B1, B1→B2, B2→B3, B3→B, B→B3;
+- goal {B};
+- path A … B (7 states).
+
+**P08:** valence success; c* = 2.
+
+#### G.7.2 Expected rows by stage (exact; independently recalculated by ChatGPT for stages A–D)
+
+**A — P02 `fit-rows`, modes G and S**
+
+| set_id | B | width | offset | native (G) | multiples | V4 |
+|---|---|---|---|---|---|---|
+| row2.G | 0, 2, 4 | 2 | 0 | 0, 1, 2 | 1, 1 | ✓ |
+| row2.S | 0, 3/2, 2, 7/2, 4 | 1/2 | 0 | — | 3, 1, 3, 1 | ✓ |
+| row3.G | 4, 11/2, 7, 17/2, 10 | 3/2 | 1 | 2, 3, 4, 5, 6 | 1, 1, 1, 1 | ✓ |
+| row3.S | 4, 5, 11/2, 13/2, 7, 8, 17/2, 19/2, 10 | 1/2 | 0 | — | 2, 1, 2, 1, 2, 1, 2, 1 | ✓ |
+
+- P02.V5: width_G/width_S = 4 for row2 and 3 for row3.
+- `skeleton`: row2 (1, 1) on [2]; row3 (1, 1, 1, 1) on [4].
+
+**B — P03 `merge` (row2.G, row3.G; no cycle_start)**
+- M1: w₁ = 1/2, offset 0.
+- lcm 6.
+- M2: exists, base 4, ℓ = 12.
+- RowUnits: a 4, b 3.
+- Identities: all 4 applicable and holding.
+- Union: start 4; chain (12, {3, 4, 6, 8, 9}) = (3, 1, 2, 2, 1, 3); `uniform` false (min(4, 3) ≠ 1).
+
+**C — P04 `row1` (G)**
+- Row1: start_abs 0; column_count 26.
+- Group alignments (required, aligned; abs = piece here because a = 0): row2 0, 4, 8; row3 8, 11, 14, 17, 20.
+- Sound alignments (not required; all aligned here because g^S = w₁): row2 0, 3, 4, 7, 8; row3 8, 10, 11, 13, 14, 16, 17, 19, 20.
+- TerminalSpan: valid; finish 10; finish_abs 20; terminal 10 → 13; start_abs 20, end_abs 26; start_piece 20, end_piece 26; n1 6.
+
+**D — P05 `trajectory` (c = (2, 2, 2))**
+- Knots: (j, term, height) = (0, 0, 0), (1, 2, 1/3), (2, 4, 2/3), (3, 6, 1).
+- Polygon samples 0, 1/6, 1/3, 1/2, 2/3, 5/6, 1 → affine.
+- Staircase samples 0, 0, 1/3, 1/3, 2/3, 2/3, 1 → Δ² = 1/3, −1/3, 1/3, −1/3, 1/3 → mixed.
+- `refine` ×2: (4, 4, 4) is polygon affine (same); (1, 1, 1, 1, 1, 1) → (2, …, 2) changes staircase affine → mixed.
+- `census` n = 6: affine 4, convex 7, concave 7, mixed 14.
+
+**E — P06 `arithmetic`** (integers: 6 terminal-count, 12 cycle-count, 4 and 3 row-units; pair (4, 3))
+
+| value | role | divisors | class | τ | ω | B | squarefree |
+|---|---|---|---|---|---|---|---|
+| 6 | terminal-count | 1, 2, 3, 6 | composite | 4 | 2 | 4 | yes |
+| 12 | cycle-count | 1, 2, 3, 4, 6, 12 | composite | 6 | 2 | 4 | no |
+| 4 | row-units | 1, 2, 4 | composite | 3 | 1 | 2 | no |
+| 3 | row-units | 1, 3 | prime | 2 | 1 | 2 | yes |
+
+- 6: affine structures (1, 6), (2, 3), (3, 2), (6, 1).
+- 12: coprime pairs (1, 12), (3, 4), (4, 3), (12, 1); square factors 4 (d = 1) + 2 (d = 2: (2, 1, 3), (2, 3, 1)) = 6 = τ.
+- PairCheck (4, 3): coprime; product 12; is a coprime pair of 12.
+
+**F — P07 `journey`**
+- Phases: steps 1–2 A [0, 4], [4, 8]; steps 3–6 B [8, 11], [11, 14], [14, 17], [17, 20] (abs1).
+- Journey: main-journey, first 6, last 6, episode produced.
+- TerminalSteps: (level, term, abs) = (0, 0, 20), (1, 2, 22), (2, 4, 24), (3, 6, 26).
+- Episode: n2 8, n3 12, n1 6; skeleton (26, {8, 20}) = (8, 12, 6).
+
+**G — P08**
+- `outcome`: evaluated; success; affine; training_match yes.
+- `catalogue` (E1–E4): Shared {completed}.
+  - {success} ⇒ {affine}: invalid (E2).
+  - {affine} ⇒ {success}: invalid (E3).
+  - {incomplete} ⇒ {success}: valid, vacuous.
+
+**H — P09**
+- `project`: row1-columns (26, {8, 20}) unit `cols1`; arithmetic 26 = 8 + 12 + 6; story-steps (6, {2}) = (2, 4) unit `step`.
+- `correspond` n = 6: cuts-compositions 32 = 32; equal-divisors 4 = 4; affine-divisors 4 = 4; coprime-subsets 4 = 2²; factor-square 4 = 4.
+- `losses` (M against its integer twin): w₁ and durations forgotten; n, order, lengths, equality and cuts preserved.
+
+**P10:** all stages completed and published; all EdgeChecks passed.
+
+#### G.7.3 Coordinate fixtures (AR-14), verified exactly
+
+| Fixture | Change from M | Λ₁ | Piece start a | i_abs(a) | Row 2 group boundaries (abs / piece) | Finish (abs / piece) | Terminal (abs / term) | M2 base (in [0, 6)) |
+|---|---|---|---|---|---|---|---|---|
+| **S-1** non-zero start | every time + 4 (span [4, 17]) | w₁ 1/2, φ₁ 0 (row3 offset 1/2) | 4 | 8 | 8, 12, 16 / 0, 4, 8 | 28 / 20 | 28 … 34 / 0 … 6 | 2 |
+| **S-2** negative start | every time − 3 (span [−3, 10]) | w₁ 1/2, φ₁ 0 (row2 offset 1, row3 offset 1) | −3 | −6 | −6, −2, 2 / 0, 4, 8 | 14 / 20 | 14 … 20 / 0 … 6 | 1 |
+
+**Expected:**
+- `piece` and `term` columns are identical to fixture M;
+- `abs1` columns differ by +8 and −6;
+- every count (26, 6, 12) is unchanged.
+
+These fixtures catch any code that uses an absolute index as a local one. In S-1 the M2 base (2) lies before the piece; a requested `cycle_start` of 8 is shared and is used for the union (P03.V7).
+
+---
+
+### G.8 Negative fixtures and counterexamples (each with its request)
+
+| ID | Request (command: changed rows) | Expected result rows | Kind |
+|---|---|---|---|
+| N-1 | P03 `merge`: lattices given directly (origin fixture): (2, 0), (3/2, 5/4) | M1 w₁ 1/4; RowUnits 8, 6; M2 `no-common-cycle`; only width-product applicable; no Union | non-existence |
+| N-2 | P02 `fit-set`: points [] and [0] | Fit `unconstrained` for both | non-existence |
+| N-3 | P02 `fit-rows`: a sound start written as `0.5` | error UnsupportedInput / float, with path | error |
+| N-4 | P04 `row1`: terminal_end 53/4 | TerminalSpan `off-grid` | non-existence |
+| N-5a | P04: terminal_end 10 (≤ t_s) | `invalid-span` (start_abs 20, end_abs 20) | non-existence |
+| N-5b | P04: terminal_start 21/2, finish unchanged 10 | `not-at-finish` | non-existence |
+| N-6 | P07: path …, B, B3, B | Journey `not-first-arrival` (6, 8); Prefix A … B; episode_status `journey-not-main` | non-existence |
+| N-7 | P07: path A, M, … | error: missing edge A→M | error |
+| N-8 | P05 `trajectory`: n1 5, c (3, 2) | polygon convex | counterexample |
+| N-9 | P08 `outcome`: terminal curve (3, 3, 3), c* 2 | affine; training_match false | counterexample |
+| N-10 | P08 `outcome`: no valence on a completed episode; or a valence with the E5 journey | error | error |
+| N-11 | P07: path A, A1, M, B1; then P08 | `not-arrived`; episode_status `not-arrived`; outcome incomplete | non-existence |
+| **N-12** | P03 `merge`: lattices (1/2, 0), (3/2, 0) | w₁ 1/2; RowUnits 1, 3; ℓ 3; Union (1, 1, 1) **uniform true** (AR-15) | counterexample |
+| M′ | P02/P04: row2 group 0 sounds [0, 5/4], [5/4, 2] | S-fit width 1/4; sound 5/4 `non-aligned` under G; Row 1 still 26 columns | valid |
+| Gap-in-group | P02: row2 group 0 sounds [0, 1/2], [3/2, 2] (a gap inside the group) | group span [0, 2] unchanged; valid (AR-1 qualification) | valid |
+| Blocked | P10 with N-4 | P05 `blocked` (blocked_by the P04 stage); P07 episode `terminal-not-valid`; no run_id for the blocked stage | non-existence |
+
+---
+
+### G.9 Architecture verification
+
+#### G.9.1 The nine checks
+
+| # | Check | Result |
+|---|---|---|
+| 1 | every required input has a defined source | ✓ request bundles in §G.5; SourceRef in §G.1.4; edges in §G.6 |
+| 2 | every output has a defined meaning | ✓ row statements and column meanings |
+| 3 | every relationship has a verification condition | ✓ category E; X.V1–V4; edge preconditions |
+| 4 | every operation has a source or an identified engineering decision | ✓ §G.5 sources; AR decisions in §G.11 |
+| 5 | accepted components remain compatible | ✓ P01 mapped to accepted functions; INFRA-01/02 unchanged; KeyPart/SourceRef are new per-project schemas |
+| 6 | no undocumented conversions | ✓ §G.1.3: OP.INDEX only; piece/term defined as differences |
+| 7 | no dependency cycles | ✓ §G.3: all edges go upward |
+| 8 | non-existence never becomes a number | ✓ status ENUMs; P10 `blocked` |
+| 9 | no conjecture becomes a fact | ✓ no musical or narrative claims in any table; valence supplied |
+
+#### G.9.2 Completeness checks (ChatGPT, review of revision 1)
+
+| Check | Result in revision 2 |
+|---|---|
+| every command has request and result bundles | ✓ 21 commands, §G.5 command tables |
+| every referenced table and column exists | ✓ by construction; to be confirmed by the traceability tool (§G.12) |
+| every primary and foreign key is defined | ✓ PK/FK columns in every table |
+| every derived value has an operation | ✓ Op tables |
+| every operation has verification IDs | ✓ |
+| every negative fixture is representable | ✓ §G.8 names the request bundle and fields (N-1 direct lattices, N-2 `fit-set`, N-5b `terminal_start`) |
+| every DATA edge has complete source and destination fields | ✓ §G.6 |
+| §G.2, §G.3, §G.5.G and §G.6 are reconciled | ✓ (03→06, 04→06 added everywhere) |
+| planned vs completed verification is distinguished | ✓ the "Verification state" column in §G.2 |
+
+*An honest limit:* these checks were made by reading. A machine check (the traceability tool, §G.12) is planned for checkpoint A and will be the first proof.
+
+---
+
+### G.10 Historical 24 jobs: cross-reference
+
+**Class:** **M** supported by the abstract machine (exact, supplied inputs) · **E** Phase-2 engineering (not authorized) · **U** unresolved mathematics first (Fallback Method) · **X** empirical (outside scope, 06 §13).
+
+| Job | Short title | Supported by | Class | What remains |
+|---|---|---|---|---|
+| 01 | MIDI/JSON ingestion | INFRA-01 | E | P2-01, P2-03 |
+| 02 | audio, sheet music | — | U + X | approximate fit (open problem 1) |
+| 03 | playback | — | E | P2-05 (reliability gate) |
+| 04 | loop discovery | — | U | define recurrence (P2-04) |
+| 05 | phrasing, breath | — | X | Statement 19 untested |
+| 06 | storyboard binding | P07 (supplied) | M / X | automatic binding |
+| 07 | row assignment | P02 input (supplied) | M / U | allocation algorithm |
+| 08 | Stage A fitting | **P02** | M | measured data needs open problem 1 |
+| 09 | grid u without snapping | **P02.OP.INDEX**, §G.1.3 | M | — |
+| 10 | Stage B merger | **P03** | M | M1 chosen conditionally (02 Rem 10.2) |
+| 11 | uniformity verification | **P03.V1–V2**, P04.V2 | M | — |
+| 12 | Row 1, identity | **P04** | M / U | identity is an analogy (Statements 3, 14) |
+| 13 | journey 1 + 1 | **P07** | M | "= 2" is an analogy |
+| 14 | terminal and outcome | **P04, P07, P08** | M / U | gesture detection |
+| 15 | 2D graph | **P05** | M | H₁ vs H₂ (open problem 3) |
+| 16 | cross-piece comparison | **P10**, P09 | M / X | meaning untested |
+| 17–19 | displays | P03/P05 tables | E | P2-02 |
+| 20 | animation | — | E | outside current phases |
+| 21 | audit inspector | INFRA-02 records, CSVs, §G.5 tables | M (non-GUI) / E | GUI |
+| 22 | regression gates | `run_all_checks.py`, checkpoints | M | — |
+| 23 | authentic validation | — | X | out of scope |
+| 24 | final demonstration | **P10** (abstract) | M / E | the visual machine is Phase 2 |
+
+This is a planning overview, not an authorization.
+
+---
+
+### G.11 Decisions AR-1 … AR-16
+
+| # | Decision | Status |
+|---|---|---|
+| AR-1 | corrected master fixture (§G.7.1); spans are defined by their outer endpoints only, with **no** occupancy requirement (gap-in-group fixture) | **accepted** (ChatGPT r1) |
+| AR-2 | groups of a row do not overlap (P02.V7): a modelling restriction | **accepted** |
+| AR-3 | the piece may start at any time on Λ₁, including negative times; absolute and local indices kept separate (AR-14) | **accepted** |
+| AR-4 | default finish = the last group end of the **unique** phase-B row; terminal start is a separate column (P04.T.Piece) | **accepted** |
+| AR-5 | domain validation uses InputError/`schema`; INFRA-01 is unchanged | **accepted** |
+| AR-6 | object identity: replaced by AR-13 | **revised** |
+| AR-7 | P10 copies published values only, verified by X.V1–V4 | **accepted** |
+| AR-8 | H₁ height samples: deferred until an input contract exists; stays in the mathematical reference | **accepted (deferred)** |
+| AR-9 | 03→06 and 04→06 are DATA; 05→06 is VERIFY; reconciled in §§2, 3, 5, 6 | **accepted** |
+| AR-10 | a command may run several operations; operation IDs stay distinct | **accepted** |
+| AR-11 | registry schemas represent the wire tables; operations enforce domain invariants | **accepted** |
+| AR-12 | P02 bundles P01 for `skeleton` (M-A4) only; the fitting does not use P01 | **accepted** |
+| AR-13 | source references by (`origin`, document SHA, `source_run`, `source_table`, typed `source_key`); a multi-source `SourceRef` table; X.V1–V4 | **for review** |
+| AR-14 | coordinate systems `u`, `nat(L)`, `abs1`, `piece`, `term`, plus count units; fixtures S-1, S-2 | **for review** |
+| AR-15 | P03.V6 corrected: the union is uniform ⇔ one block count divides the other (⇔ min = 1 in the coprime case); exhaustive check to 30; N-12 | **for review** |
+| S-AR-1 | **the Author's universal tagged-data sorter** is supporting infrastructure INFRA-03 `machine_sorter` (not an eleventh project): rule tables + checker + sorter (§G.4.4); it is built after INFRA-02 is published and before PROJECT-01 1.1.0 | **for review** |
+| S-AR-2 | rule tables are the **single source** of every column dictionary; project registry schemas are generated from them (refines AR-11); the §G.5 markdown is checked against them (S.K8) | **for review** |
+| S-AR-3 | the rule set is pinned once per tagged document by its SHA-256, so a per-record schema version is not needed (difference from ChatGPT's list); an optional strict tagged-CSV reader for people is deferred | **for review** |
+| S-AR-4 | tables whose columns are all key columns are supplied as `row` records (revision 4: a record **kind**, replacing the `@row` tag) | **for review** |
+| S-AR-5 | the sorter checks **structure only** (types, units, keys, FKs, presence, conditions, cardinality, the closed S.C catalogue); mathematical invariants stay in each executable's category E; the sorter never invents, corrects, converts or overwrites | **for review** |
+| AR-16 | complete request and result bundles for all 21 commands; the P04 terminal_start column; the P06 analysis of every role; the P07 prefix and episode_status; the P08 terminal curve and `not-evaluated`; P09 and P10 complete; P10 scheduling ≠ execution | **for review** |
+| S-AR-6 | five record kinds (cell, row, scalar, empty-table, absent); an empty list ≠ an empty table; no nesting below cells | **for review** |
+| S-AR-7 | each table appears in at most one field of a bundle, so the destination identity is (table, key) and records carry no field; P01 ChainPair refers to chains by key | **for review** |
+| S-AR-8 | `ForeignKeyRule`: whole-tuple foreign keys with presence and scope; `RelationRule`: offset < width made explicit | **for review** |
+| S-AR-9 | routing = an **ordered pipeline** (Edge, EdgeStep: start, join, filter, expect, status; EdgeMap) with the outcomes routed, blocked and routing-error; the order fixes when selection, joins, cardinality and mathematical status are checked (revision 5); computations stay in executables (P04 GroupSpan) | **for review** |
+| S-AR-11 | **sections and ownership** (the Author): one logical master structure; a section = (rule set, bundle) owned by one executable and job; a section instance = one sealed document; `SectionRule` + SORT step 3a + S.K11; no shared mutable table (§G.4.4.12) | **for review** |
+| S-AR-12 | **writer identity from trusted context** (WriterContext: the invocation's component and command, the rule set, the fixture or edge and its stage), never from provenance; SectionWriter rows; output = exactly one job writer (revision 8) | **for review** |
+| S-AR-13 | **section store** (S.OP.STORE/LOAD): no-overwrite creation via `os.link`, fail closed; an append-only hash-chained ledger with an optional trusted head anchor; restart verification by SHA-256, not by HMAC; INFRA-02 `publish` unchanged (revision 8) | **for review** |
+| S-AR-10 | a hand-written bootstrap schema reads the rule tables; the self-describing meta rule set is a cross-check only | **for review** |
+
+**Identifier note:** ChatGPT's review of revision 2 used AR-17 … AR-20 for its findings; that review was recovered and is mapped above. The sorter decisions use the S-AR namespace.
+
+**ChatGPT's revision-2 findings, now received** (relayed with the review of revision 4), and their status:
+
+| Finding | Correction | Status |
+|---|---|---|
+| AR-13 complete source identities | R2-1 (`ref_id` key) and §G.1.4 | **accepted** |
+| AR-17 merger verification (both offsets; gcd(w_a/w₁, w_b/w₁, (φ_a − φ_b)/w₁) = 1; for N-1 the wrong form gives gcd(8, 6, 0) = 2, the right form gcd(8, 6, −5) = 1) | R2-2; P03.V1–V2 | **accepted** |
+| AR-18 group gaps and skeletons ([0, 2], [3, 5] → (2, 1, 2)) | R2-3; P02.V8 reworded in revision 5 (chronological, not alternating) | **accepted** |
+| AR-19 finite terminal coverage ([10, 14] in [0, 13]) | R2-4 (`outside-piece`) | **accepted** |
+| AR-20 integration completeness | revision 5: result bundles now publish Sound (P02), Chain (P03), GroupSpan (P04), Curve (P05), Chain, Phase, State, Edge, Goal (P07); I-20 (P01 → P09 `correspond`); I-12 receives `ProjectRequest.unions`; P10 separates the planned stage (StagePlan) from the invocation (`to_run` only after prepare); `routing-error` has no run_id; optional requirements let P07/P08 run for N-4/N-11 | **for review** |
+
+**Revision-2 defects corrected in revision 4,** inferred from the headings ChatGPT gave and to be checked against its review:
+
+| # | Defect | Correction |
+|---|---|---|
+| R2-1 | SourceRef primary key (derived_table, derived_key, role) collides when one role has several sources | `ref_id` primary key; the full tuple is unique (§G.1.4) |
+| R2-2 | P03.V1 omitted (φ_b − φ₁)/w₁, so it did not prove that M1 contains lattice b | added (§G.5.3) |
+| R2-3 | the group skeleton ignored gaps between groups (allowed by AR-2) | cuts at every group start and end; `SkeletonBlock` kinds group and gap (§G.5.2) |
+| R2-4 | a terminal span could extend beyond the piece that Row 1 covers | status `outside-piece`; P04.V6 (§G.5.4) |
+| R2-5 | the P09 `losses` inputs and P08 → P09 had no integration edges | I-17, I-18, I-19 (§G.6) |
+
+---
+
+### G.12 How code and tests reference this architecture
+
+| Element | Rule |
+|---|---|
+| package | `projectNN_<name>/`: `rules/` (the approved rule set: request and result rules, as a `machine-sorter.rules` document plus CSV), `core.py` (operations), `cli.py` (commands: decode → INFRA-03 sort → operation → tag → encode), tests, INTERFACE, COMPLETION_RECORD, evidence. The registry schemas are **generated** from the rules (AR-18) |
+| docstrings | the first line names the operation ID, for example `"""P02.OP.FIT — …"""` |
+| tests | named by verification, error or fixture ID (`test_P02_V4_…`, `test_N_12_…`); every V-ID and E-ID has at least one test |
+| fixtures | `master_example/`: §G.7.1 inputs and §G.7.3/§G.8 fixtures as request documents; §G.7.2 expected rows as tables |
+| traceability tool | is the INFRA-03 rule checker (S.K8, S.K9) plus an ID scan of code and tests: one CSV row per ID, implemented? tested? It is the machine check behind §G.9.2 |
+| changes | a change to a table or operation changes this architecture first (reviewed), then the code |
+
+---
+
+### G.13 Changes
+
+**Revision 9** (localized, after ChatGPT's review of revision 8, which accepted S-AR-12 and S-AR-13 in principle; **proposed as the final architecture before consolidation and the staged INFRA-03 implementation**):
+- **STORE bound to verified bytes** by calling INFRA-02 `Runner.publish` unchanged into a unique temp name, then linking; the stored section is exactly the verified output; `normalization-mismatch`.
+- **Assembled inputs:** each contribution's WriterContext is authorized separately; the `assembled` context and SectionContributor rows; `contributors_sha256` in the ledger.
+- **`fixture-qualified`** uses the source fixture's ID from the producing stage, verified against the SourceRef chain.
+- **Section-store implementation acceptance conditions SS-1 … SS-7:** single ledger writer by lock, no partial entries, interruption boundaries, three section states, unique input IDs, an anchored restart and the truncation limit, concurrency tests.
+- Independent Linux confirmation of the `os.link` / `os.replace` behaviour (ChatGPT) recorded.
+
+**Revision 8** (localized, after ChatGPT's review of revision 7, which accepted S-AR-11 in principle):
+- **Writer identity:** WriterContext from trusted context, SectionWriter rows, `command` in SectionRule, S.K11 extended (S-AR-12).
+- **§G.4.4.13 section store:** no-overwrite `os.link` creation, hash-chained ledger, restart verification, honest trust model, E-S12 … E-S21 (S-AR-13).
+- **Protection summary corrected:** three distinct guarantees; the revision-7 claim of "impossible" replacement is withdrawn.
+- **Revision-6 corrections A–E:** `edge_id` in the StageRequirement key; `fixture-qualified` keys for P09; precise scheduling wording; P08 curve and shape conditional on the episode; P04 Row1 → I-21.
+
+**Revision 7** (the Author's master-sorter sections): §G.4.4.12 sections and ownership (address hierarchy, `SectionRule`, SORT step 3a `unauthorized-writer`, checker S.K11, protection summary, worked examples for P01 `count` and P02 `fit-rows`, a negative example); S-AR-11. Revision 6's review is pending; nothing else changed.
+
+**Revision 6** (localized, after ChatGPT's review of revision 5):
+- **Collections:** routing cardinalities exactly-one, zero-or-one, one-or-more, zero-or-more; mapping over collections; map-collision; explicit empty contributions; per-tuple status (I-04 written out; E-S7d).
+- **One producer per edge;** Contribution and S.OP.ASSEMBLE, with contribution-level vs request-level validation and `contribution-conflict` (E-S7e).
+- **I-06** single-producer; P07 computes Phase (OP.PHASES); GroupSpan carries `phase`.
+- **I-18** split, with **I-21** added.
+- **P10:** MachineRequest gains `requirements`; optional-dependency rules (only mathematical non-existence lets a stage proceed); MachineStatus.
+- **E-S7c** has its own `fit-set` pipeline.
+- The stale identifier note and the stale header are removed.
+
+**Revision 5** (localized, after ChatGPT's review of revision 4 and the recovered revision-2 findings):
+- **AR-20:** the result bundles are completed and the edges reconciled (§§3, 5, 6); P10 has StagePlan/StageRequirement (required vs optional), schedule `routing-error`, EdgeCheck with a conditional `to_run`, and EdgeCheckItem.
+- **Routing:** an ordered EdgeStep pipeline (start, join, filter, expect, status) replaces EdgeSelect/EdgeJoin; I-01 is rewritten, and E-S7a/b/c separate routed, routing-error and blocked.
+- **Structured values:** `KEY` is the only structured column type; `S.T.Literal` holds typed rule values.
+- **Verification:** S.V8 limited to per-field structure; S.V2/S.V3 define normalize and the canonical typed order.
+- **P02.V8** reworded (chronological, not alternating).
+
+The mathematical formulas and existing code are unchanged.
+
+**Revision 4** (after ChatGPT's review of revision 3): §G.4.4 completed:
+- the bootstrap schema; ForeignKeyRule, RelationRule and the revised BundleRule;
+- five record kinds and the destination identity;
+- routing as select, join and map, with the outcomes routed, blocked and routing-error;
+- SORT steps with explicit no-cascade rules;
+- qualified S.V2–S.V5, plus S.V10;
+- checker S.K1–S.K10;
+- acceptance examples E-S8–E-S11;
+- the implementation sequence S-1 … S-7.
+
+Elsewhere:
+- P01 ChainPair without nesting;
+- P02 `Fit.row_id` and `Fit.mode`, `rows` in the result, the skeleton with gap blocks;
+- P03 scalars `lattice_a`/`lattice_b` and V1 with φ_b;
+- P04 `outside-piece` and GroupSpan;
+- §G.1.4 the SourceRef key;
+- §G.6 I-06 via GroupSpan, plus I-17 … I-19;
+- §G.11 the S-AR namespace and R2-1 … R2-5.
+
+**Revision 3** (the Author's sorter): §G.4.4 INFRA-03 `machine_sorter` (rule tables, tagged records, edge rules, operations CHECK/SORT/TAG/ROUTE, verification S.V1–S.V9, checker S.K1–S.K9, errors, acceptance examples E-S1 … E-S7, limits); §G.2 INFRA-03 row, P10 bundles INFRA-03; §G.3 INFRA-03 dependency row; §G.11 AR-17 … AR-21; §G.12 rules folder and the generated schemas. Revision 2 content is otherwise unchanged, and its review is still pending.
+
+**Revision 2** (from revision 1):
+
+| Where | Change | Finding |
+|---|---|---|
+| §G.1.3 | coordinate systems `abs1`, `piece`, `term`, plus count units `cols1`/`cols(L)` (replacing `row1` and `col(L)`) | AR-14 |
+| §G.1.4 | `KeyPart`, `SourceRef` (multi-source, origin, document SHA), X.V1–V4 (replacing the `src` pair) | AR-13 |
+| §G.2 | command lists revised; verification-state column; corrected upstream and downstream (03/04→06) | AR-9, completeness |
+| §G.3 | reconciled dependency table with edge numbers | AR-9 |
+| §G.5 | request/result bundles for every command; P01 CountResult and V7–V8; P02 `fit-set`, `skeleton`, V7–V8, malformed ≠ unconstrained; P03 `cycle_start` and CycleCheck, V6 corrected, V7; P04 terminal_start and conditional columns with a decision order, V5; P05 `refine` and `census` (polygon); P06 all roles analysed, PairCheck; P07 Prefix and episode_status; P08 terminal curve, `not-evaluated`; P09 and P10 completed | AR-15, AR-16 |
+| §G.6 | edges with complete fields and SourceRef roles; I-08/I-09 explicit; I-12–I-16 | AR-9, AR-13 |
+| §G.7 | stage tables updated to the new columns; §G.7.3 fixtures S-1, S-2 | AR-14 |
+| §G.8 | each fixture names its request; N-5 split; N-12, gap-in-group, blocked added | AR-1, AR-15, AR-16 |
+| §G.9 | completeness checks added, with an honest limit | review |
+
+
+## H. Embedded mathematical study
 
 
 
@@ -2929,7 +4573,7 @@ All other references checked resolve to existing labelled items: 02 Props 1–18
 
 ---
 
-## H. Original Music Project README — historical reference only
+## I. Original Music Project README — historical reference only
 
 # Music Project: Sound Groups, Fundamental Columns, and Musical Expression
 
