@@ -167,6 +167,12 @@ def reference_from_rules(rules):
         row.update({k: b[k] for k in ("scalar_type", "scalar_list_item_type", "scalar_enum_values", "scalar_unit",
                                        "min_rows", "max_rows") if k in b})
         ref["bundle_fields"].append(row)
+    for c in rules["field_conditions"]:
+        row = {"type": "ArchFieldCondition", "component": comp[c["ruleset_id"]], "bundle": c["bundle"],
+               "field": c["field"], "when_field": c["when_field"], "when_values": list(c["when_values"])}
+        if "when_column" in c:
+            row["when_column"] = c["when_column"]
+        ref["field_conditions"].append(row)
     for s in rules["sections"]:
         for op in s["operations"]:
             row = {"type": "ArchOperation", "component": s["owner"], "command": s["command"], "operation_id": op}

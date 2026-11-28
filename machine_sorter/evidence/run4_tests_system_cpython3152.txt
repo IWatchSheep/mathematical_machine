@@ -38,6 +38,17 @@ test_h_cases_are_refused (machine_sorter.tests.test_conformity.Conformity.test_h
 test_internally_consistent_is_not_approved (machine_sorter.tests.test_conformity.Conformity.test_internally_consistent_is_not_approved)
 H-2 is consistent in itself (no structure finding) but not the approved architecture. ... ok
 test_scoped_partial_development_passes (machine_sorter.tests.test_conformity.Conformity.test_scoped_partial_development_passes) ... ok
+test_every_allowed_use_still_exists (machine_sorter.tests.test_container_boundary.Boundary.test_every_allowed_use_still_exists)
+An allowance whose text is gone must be removed, so that the list never hides anything. ... ok
+test_no_knowledge_of_a_particular_machine_in_the_sorter_code (machine_sorter.tests.test_container_boundary.Boundary.test_no_knowledge_of_a_particular_machine_in_the_sorter_code) ... ok
+test_the_scan_finds_machine_knowledge_where_it_is (machine_sorter.tests.test_container_boundary.Boundary.test_the_scan_finds_machine_knowledge_where_it_is)
+A control: the scan does find such knowledge in the test containers and fixtures. ... ok
+test_the_scan_reads_code_not_documentation (machine_sorter.tests.test_container_boundary.Boundary.test_the_scan_reads_code_not_documentation) ... ok
+test_the_sorter_modules (machine_sorter.tests.test_container_boundary.Boundary.test_the_sorter_modules) ... ok
+test_a_valid_container_under_the_wrong_digest_is_refused (machine_sorter.tests.test_containers.OneSorterManyContainers.test_a_valid_container_under_the_wrong_digest_is_refused) ... ok
+test_containers_are_substantially_different (machine_sorter.tests.test_containers.OneSorterManyContainers.test_containers_are_substantially_different) ... ok
+test_every_container_on_the_same_sorter (machine_sorter.tests.test_containers.OneSorterManyContainers.test_every_container_on_the_same_sorter) ... ok
+test_invalid_containers_are_refused (machine_sorter.tests.test_containers.OneSorterManyContainers.test_invalid_containers_are_refused) ... ok
 test_attributes_cannot_be_reassigned (machine_sorter.tests.test_corrections.ApprovedRulesCannotDrift.test_attributes_cannot_be_reassigned) ... ok
 test_bytes_are_checked_against_the_digest_at_every_use (machine_sorter.tests.test_corrections.ApprovedRulesCannotDrift.test_bytes_are_checked_against_the_digest_at_every_use) ... ok
 test_changing_a_generated_rule_changes_nothing (machine_sorter.tests.test_corrections.ApprovedRulesCannotDrift.test_changing_a_generated_rule_changes_nothing)
@@ -66,6 +77,26 @@ test_duplicate_rows_with_cells_through_tag_and_sort (machine_sorter.tests.test_c
 test_repeated_row_record_is_a_duplicate (machine_sorter.tests.test_corrections.Uniqueness.test_repeated_row_record_is_a_duplicate)
 ChatGPT's reproduction: journey_doc() plus another State A row record. ... ok
 test_several_cells_of_one_row_are_one_row (machine_sorter.tests.test_corrections.Uniqueness.test_several_cells_of_one_row_are_one_row) ... ok
+test_1_required_table_present (machine_sorter.tests.test_cr07.Cases.test_1_required_table_present) ... ok
+test_2_required_table_missing (machine_sorter.tests.test_cr07.Cases.test_2_required_table_missing) ... ok
+test_3_forbidden_table_absent (machine_sorter.tests.test_cr07.Cases.test_3_forbidden_table_absent) ... ok
+test_4_forbidden_table_present (machine_sorter.tests.test_cr07.Cases.test_4_forbidden_table_present) ... ok
+test_5_missing_or_ambiguous_controller (machine_sorter.tests.test_cr07.Cases.test_5_missing_or_ambiguous_controller)
+The controlling singleton table absent (its field is required: cardinality) or with two rows. ... ok
+test_6_present_empty_versus_absent (machine_sorter.tests.test_cr07.Cases.test_6_present_empty_versus_absent) ... ok
+test_a_rejected_controller_value_does_not_cascade (machine_sorter.tests.test_cr07.Cases.test_a_rejected_controller_value_does_not_cascade) ... ok
+test_chained_condition (machine_sorter.tests.test_cr07.Cases.test_chained_condition)
+`steps` is controlled by `detailed`, itself conditional: when `detailed` is correctly absent, ... ok
+test_contribution_level_does_not_judge_conditions (machine_sorter.tests.test_cr07.Cases.test_contribution_level_does_not_judge_conditions)
+A contribution may lack the controller that another contribution supplies. ... ok
+test_scalar_controller_and_scalar_field (machine_sorter.tests.test_cr07.Cases.test_scalar_controller_and_scalar_field) ... ok
+test_the_generated_schema_lets_conditional_fields_be_absent (machine_sorter.tests.test_cr07.Cases.test_the_generated_schema_lets_conditional_fields_be_absent) ... ok
+test_mode_with_and_the_lattices_routed (machine_sorter.tests.test_cr07.RouteAndAssemble.test_mode_with_and_the_lattices_routed) ... ok
+test_mode_with_but_the_optional_edge_absent (machine_sorter.tests.test_cr07.RouteAndAssemble.test_mode_with_but_the_optional_edge_absent) ... ok
+test_mode_without_and_no_edge (machine_sorter.tests.test_cr07.RouteAndAssemble.test_mode_without_and_no_edge) ... ok
+test_mode_without_but_lattices_routed (machine_sorter.tests.test_cr07.RouteAndAssemble.test_mode_without_but_lattices_routed) ... ok
+test_stored_through_its_plan (machine_sorter.tests.test_cr07.RouteAndAssemble.test_stored_through_its_plan) ... ok
+test_the_edge_alone_is_a_valid_contribution (machine_sorter.tests.test_cr07.RouteAndAssemble.test_the_edge_alone_is_a_valid_contribution) ... ok
 test_decode_checks_values_too (machine_sorter.tests.test_generator.GeneratedSchemaProperty.test_decode_checks_values_too)
 Bytes that are valid INFRA-01 structure but break a value rule are refused when decoded. ... ok
 test_field_rows (machine_sorter.tests.test_generator.GeneratedSchemaProperty.test_field_rows) ... ok
@@ -81,6 +112,127 @@ test_every_column_is_a_field_with_its_kind_and_presence (machine_sorter.tests.te
 test_generation_errors (machine_sorter.tests.test_generator.Preservation.test_generation_errors) ... ok
 test_identity_and_types (machine_sorter.tests.test_generator.Preservation.test_identity_and_types) ... ok
 test_schemas_follow_the_rows_and_nothing_else (machine_sorter.tests.test_generator.Preservation.test_schemas_follow_the_rows_and_nothing_else) ... ok
+test_a_column_of_a_table_that_does_not_exist (machine_sorter.tests.test_meta.AgreesWithTheChecker.test_a_column_of_a_table_that_does_not_exist) ... ok
+test_a_map_of_an_edge_that_does_not_exist (machine_sorter.tests.test_meta.AgreesWithTheChecker.test_a_map_of_an_edge_that_does_not_exist) ... ok
+test_a_repeated_rule_row (machine_sorter.tests.test_meta.AgreesWithTheChecker.test_a_repeated_rule_row) ... ok
+test_a_writer_of_a_section_that_does_not_exist (machine_sorter.tests.test_meta.AgreesWithTheChecker.test_a_writer_of_a_section_that_does_not_exist) ... ok
+test_meta_documents_are_not_rule_documents (machine_sorter.tests.test_meta.NotTheTrustedPath.test_meta_documents_are_not_rule_documents)
+A meta request is never read as rules: rule documents are read only by the bootstrap. ... ok
+test_literal_lists_including_empty_ones (machine_sorter.tests.test_meta.SelfDescription.test_literal_lists_including_empty_ones) ... ok
+test_s_v10_every_rule_document_round_trips_through_the_sorter (machine_sorter.tests.test_meta.SelfDescription.test_s_v10_every_rule_document_round_trips_through_the_sorter) ... ok
+test_the_meta_rule_set_describes_itself (machine_sorter.tests.test_meta.SelfDescription.test_the_meta_rule_set_describes_itself) ... ok
+test_the_meta_rule_set_is_an_ordinary_approved_rule_set (machine_sorter.tests.test_meta.SelfDescription.test_the_meta_rule_set_is_an_ordinary_approved_rule_set) ... ok
+test_a_fixture_into_a_section_without_a_fixture_writer (machine_sorter.tests.test_s6.Assemble.test_a_fixture_into_a_section_without_a_fixture_writer) ... ok
+test_blocked_and_failed_contributions (machine_sorter.tests.test_s6.Assemble.test_blocked_and_failed_contributions) ... ok
+test_e_s7e_waits_then_sorts (machine_sorter.tests.test_s6.Assemble.test_e_s7e_waits_then_sorts) ... ok
+test_j2_fixture_permission_is_not_a_supplied_value (machine_sorter.tests.test_s6.Assemble.test_j2_fixture_permission_is_not_a_supplied_value)
+The section has a fixture writer, but the fixture does not supply `label`: refused. ... ok
+test_two_contributions_claiming_one_cell (machine_sorter.tests.test_s6.Assemble.test_two_contributions_claiming_one_cell) ... ok
+test_unplanned_duplicate_and_foreign_sources (machine_sorter.tests.test_s6.Assemble.test_unplanned_duplicate_and_foreign_sources) ... ok
+test_changed_producer_bytes_are_not_assembled (machine_sorter.tests.test_s6.AssembleBinding.test_changed_producer_bytes_are_not_assembled) ... ok
+test_changing_a_returned_contribution_changes_nothing (machine_sorter.tests.test_s6.AssembleBinding.test_changing_a_returned_contribution_changes_nothing)
+ChatGPT's N-2 change (total 32 -> 999) made to the contribution ASSEMBLE returned: the next ... ok
+test_fixture_bytes_must_hash_to_their_trusted_digest (machine_sorter.tests.test_s6.AssembleBinding.test_fixture_bytes_must_hash_to_their_trusted_digest) ... ok
+test_a_link_in_the_section_path (machine_sorter.tests.test_s6.Hardening.test_a_link_in_the_section_path) ... ok
+test_a_renamed_entry_breaks_the_sequence (machine_sorter.tests.test_s6.Hardening.test_a_renamed_entry_breaks_the_sequence) ... ok
+test_a_run_without_verified_output (machine_sorter.tests.test_s6.Hardening.test_a_run_without_verified_output) ... ok
+test_a_valid_entry_with_the_wrong_previous_hash (machine_sorter.tests.test_s6.Hardening.test_a_valid_entry_with_the_wrong_previous_hash) ... ok
+test_an_output_in_a_schema_of_no_approved_rule_set (machine_sorter.tests.test_s6.Hardening.test_an_output_in_a_schema_of_no_approved_rule_set) ... ok
+test_entry_must_name_its_own_path (machine_sorter.tests.test_s6.Hardening.test_entry_must_name_its_own_path) ... ok
+test_entry_size_must_match (machine_sorter.tests.test_s6.Hardening.test_entry_size_must_match) ... ok
+test_read_back_failures_fail_closed (machine_sorter.tests.test_s6.Hardening.test_read_back_failures_fail_closed) ... ok
+test_a_faithful_rewrite_still_loads (machine_sorter.tests.test_s6.LedgerMetadata.test_a_faithful_rewrite_still_loads) ... ok
+test_contributor_rows_must_be_complete_and_consistent (machine_sorter.tests.test_s6.LedgerMetadata.test_contributor_rows_must_be_complete_and_consistent) ... ok
+test_input_instances_are_in_random (machine_sorter.tests.test_s6.LedgerMetadata.test_input_instances_are_in_random) ... ok
+test_n4_contributor_digest_recomputed (machine_sorter.tests.test_s6.LedgerMetadata.test_n4_contributor_digest_recomputed)
+ChatGPT's N-4: contributors_sha256 set to zeros, the rows kept, the chain rewritten (unanchored). ... ok
+test_n5_role_and_writer_kind_must_agree (machine_sorter.tests.test_s6.LedgerMetadata.test_n5_role_and_writer_kind_must_agree)
+An output section recorded as if written by a fixture (a consistent, unanchored rewrite). ... ok
+test_verify_sources_on_load (machine_sorter.tests.test_s6.LedgerMetadata.test_verify_sources_on_load)
+A stored request whose copied value was changed, with a consistent unanchored ledger ... ok
+test_writer_metadata_must_fit_the_kind (machine_sorter.tests.test_s6.LedgerMetadata.test_writer_metadata_must_fit_the_kind) ... ok
+test_anchored_and_unanchored (machine_sorter.tests.test_s6.Load.test_anchored_and_unanchored) ... ok
+test_broken_chain (machine_sorter.tests.test_s6.Load.test_broken_chain) ... ok
+test_e_s19_one_changed_byte (machine_sorter.tests.test_s6.Load.test_e_s19_one_changed_byte) ... ok
+test_e_s20_a_reader_changes_nothing (machine_sorter.tests.test_s6.Load.test_e_s20_a_reader_changes_nothing) ... ok
+test_e_s21_restart_with_the_trusted_head (machine_sorter.tests.test_s6.Load.test_e_s21_restart_with_the_trusted_head) ... ok
+test_load_never_writes (machine_sorter.tests.test_s6.Load.test_load_never_writes) ... ok
+test_missing_file_and_unrecorded_file (machine_sorter.tests.test_s6.Load.test_missing_file_and_unrecorded_file) ... ok
+test_rules_must_be_the_approved_ones (machine_sorter.tests.test_s6.Load.test_rules_must_be_the_approved_ones) ... ok
+test_truncation_needs_the_anchor (machine_sorter.tests.test_s6.Load.test_truncation_needs_the_anchor) ... ok
+test_e_s7a_singleton_selects_exactly_row2_g (machine_sorter.tests.test_s6.Route.test_e_s7a_singleton_selects_exactly_row2_g)
+J-1: the expected object, written independently: the G lattice of the phase-A row, width 2, offset 0. ... ok
+test_e_s7b_missing_fit_is_a_routing_error (machine_sorter.tests.test_s6.Route.test_e_s7b_missing_fit_is_a_routing_error) ... ok
+test_e_s7c_unconstrained_is_blocked (machine_sorter.tests.test_s6.Route.test_e_s7c_unconstrained_is_blocked) ... ok
+test_e_s7d_collections (machine_sorter.tests.test_s6.Route.test_e_s7d_collections) ... ok
+test_fixture_qualified_keys_come_from_the_source_fixture (machine_sorter.tests.test_s6.Route.test_fixture_qualified_keys_come_from_the_source_fixture) ... ok
+test_j1_a_structurally_valid_rule_can_select_the_wrong_object (machine_sorter.tests.test_s6.Route.test_j1_a_structurally_valid_rule_can_select_the_wrong_object)
+The phase filter changed from A to B passes S.OP.CHECK, and selects row3.G: only the ... ok
+test_map_collision (machine_sorter.tests.test_s6.Route.test_map_collision)
+Fits joined to their lattices, mapped onto rows keyed by a Fit column: keyed by row_id, ... ok
+test_only_published_output_sections_of_the_producer_are_routed (machine_sorter.tests.test_s6.Route.test_only_published_output_sections_of_the_producer_are_routed) ... ok
+test_routed_values_must_fit_the_consumer (machine_sorter.tests.test_s6.Route.test_routed_values_must_fit_the_consumer)
+A negative offset is valid for RA but breaks RB's S.C.nonneg: a routing-error with the rejection. ... ok
+test_status_value_neither_ok_nor_blocked (machine_sorter.tests.test_s6.Route.test_status_value_neither_ok_nor_blocked) ... ok
+test_zero_tuples_give_an_explicit_empty_table (machine_sorter.tests.test_s6.Route.test_zero_tuples_give_an_explicit_empty_table) ... ok
+test_a_rewritten_ledger_is_caught_by_the_anchor (machine_sorter.tests.test_s6.RouteBinding.test_a_rewritten_ledger_is_caught_by_the_anchor) ... ok
+test_changed_stored_bytes_are_never_routed (machine_sorter.tests.test_s6.RouteBinding.test_changed_stored_bytes_are_never_routed)
+ChatGPT's N-1 change (width 2 -> 99), made where it could actually happen: in the stored file. ... ok
+test_route_takes_an_address_not_a_section_object (machine_sorter.tests.test_s6.RouteBinding.test_route_takes_an_address_not_a_section_object) ... ok
+test_sections_of_other_rules_are_not_routed (machine_sorter.tests.test_s6.RouteBinding.test_sections_of_other_rules_are_not_routed) ... ok
+test_genuine_request (machine_sorter.tests.test_s6.SourceRules.test_genuine_request) ... ok
+test_x_v1_a_source_section_changed_after_assembly (machine_sorter.tests.test_s6.SourceRules.test_x_v1_a_source_section_changed_after_assembly) ... ok
+test_x_v1_document_and_run (machine_sorter.tests.test_s6.SourceRules.test_x_v1_document_and_run) ... ok
+test_x_v2_table_and_row (machine_sorter.tests.test_s6.SourceRules.test_x_v2_table_and_row) ... ok
+test_x_v3_copied_values (machine_sorter.tests.test_s6.SourceRules.test_x_v3_copied_values) ... ok
+test_x_v4_key_parts (machine_sorter.tests.test_s6.SourceRules.test_x_v4_key_parts) ... ok
+test_genuine_request (machine_sorter.tests.test_s6.SourceRulesV.test_genuine_request) ... ok
+test_the_derived_row_must_be_in_the_request (machine_sorter.tests.test_s6.SourceRulesV.test_the_derived_row_must_be_in_the_request) ... ok
+test_v1_an_unrecognized_role_is_not_a_verified_copy (machine_sorter.tests.test_s6.SourceRulesV.test_v1_an_unrecognized_role_is_not_a_verified_copy)
+ChatGPT's V-1: width changed to 99 AND the role changed to one no approved edge uses. ... ok
+test_v1_the_copy_must_come_from_that_edges_producer_bundle (machine_sorter.tests.test_s6.SourceRulesV.test_v1_the_copy_must_come_from_that_edges_producer_bundle)
+The same request, under rules in which E-PA copies from RB's UseResult instead of RA's MakeResult: ... ok
+test_v1_the_copy_must_come_from_the_edges_producer (machine_sorter.tests.test_s6.SourceRulesV.test_v1_the_copy_must_come_from_the_edges_producer) ... ok
+test_v2_a_permitted_digest_is_identity_only (machine_sorter.tests.test_s6.SourceRulesV.test_v2_a_permitted_digest_is_identity_only)
+ChatGPT's V-2: origin fixture, digest a*64, table Nope, the digest permitted. ... ok
+test_v2_fixture_bytes_must_hash_to_their_digest (machine_sorter.tests.test_s6.SourceRulesV.test_v2_fixture_bytes_must_hash_to_their_digest) ... ok
+test_v2_fixture_rows_verified_against_the_fixture_bytes (machine_sorter.tests.test_s6.SourceRulesV.test_v2_fixture_rows_verified_against_the_fixture_bytes) ... ok
+test_v2_fixture_table_key_and_row (machine_sorter.tests.test_s6.SourceRulesV.test_v2_fixture_table_key_and_row) ... ok
+test_v2_on_load (machine_sorter.tests.test_s6.SourceRulesV.test_v2_on_load) ... ok
+test_v3_a_conflicting_cell_after_the_original (machine_sorter.tests.test_s6.SourceRulesV.test_v3_a_conflicting_cell_after_the_original) ... ok
+test_v3_a_conflicting_cell_before_the_original (machine_sorter.tests.test_s6.SourceRulesV.test_v3_a_conflicting_cell_before_the_original)
+ChatGPT's V-3, exactly: width 99 inserted BEFORE width 2; the destination row still has 2. ... ok
+test_v3_a_repeated_row_declaration (machine_sorter.tests.test_s6.SourceRulesV.test_v3_a_repeated_row_declaration) ... ok
+test_v3_an_identical_repeated_cell (machine_sorter.tests.test_s6.SourceRulesV.test_v3_an_identical_repeated_cell) ... ok
+test_v3_genuine_and_partial_fixtures_still_verify (machine_sorter.tests.test_s6.SourceRulesV.test_v3_genuine_and_partial_fixtures_still_verify) ... ok
+test_x_v1_a_source_section_changed_after_assembly (machine_sorter.tests.test_s6.SourceRulesV.test_x_v1_a_source_section_changed_after_assembly) ... ok
+test_x_v1_document_and_run (machine_sorter.tests.test_s6.SourceRulesV.test_x_v1_document_and_run) ... ok
+test_x_v2_table_and_row (machine_sorter.tests.test_s6.SourceRulesV.test_x_v2_table_and_row) ... ok
+test_x_v3_copied_values (machine_sorter.tests.test_s6.SourceRulesV.test_x_v3_copied_values) ... ok
+test_x_v4_key_parts (machine_sorter.tests.test_s6.SourceRulesV.test_x_v4_key_parts) ... ok
+test_e_s12_owner_job_stores_its_result (machine_sorter.tests.test_s6.Store.test_e_s12_owner_job_stores_its_result) ... ok
+test_e_s13_e_s15_another_program_writes_nothing (machine_sorter.tests.test_s6.Store.test_e_s13_e_s15_another_program_writes_nothing) ... ok
+test_e_s14_same_program_other_job (machine_sorter.tests.test_s6.Store.test_e_s14_same_program_other_job) ... ok
+test_e_s16_source_refs_are_kept (machine_sorter.tests.test_s6.Store.test_e_s16_source_refs_are_kept) ... ok
+test_e_s17_two_runs_two_instances (machine_sorter.tests.test_s6.Store.test_e_s17_two_runs_two_instances) ... ok
+test_e_s18_no_replacement (machine_sorter.tests.test_s6.Store.test_e_s18_no_replacement) ... ok
+test_normalization_mismatch_stores_nothing (machine_sorter.tests.test_s6.Store.test_normalization_mismatch_stores_nothing) ... ok
+test_publication_refused (machine_sorter.tests.test_s6.Store.test_publication_refused) ... ok
+test_published_bytes_must_be_the_sealed_output (machine_sorter.tests.test_s6.Store.test_published_bytes_must_be_the_sealed_output) ... ok
+test_ss1_existing_lock_refuses (machine_sorter.tests.test_s6.Store.test_ss1_existing_lock_refuses) ... ok
+test_ss3_interruption_at_every_boundary (machine_sorter.tests.test_s6.Store.test_ss3_interruption_at_every_boundary)
+Each persistence boundary: a simulated process death, then the defined state after restart. ... ok
+test_ss7_concurrent_stores_to_one_path (machine_sorter.tests.test_s6.Store.test_ss7_concurrent_stores_to_one_path) ... ok
+test_ss7_concurrent_writers_of_two_store_objects (machine_sorter.tests.test_s6.Store.test_ss7_concurrent_writers_of_two_store_objects)
+Two SectionStore objects on one folder (as two processes): never a corrupt ledger. ... ok
+test_store_unsupported_fails_closed (machine_sorter.tests.test_s6.Store.test_store_unsupported_fails_closed) ... ok
+test_n5_output_bundles_are_never_input_sections (machine_sorter.tests.test_s6.StoreRequest.test_n5_output_bundles_are_never_input_sections) ... ok
+test_refused_plans_store_nothing (machine_sorter.tests.test_s6.StoreRequest.test_refused_plans_store_nothing) ... ok
+test_single_source_inputs_keep_their_own_writer_kind (machine_sorter.tests.test_s6.StoreRequest.test_single_source_inputs_keep_their_own_writer_kind) ... ok
+test_ss5_input_instances_are_unique (machine_sorter.tests.test_s6.StoreRequest.test_ss5_input_instances_are_unique) ... ok
+test_the_stage_is_the_plans (machine_sorter.tests.test_s6.StoreRequest.test_the_stage_is_the_plans) ... ok
+test_the_stored_request_is_exactly_the_assembled_one (machine_sorter.tests.test_s6.StoreRequest.test_the_stored_request_is_exactly_the_assembled_one) ... ok
+test_there_is_no_way_to_store_arbitrary_input_bytes (machine_sorter.tests.test_s6.StoreRequest.test_there_is_no_way_to_store_arbitrary_input_bytes) ... ok
 test_e_s10_empty_list_is_a_value (machine_sorter.tests.test_sorter.Acceptance.test_e_s10_empty_list_is_a_value) ... ok
 test_e_s11_absent_empty_and_mixed (machine_sorter.tests.test_sorter.Acceptance.test_e_s11_absent_empty_and_mixed) ... ok
 test_e_s1_fit_rows_request (machine_sorter.tests.test_sorter.Acceptance.test_e_s1_fit_rows_request) ... ok
@@ -129,6 +281,6 @@ test_each_case (machine_sorter.tests.test_values.ValueRules.test_each_case) ... 
 test_each_type_has_a_refused_case (machine_sorter.tests.test_values.ValueRules.test_each_type_has_a_refused_case) ... ok
 
 ----------------------------------------------------------------------
-Ran 113 tests in 7.323s
+Ran 243 tests in 26.514s
 
 OK

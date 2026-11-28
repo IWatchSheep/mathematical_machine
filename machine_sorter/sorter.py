@@ -269,8 +269,13 @@ def _compare(left, op, right):
 
 
 # ------------------------------------------------------------------ SORT
-def sort(approved, tagged_bytes, writer):
-    """S.OP.SORT: a tagged document -> SortResult (accepted payload, or all rejections)."""
+def sort(approved, tagged_bytes, writer, *, level="request"):
+    """S.OP.SORT: a tagged document -> SortResult (accepted payload, or all rejections).
+
+    level="contribution" (§G.4.4.4, used by ROUTE and ASSEMBLE for one contribution): steps 1-7, the
+    SourceRef checks and the producer/consumer check only. Required fields, foreign keys, conditions,
+    relations and cardinality are left to the request level, because other contributions may
+    supply them. A contribution-level result never has a payload."""
     doc = read_tagged(tagged_bytes).payload                       # step 2 (raises INFRA-01 errors)
     approved = approved.fresh()                                   # exactly the approved rules (L-2)
     rej = _Rejections()
@@ -413,34 +418,36 @@ def sort(approved, tagged_bytes, writer):
     for (table, key) in list(cells) + list(row_records):
         rows.setdefault(table, {}).setdefault(key, cells.get((table, key), {}))
 
-    # step 8: row checks
-    for table, keyed in rows.items():
-        spec = schema.tables[table]
-        for key, slot in keyed.items():
-            kt = key_text(spec.key, key)
-            values = dict(zip(spec.key, ((k, None, True) for k in key)))
-            values.update(slot)
-            for name, col in spec.columns.items():
-                if col.is_key:
-                    continue
-                if col.presence == "required" and name not in slot:
-                    rej.add("missing-required", "", table, kt, name, col.rule_id, reason="a required column is absent")
-                if col.presence == "conditional" and name in spec.conditions:
-                    when, allowed = spec.conditions[name]
-                    w = values.get(when)
-                    if w is not None and not w[2]:
-                        continue                                  # the when-value was rejected: no cascade
-                    shown = (("true" if w[0] else "false") if isinstance(w[0], bool) else str(w[0])) if w else None
-                    should = shown in allowed
-                    if should != (name in slot):
-                        rej.add("condition", "", table, kt, name, col.rule_id,
-                                f"{'present' if should else 'absent'} when {when} = {shown}",
-                                "present" if name in slot else "absent", "conditional presence")
-            for rel_id, left, op, right in spec.relations:
-                a, b = values.get(left), values.get(right)
-                if a and b and a[2] and b[2] and not _compare(a[0], op, b[0]):
-                    rej.add("relation", "", table, kt, right, rel_id, f"{left} {op} {right}",
-                            f"{_text(a[0])}, {_text(b[0])}", "a relation rule fails")
+    request = level == "request"
+    if request:
+        # step 8: row checks
+        for table, keyed in rows.items():
+            spec = schema.tables[table]
+            for key, slot in keyed.items():
+                kt = key_text(spec.key, key)
+                values = dict(zip(spec.key, ((k, None, True) for k in key)))
+                values.update(slot)
+                for name, col in spec.columns.items():
+                    if col.is_key:
+                        continue
+                    if col.presence == "required" and name not in slot:
+                        rej.add("missing-required", "", table, kt, name, col.rule_id, reason="a required column is absent")
+                    if col.presence == "conditional" and name in spec.conditions:
+                        when, allowed = spec.conditions[name]
+                        w = values.get(when)
+                        if w is not None and not w[2]:
+                            continue                                  # the when-value was rejected: no cascade
+                        shown = (("true" if w[0] else "false") if isinstance(w[0], bool) else str(w[0])) if w else None
+                        should = shown in allowed
+                        if should != (name in slot):
+                            rej.add("condition", "", table, kt, name, col.rule_id,
+                                    f"{'present' if should else 'absent'} when {when} = {shown}",
+                                    "present" if name in slot else "absent", "conditional presence")
+                for rel_id, left, op, right in spec.relations:
+                    a, b = values.get(left), values.get(right)
+                    if a and b and a[2] and b[2] and not _compare(a[0], op, b[0]):
+                        rej.add("relation", "", table, kt, right, rel_id, f"{left} {op} {right}",
+                                f"{_text(a[0])}, {_text(b[0])}", "a relation rule fails")
 
     # SourceRef rows (§G.1.4) and their attachment
     refs = {}
@@ -490,33 +497,34 @@ def sort(approved, tagged_bytes, writer):
                 rej.add("bad-reference", rec["record_id"], column="source_refs", actual=ref_id,
                         reason="the SourceRef describes another row")
 
-    # step 9: foreign keys (whole tuples)
-    for table, keyed in rows.items():
-        spec = schema.tables[table]
-        for key, slot in keyed.items():
-            values = dict(zip(spec.key, ((k, None, True) for k in key)))
-            values.update(slot)
-            for fk in spec.foreign_keys:
-                got = [values.get(c) for c in fk["columns"]]
-                if any(g is not None and not g[2] for g in got):
-                    continue                                      # a rejected cell: no cascade
-                if all(g is None for g in got):
-                    continue                                      # absent (missing-required reports required ones)
-                kt = key_text(spec.key, key)
-                if any(g is None for g in got):
-                    rej.add("bad-reference", "", table, kt, _text(fk["columns"]), fk["fk_id"],
-                            "all or none of the referencing columns", reason="partly present")
-                    continue
-                target = tuple(g[0] for g in got)
-                found = target in rows.get(fk["target_table"], {})
-                target_spec = schema.tables.get(fk["target_table"])
-                upstream = any(refs.get(x["ref_id"]) == (table, key) and _ref_points(x, target_spec, target)
-                               for x in doc["sources"])
-                ok = found if fk["scope"] == "same-bundle" else upstream if fk["scope"] == "upstream" else found or upstream
-                if not ok:
-                    rej.add("missing-reference", "", table, kt, _text(fk["columns"]), fk["fk_id"],
-                            f"a {fk['target_table']} row ({fk['scope']})", _text(target),
-                            "the whole tuple must match one target row")
+    if request:
+        # step 9: foreign keys (whole tuples)
+        for table, keyed in rows.items():
+            spec = schema.tables[table]
+            for key, slot in keyed.items():
+                values = dict(zip(spec.key, ((k, None, True) for k in key)))
+                values.update(slot)
+                for fk in spec.foreign_keys:
+                    got = [values.get(c) for c in fk["columns"]]
+                    if any(g is not None and not g[2] for g in got):
+                        continue                                      # a rejected cell: no cascade
+                    if all(g is None for g in got):
+                        continue                                      # absent (missing-required reports required ones)
+                    kt = key_text(spec.key, key)
+                    if any(g is None for g in got):
+                        rej.add("bad-reference", "", table, kt, _text(fk["columns"]), fk["fk_id"],
+                                "all or none of the referencing columns", reason="partly present")
+                        continue
+                    target = tuple(g[0] for g in got)
+                    found = target in rows.get(fk["target_table"], {})
+                    target_spec = schema.tables.get(fk["target_table"])
+                    upstream = any(refs.get(x["ref_id"]) == (table, key) and _ref_points(x, target_spec, target)
+                                   for x in doc["sources"])
+                    ok = found if fk["scope"] == "same-bundle" else upstream if fk["scope"] == "upstream" else found or upstream
+                    if not ok:
+                        rej.add("missing-reference", "", table, kt, _text(fk["columns"]), fk["fk_id"],
+                                f"a {fk['target_table']} row ({fk['scope']})", _text(target),
+                                "the whole tuple must match one target row")
 
     # step 3a (continued): producers of every table supplied, consumers of an input section
     for table in sorted(set(rows) | set(empty_tables)):
@@ -528,27 +536,70 @@ def sort(approved, tagged_bytes, writer):
             rej.add("unauthorized-reader", "", table, expected=list(spec.consumers), actual=bundle.owner,
                     reason=f"{bundle.owner} is not a permitted consumer of {table}")
 
-    # step 10: fields and cardinality
-    for f in bundle.fields.values():
-        if f.kind == "scalar":
-            if f.presence == "required" and f.name not in scalars:
-                rej.add("cardinality", "", "", "", f.name, reason="a required scalar field is absent")
-            continue
-        count = len(rows.get(f.table, {}))
-        empty = f.table in empty_tables
-        if empty and count:
-            rej.add("cardinality", empty_tables[f.table], f.table, column=f.name, actual=count,
-                    reason="an empty-table record together with rows")
-            continue
-        present = empty or count > 0
-        if f.presence == "required" and not present:
-            rej.add("cardinality", "", f.table, column=f.name, reason="a required table field is absent")
-        elif present and (count < f.min_rows or (f.max_rows is not None and count > f.max_rows)):
-            rej.add("cardinality", "", f.table, column=f.name,
-                    expected=f"{f.min_rows} … {f.max_rows if f.max_rows is not None else 'any'} rows", actual=count)
+    if request:
+        # step 10: fields and cardinality
+        for f in bundle.fields.values():
+            if f.kind == "scalar":
+                if f.presence == "required" and f.name not in scalars:
+                    rej.add("cardinality", "", "", "", f.name, reason="a required scalar field is absent")
+                continue
+            count = len(rows.get(f.table, {}))
+            empty = f.table in empty_tables
+            if empty and count:
+                rej.add("cardinality", empty_tables[f.table], f.table, column=f.name, actual=count,
+                        reason="an empty-table record together with rows")
+                continue
+            present = empty or count > 0              # a present empty table is present (CR-07 case 6)
+            if f.presence == "required" and not present:
+                rej.add("cardinality", "", f.table, column=f.name, reason="a required table field is absent")
+            elif present and (count < f.min_rows or (f.max_rows is not None and count > f.max_rows)):
+                rej.add("cardinality", "", f.table, column=f.name,
+                        expected=f"{f.min_rows} … {f.max_rows if f.max_rows is not None else 'any'} rows", actual=count)
+
+        # step 10 (continued), CR-07: a conditional field is present iff its controller's value is listed
+        for f in bundle.fields.values():
+            if f.presence != "conditional" or f.condition is None:
+                continue
+            when_field, when_column, when_values = f.condition
+            controller = bundle.fields[when_field]
+            present = (f.name in scalars) if f.kind == "scalar" else (f.table in rows or f.table in empty_tables)
+            if controller.kind == "scalar":
+                found_value = scalars.get(controller.name)
+                controller_present = found_value is not None
+            else:
+                c_rows = rows.get(controller.table, {})
+                controller_present = controller.table in rows or controller.table in empty_tables
+                if controller_present and len(c_rows) != 1:
+                    rej.add("condition", "", "", "", f.name, expected=f"exactly one {controller.table} row",
+                            actual=len(c_rows), reason=f"the controller of {f.name} is missing or ambiguous")
+                    continue
+                if controller_present:
+                    (key, cells), = c_rows.items()
+                    spec = schema.tables[controller.table]
+                    values = dict(zip(spec.key, ((k, None, True) for k in key)))
+                    values.update(cells)
+                    found_value = values.get(when_column)
+                else:
+                    found_value = None
+            if found_value is None:
+                if controller.presence == "conditional" and not controller_present:
+                    should = False                            # a chained condition: the controller is absent
+                else:
+                    rej.add("condition", "", "", "", f.name, expected=f"a value of {when_field}", actual="none",
+                            reason=f"the controller of {f.name} is missing")
+                    continue
+            elif not found_value[2]:
+                continue                                      # the controller value was rejected: no cascade
+            else:
+                value = found_value[0]
+                shown = ("true" if value else "false") if isinstance(value, bool) else str(value)
+                should = shown in when_values
+            if should != present:
+                rej.add("condition", "", "", "", f.name, f"{'present' if should else 'absent'} by {when_field}",
+                        "present" if present else "absent", "conditional field presence (CR-07)")
 
     found = rej.result()
-    if found:
+    if found or level != "request":
         return SortResult(found)                                  # S.V6: no partial output
 
     # step 11: the payload, canonical order (S.V3), encoded through the generated registry

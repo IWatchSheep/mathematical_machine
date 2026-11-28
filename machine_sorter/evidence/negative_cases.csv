@@ -63,6 +63,18 @@ structure,K6 KEY scalar,K6:bad-scalar-type,K6:bad-scalar-type,K10:field-mismatch
 structure,K6 unknown scalar unit,K6:bad-scalar-unit,K6:bad-scalar-unit,K10:field-mismatch,structure + named conformity,yes
 structure,K6 LIST scalar without an item type,K6:scalar-list-mismatch,K6:scalar-list-mismatch,K10:field-mismatch,structure + named conformity,yes
 structure,K6 ENUM scalar without values,K6:scalar-enum-mismatch,K6:scalar-enum-mismatch,K10:field-mismatch,structure + named conformity,yes
+structure,K6 conditional field without its condition,K6:missing-field-condition,K6:missing-field-condition,K10:field-condition-mismatch,structure + named conformity,yes
+structure,K6 condition on a required field,K6:not-conditional-field,K6:not-conditional-field,K10:field-condition-mismatch,structure + named conformity,yes
+structure,K6 condition on a field the bundle does not have,K6:not-conditional-field,K6:not-conditional-field,K10:field-condition-mismatch,structure + named conformity,yes
+structure,K6 controller that is not a field,K6:unknown-controller,K6:unknown-controller,K10:field-condition-mismatch,structure + named conformity,yes
+structure,K6 scalar controller with a column,K6:unknown-controller,K6:unknown-controller,K10:field-condition-mismatch,structure + named conformity,yes
+structure,K6 table controller without its column,K6:unknown-controller,K6:unknown-controller,K10:field-condition-mismatch,structure + named conformity,yes
+structure,K6 table controller of an unknown column,K6:unknown-controller,K6:unknown-controller,K10:field-condition-mismatch,structure + named conformity,yes
+structure,K6 table controller that may have several rows,K6:controller-not-singleton,K6:controller-not-singleton,K10:field-mismatch,structure + named conformity,yes
+structure,K6 controller neither ENUM nor BOOL,K6:bad-controller-type,K6:bad-controller-type,K10:field-condition-mismatch,structure + named conformity,yes
+structure,K6 controller value not of its values,K6:bad-controller-value,K6:bad-controller-value,K10:field-condition-mismatch,structure + named conformity,yes
+structure,K6 controller value list empty,K6:bad-controller-value,K6:bad-controller-value,K10:field-condition-mismatch,structure + named conformity,yes
+structure,K6 field conditions in a cycle,K6:field-condition-cycle,K6:field-condition-cycle,K10:field-condition-mismatch,structure + named conformity,yes
 structure,K7 unknown relation operator,K7:bad-op,K7:bad-op,K9:relation-mismatch,structure + named conformity,yes
 structure,K7 relation of a column with itself,K7:same-column,K7:same-column,K9:relation-mismatch,structure + named conformity,yes
 structure,K7 relation on an unknown column,K7:unknown-column,K7:unknown-column,K9:relation-mismatch,structure + named conformity,yes
@@ -159,3 +171,5 @@ conformity,a rule set beyond a narrowed scope,K10:unscoped-command,,K10:unscoped
 conformity,a document of other executables than the reference describes,K10:unknown-command K10:unscoped-command K11:unknown-operation K9:unknown-architecture-id,,K10:unknown-command K10:unscoped-command K11:unknown-operation K9:unknown-architecture-id,all findings,yes
 conformity,count-only build without its table,K10:field-mismatch K6:unknown-table K9:missing-table,K6:unknown-table,K10:field-mismatch K9:missing-table,all findings,yes
 conformity,routing to a second required column left unmapped,K8:uncovered-column,K8:uncovered-column,,all findings,yes
+conformity,a field condition other than the approved one,K10:field-condition-mismatch,,K10:field-condition-mismatch,all findings,yes
+conformity,a conditional field the architecture has as optional,K10:field-mismatch K6:not-conditional-field,K6:not-conditional-field,K10:field-mismatch,all findings,yes

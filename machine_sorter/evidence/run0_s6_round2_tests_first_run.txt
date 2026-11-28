@@ -1,0 +1,18 @@
+E
+======================================================================
+ERROR: machine_sorter (unittest.loader._FailedTest.machine_sorter)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: machine_sorter
+Traceback (most recent call last):
+  File "C:\Program Files\Python315\Lib\unittest\loader.py", line 141, in loadTestsFromName
+    module = __import__(module_name)
+  File "<home>\PycharmProjects\mathematical_language\machine_sorter\__init__.py", line 39, in <module>
+    from .router import Assembly, Contribution, assemble, fixture_contribution, route  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: cannot import name 'fixture_contribution' from 'machine_sorter.router' (<home>\PycharmProjects\mathematical_language\machine_sorter\router.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)

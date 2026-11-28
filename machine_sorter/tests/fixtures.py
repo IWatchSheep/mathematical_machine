@@ -17,6 +17,7 @@ Every call returns fresh dictionaries, so a test may change them freely.
 
 U, N = "—", "unit(n)"
 RULE_FIELDS = ("rulesets", "commands", "tables", "columns", "foreign_keys", "conditions", "relations",
+               "field_conditions",
                "bundles", "sections", "section_writers", "edges", "edge_steps", "edge_maps")
 
 
@@ -24,7 +25,8 @@ def empty_rules():
     return {"type": "RuleDocument", **{k: [] for k in RULE_FIELDS}}
 
 
-REFERENCE_FIELDS = ("scope", "tables", "columns", "foreign_keys", "conditions", "relations", "commands",
+REFERENCE_FIELDS = ("scope", "tables", "columns", "foreign_keys", "conditions", "relations", "field_conditions",
+                    "commands",
                     "bundle_fields", "operations")
 
 

@@ -1,0 +1,57 @@
+F...................E......................
+======================================================================
+ERROR: test_fixture_qualified_keys_come_from_the_source_fixture (machine_sorter.tests.test_s6.Route.test_fixture_qualified_keys_come_from_the_source_fixture)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>\PycharmProjects\mathematical_language\machine_sorter\tests\test_s6.py", line 218, in test_fixture_qualified_keys_come_from_the_source_fixture
+    wrong, _ = self.routed("M", "E-Q", source_fixture=("Twin", FIX_TWIN))           # disagrees with SourceRefs
+               ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\PycharmProjects\mathematical_language\machine_sorter\tests\test_s6.py", line 90, in routed
+    _, loaded = stored(self.store, key)
+                ~~~~~~^^^^^^^^^^^^^^^^^
+  File "<home>\PycharmProjects\mathematical_language\machine_sorter\tests\test_s6.py", line 80, in stored
+    s = store.store_output(AP, LAB.runner, result, invocation)
+  File "<home>\PycharmProjects\mathematical_language\machine_sorter\store.py", line 310, in store_output
+    seq, entry_sha = self._create(rel, write_temp, data, record)
+                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\PycharmProjects\mathematical_language\machine_sorter\store.py", line 242, in _create
+    raise StoreRefused("section-exists", f"{rel} already exists; nothing is replaced")
+machine_sorter.store.StoreRefused: section-exists: sections/test.ra/MakeResult/ca841595366d500449a36e36f8decaa0.json already exists; nothing is replaced
+
+======================================================================
+FAIL: test_assembled_input_is_stored_with_its_contributors (machine_sorter.tests.test_s6.Assemble.test_assembled_input_is_stored_with_its_contributors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>\PycharmProjects\mathematical_language\machine_sorter\tests\test_s6.py", line 305, in test_assembled_input_is_stored_with_its_contributors
+    self.assertEqual([(c["kind"], c.get("edge_id"), c.get("fixture_document_sha256")) for c in entry["contributors"]],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     [("fixture", None, FIX_M), ("edge", "E-PA", None), ("edge", "E-PD", None)])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [('edge', 'E-PA', None), ('edge', 'E-PD', No[86 chars]aa')] != [('fixture', None, 'aaaaaaaaaaaaaaaaaaaaaaaa[86 chars]one)]
+
+First differing element 0:
+('edge', 'E-PA', None)
+('fixture', None, 'aaaaaaaaaaaaaaaaaaaaaaaa[37 chars]aaa')
+
+- [('edge', 'E-PA', None),
+-  ('edge', 'E-PD', None),
+-  ('fixture',
+? ^
+
++ [('fixture',
+? ^
+
+    None,
+-   'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')]
+?                                                                      ^
+
++   'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'),
+?                                                                      ^
+
++  ('edge', 'E-PA', None),
++  ('edge', 'E-PD', None)]
+
+----------------------------------------------------------------------
+Ran 43 tests in 6.712s
+
+FAILED (failures=1, errors=1)

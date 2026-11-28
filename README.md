@@ -176,8 +176,8 @@ PROJECT-01 is complete (version 1.0.0). The next steps are in §F.0. The origina
 2. Consolidate this plan into the README. **Done** (commit `015185d`).
 3. Build and independently verify the shared infrastructure, `machine_exchange/` and `machine_runner/` (§F.2.6 E-G.1). **Done:** INFRA-01 (commit `adada2c`) and INFRA-02 (commit `a46656a`).
 3a. Agree the complete row-and-column architecture (section G). **Done:** revision 9 approved.
-3b. Build INFRA-03, the universal sorter and section store, in stages S-1 … S-7 (§G.4.4.11), with independent reviews after S-2, S-5 and S-7. **Next.**
-4. Add PROJECT-01's CLI (using INFRA-03) and executable as version 1.1.0, with `core.py` and its accepted tests unchanged.
+3b. Build INFRA-03, the universal sorter and section store, in stages S-1 … S-7 (§G.4.4.11), with independent reviews after S-2, S-5 and S-7. **Done:** all seven stages accepted and the sorter frozen (2026-11-28, §G.4.4.14), published in the commit that adds this text.
+4. Add PROJECT-01's CLI (using INFRA-03) and executable as version 1.1.0, with `core.py` and its accepted tests unchanged, and the frozen sorter unchanged (its fingerprint recorded before and after). **Next.**
 5. Test both packaging forms (onedir and onefile) on PROJECT-01 (§F.2.6 E-G.3).
 6. Freeze, verify and back up the selected accepted artifact (§F.2.6 E-A).
 7. Demonstrate safe process execution and rejection of altered artifacts (§F.2.6 E-E, E-F).
@@ -927,7 +927,7 @@ Order is explicit: either a `LIST⟨T⟩` column, when order is part of the valu
 |---|---|---|---|---|---|---|---|---|---|
 | INFRA-01 | exact documents; problem reports | library | — | — | all | — | 1.0.0 / bundled | verified | **[A]** `adada2c` |
 | INFRA-02 | verified isolated runs; rows; publication | library | — | INFRA-01 | P10, tests | INFRA-01 | 1.0.0 / bundled | verified (independent Linux regression: 162 tests, 159 passed, 3 skipped) | **[A]** `a46656a` |
-| INFRA-03 | universal tagged-data sorter + rule checker (Author's proposal, §G.4.4) | library (`check`, `sort`, `tag`, `route`) | §G.4.4 | INFRA-01; uses INFRA-02 for routing published outputs | all executables' CLIs; P10 | INFRA-01 | 1.0.0 [P] / bundled | specified | [P] |
+| INFRA-03 | universal tagged-data sorter + rule checker (Author's proposal, §G.4.4) | library (`check`, `sort`, `tag`, `route`, `assemble`, `store`, `load`) | §G.4.4 | INFRA-01; uses INFRA-02 for routing published outputs | all executables' CLIs; P10 | INFRA-01, INFRA-02 | rule language 1.1.0; frozen code fingerprint `e24a99c1…5dd7` (§G.4.4.14) / bundled | verified (independent Linux regression: 405 tests, 402 passed, 3 skipped) | **[A]** frozen: the state of the publication commit that adds this row (before that commit: **[R]**, accepted in review, not yet published) |
 | PROJECT-01 | ordered units, partitions | `describe`, `equal-partitions`, `refine`, `join-meet`, `count` | §G.5.1 | — | 02, 03, 05, 06, 07, 09 | INFRA-01 | core 1.0.0 **[A]**; CLI 1.1.0 [P] | core verified; CLI specified | core **[A]** |
 | PROJECT-02 | uniform fitting (Stage A) | `fit-rows`, `fit-set`, `skeleton` | §G.5.2 | 01 (BUNDLED, skeleton only) | 03, 04 | 01, INFRA-01 | 1.0.0 [P] | specified | [P] |
 | PROJECT-03 | merger, cycles (Stage B) | `merge` | §G.5.3 | 02 (BUNDLED + DATA), 01 (BUNDLED) | 04, 06, 09 | 01, 02, INFRA-01 | 1.0.0 [P] | specified | [P] |
@@ -1012,11 +1012,11 @@ Status ENUM (10 values) as in INFRA-02; only `ok` with an intact sealed row is p
 | exit 2 / 1 / other | error document plus problems CSV / error document if possible / crash, nothing trusted |
 | bundle naming | `<Command>Request`, `<Command>Result` (for example `FitRowsRequest`) |
 
-#### G.4.4 INFRA-03 `machine_sorter`: the universal tagged-data sorter (the Author's proposal) [P]
+#### G.4.4 INFRA-03 `machine_sorter`: the universal tagged-data sorter (the Author's proposal) [A] (as of its publication commit; [R] before it)
 
 **Idea (the Author):** tag every piece of data with what it is, hand it to **one** sorter, and let the sorter put it into the right rows and columns by following approved rules. The sorter is written and verified once. Each new kind of data needs new **rule rows**, not new sorting code.
 
-**Status:** accepted in principle by ChatGPT (review of revision 3). This is revision 4 of the section.
+**Status:** accepted in principle by ChatGPT (review of revision 3); this is revision 4 of the section. **Built, independently verified and frozen (2026-11-28).** How the implementation reads this section, the accepted corrections, the frozen fingerprint and the known limits are in **§G.4.4.14**, which takes precedence where the two differ in wording.
 
 | Mechanism | Responsibility | Never does |
 |---|---|---|
@@ -1043,7 +1043,7 @@ raw data ──tag──▶ tagged records ──SORT (request rules)──▶ r
 
 ##### G.4.4.2 Bootstrap schema and rule tables
 
-The **bootstrap schema** (`machine-sorter.rules` 1.0.0) is a fixed `machine_exchange` registry written by hand in INFRA-03 and reviewed on its own. It defines exactly the rule tables below. A rule document is decoded with it, then checked by S.OP.CHECK, then approved by SHA-256 in trusted configuration. Each rule table has a primary key, and **uniqueness of rule-table keys is the checker's S.K1**.
+The **bootstrap schema** (`machine-sorter.rules` 1.0.0; **1.1.0 as built**, with FieldConditionRule below and the additions of §G.4.4.14) is a fixed `machine_exchange` registry written by hand in INFRA-03 and reviewed on its own. It defines exactly the rule tables below. A rule document is decoded with it, then checked by S.OP.CHECK, then approved by SHA-256 in trusted configuration. Each rule table has a primary key, and **uniqueness of rule-table keys is the checker's S.K1**.
 
 `S.T.RuleSet`: `ruleset_id`, `version` PK · `schema` ID · `schema_version` VER · `description` TEXT (O).
 
@@ -1094,8 +1094,16 @@ The **bootstrap schema** (`machine-sorter.rules` 1.0.0) is a fixed `machine_exch
 | `field_kind` | ENUM(table, scalar) | R | |
 | `table` | ID | C: table | **each table appears in at most one field of a bundle** (S.K6), so a row's field is determined by its table |
 | `scalar_type`, `scalar_unit` | ENUM | C: scalar | for example `CountRequest.n`: POS, `unit(n)` |
-| `presence` | ENUM(required, optional) | R | |
+| `presence` | ENUM(required, optional, conditional) | R | `conditional`: rule language 1.1.0, governed by one FieldConditionRule row |
 | `min_rows`, `max_rows` | NAT | C: table (max optional) | |
+
+`S.T.FieldConditionRule` (rule language 1.1.0, CR-07): (`ruleset_id`, `version`, `bundle`, `field`) PK · `when_field` ID · `when_column` ID (O) · `when_values` LIST⟨TEXT⟩. A **whole bundle field** (a table or a scalar) of presence `conditional` is **present iff** its controller's value is in `when_values`.
+- **The controller** is a scalar field of the same bundle (`when_column` absent), or the column `when_column` of a table field with `max_rows` 1. Its type is ENUM or BOOL (`true`/`false` as text).
+- **True → present** (a present empty table counts as present); **false → absent** (no records at all). When present, the field's own `min_rows` and `max_rows` apply.
+- **A missing or ambiguous controller** is refused (`condition`). Exception, the chained case: a controller that is itself a conditional field and correctly absent makes the dependent field absent. A rejected controller value is not judged again (no cascade).
+- **Enforced on the complete request only** (SORT step 10), never on one contribution. Generated schemas allow conditional fields to be absent.
+- **Checker:** S.K6 codes `not-conditional-field`, `missing-field-condition`, `unknown-controller`, `controller-not-singleton`, `bad-controller-type`, `bad-controller-value`, `field-condition-cycle`; S.K10 `field-condition-mismatch` against the reference table `ArchFieldCondition`.
+- **Combined conditions** (for example P03 `union`: M2 exists **and** a given cycle start is shared) are computed by the executable as one status value, which the sorter then checks. No mathematics is in the sorter.
 
 **Closed constraint catalogue S.C** (single values only): `S.C.nonneg`, `S.C.nonzero`, `S.C.unit-interval`, `S.C.nonempty-list`, `S.C.strictly-increasing`, `S.C.unique-elements`. None has parameters in 1.0.0. The checker verifies applicability: numeric constraints on numeric types; list constraints on LIST. **Mathematical invariants are not here;** they belong to each executable's category E.
 
@@ -1320,7 +1328,7 @@ Keys are written `name=value` in key order.
 | S-7 | the meta rule set | S.V10 |
 | then | PROJECT-01 1.1.0 | its CLI uses READ, GENERATE and SORT/TAG with the transcribed P01 rule set |
 
-Reviews are proposed after S-2, after S-5 and after S-7.
+Reviews are proposed after S-2, after S-5 and after S-7. **All seven stages were accepted** (S-1, S-2: `de24c4c`; S-3 … S-5: `85fb3a1`; S-6, S-7: the commit that adds §G.4.4.14).
 
 ##### G.4.4.12 Sections and ownership (the Author's master-sorter proposal; a clarification, not a new mechanism)
 
@@ -1388,7 +1396,7 @@ So a value's **full address** is (rule set, bundle, run or document, table, key,
 
 **New checker rule S.K11:**
 - every bundle has exactly one SectionRule;
-- an output section's `writers` = [`owner`], and `owner` is the executable of the rule set;
+- an output section's only SectionWriter row is its `owner` (writer kind `invocation`), and `owner` is the executable of the rule set (§G.4.4.7; revision 8 replaced the earlier `writers` list with SectionWriter rows);
 - every input writer is `fixture` or an edge whose `to_bundle` is this bundle;
 - every listed operation exists in §G.5 for that executable.
 
@@ -1523,6 +1531,82 @@ A small **section-publication policy** built on the accepted infrastructure. **I
 New rejection kinds: `section-exists`, `section-unrecorded`, `section-modified`, `ledger-mismatch`, `store-unsupported`, `ledger-busy`, `normalization-mismatch`, plus the status `chain-intact-unanchored` and the section states `file-created`, `ledger-recorded`, `accepted`. Stage S-6 of §G.4.4.11 gains S.OP.STORE and S.OP.LOAD, with E-S12 … E-S21 and SS-1 … SS-7.
 
 ---
+
+##### G.4.4.14 INFRA-03 as built, verified and frozen (2026-11-28)
+
+**Status:** **[A] is the intended state of the publication commit that adds this section; before that commit the actual status is [R]** (accepted in review, not yet published). This text does not claim that publication has already occurred. All of S-1 … S-7, CR-07, the corrections below and the plug-in container architecture were accepted by ChatGPT's independent review.
+
+**The freeze.** The permanent sorter is the code of the package `machine_sorter`, excluding `tests/` and `evidence/`. It has 11 modules: `__init__`, `bootstrap`, `checker`, `generator`, `meta`, `router`, `sorter`, `store`, `tagged`, `tagger`, `values`. Its identity is the SHA-256 of the module list with their hashes (`machine_sorter/evidence/sorter_fingerprint.csv`):
+
+    e24a99c17a65e58476238869ec17d2314a2377044de21f616882cb5c40a15dd7
+
+- **Stored bytes:** the fingerprint hashes raw bytes, and the modules are stored with LF line endings everywhere: the working tree, the commit, and every checkout. `.gitattributes` holds `machine_sorter/*.py text eol=lf`.
+- **Historical approval:** the same code was first approved as `c03fbc4e…7e18`, computed over a Windows working tree with mixed line endings. The two forms differ only by CRLF → LF, and their syntax trees are identical. The fingerprint algorithm is unchanged.
+
+- **Rule language:** `machine-sorter.rules` **1.1.0**.
+- **Package version string:** `0.7.0`. It is part of the fingerprinted code, so it is left as accepted.
+- **The freeze is not silently modified.** A later change is a new, separately reviewed and versioned sorter with a new fingerprint.
+
+**The permanent sorter and the variable container** (the Author's proposal, accepted; `machine_sorter/CONTAINER.md`):
+
+| | Permanent sorter | Plug-in container |
+|---|---|---|
+| what | the frozen general-purpose code | an approved **rule document** plus its independently reviewed **architecture reference** (trusted SHA-256 of each) |
+| says | *how* tags, rows, keys, columns, values, units, relationships, ownership, routing, assembly, storage and loading are handled | *what* exists in one machine: executables, commands, tables, columns, keys, foreign keys, conditions, relations, bundles, field conditions, edges, sections, writers |
+| changes when | a genuinely new general-purpose kind of rule is needed: reviewed and versioned separately (as CR-07 became rule language 1.1.0) | the machine changes: a new container version, its own review, acceptance examples and approval |
+
+Adding supported tables, columns, keys, relationships, conditions, commands or connections changes **only the container**. This is shown by one unchanged sorter running nine different containers. Two of them are unrelated to the machine. **A frozen sorter does not make a new container correct:** each container is verified and approved on its own.
+
+**Accepted implementation readings and corrections** (details and evidence: `machine_sorter/COMPLETION_RECORD.md`):
+
+| ID | Reading or correction |
+|---|---|
+| F-1 | BundleRule gains the optional `scalar_list_item_type` and `scalar_enum_values`, for LIST and ENUM scalar fields |
+| F-2 | P01's table `P01.T.CountResult` is named **`Count`** in its rule set, because the bundle `CountResult` has that name; S.K1 `name-collision` refuses any such clash |
+| F-3 | ColumnRule's `type` is written **`column_type`** (INFRA-01 reserves `type`) |
+| F-4 | a rule table **`Command`** (`ruleset_id`, `version`, `command` PK · `component` · `request_bundle` · `result_bundle`) |
+| F-5 (revised), H-1 … H-9 | the checker compares rules with a trusted **ArchitectureReference** document (Arch* tables, in the same bootstrap schema), so it checks conformity to the approved architecture, not only internal consistency (S.K10) |
+| F-6 | S.K7: both columns of a rational type (RAT, TIME, WIDTH, HEIGHT) with the same unit |
+| F-7, F-18 | coverage and `to_stage` checks at the rule level; the planned-stage level is bound to PROJECT-10's StagePlan (an open obligation) |
+| F-8, F-11 | the S.K8 graph is (rule set, command) nodes; a map's cardinality comes from its pipeline's last `expect` |
+| F-9, F-13, F-14 | wider S.K1/S.K2 scope (orphans, name collisions, formats); BOOL, LIST and KEY key columns refused; reserved names `KeyPart`, `SourceRef`, `sources` refused |
+| F-10 | the S.K11 wording in §G.4.4.12 (corrected above) |
+| F-12, F-15, F-22, F-23 | list values are `Value` rows; every bundle has an optional `sources` field; existing codes are used for unnamed cases; BOOL condition values are compared as `true`/`false` |
+| F-16 | E-S1 … E-S6 and E-S10 run on test-only rule sets copying the README columns, as later projects have no approved rule sets yet |
+| F-17 | approval needs the trusted SHA-256 of the canonical rule document **and** of the reference, and a passing S.OP.CHECK |
+| F-19, F-20, F-21 | producers and consumers checked (new code `unauthorized-reader`); SORT checks that an `upstream` FK target is **claimed** by a SourceRef with the matching typed source identity (table and typed key). That claim is **verified against the actual source documents** only by source verification (`verify_sources` / LOAD, X.V1–X.V4, V-1 … V-3); SourceRef rows are checked |
+| L-1 … L-5 | a repeated row record is `duplicate`; approved rules hold only trusted bytes and are regenerated at each use; KEY cells use `key_value`; typed keys compared; `record_id` must be an ID |
+| N-1 … N-5 | each step re-derives from verified bytes: routing, assembly, storage of requests, ledger metadata and section direction cannot be substituted |
+| V-1, V-2, V-3 | source verification reports `problems` and `identity_only` separately and is `complete` only with neither; an upstream SourceRef must match an approved edge map from that producer bundle; fixture rows are checked against the fixture's bytes, after the fixture passes the existing contribution-level SORT |
+| CR-07 | FieldConditionRule (§G.4.4.2), rule language 1.1.0 |
+| S-7 | the meta rule set `machine-sorter.meta` is generated from the bootstrap schema. Every rule document of the tests, including the meta rule set itself, round-trips through SORT (S.V10). It is a cross-check, never the trusted path |
+
+**Verification results** (the final archive, SHA-256 `22ac6218…8820`):
+- **ChatGPT's independent regression** (Linux CPython 3.13.5, all five components): 405 tests, 402 passed, 3 skipped (Windows junctions), 0 failures, 0 archived files modified.
+- **Independent checks by ChatGPT:**
+  - all 11 module fingerprints and the combined fingerprint recomputed and matched;
+  - the targeted V-3 mutant run: 4 expected failures, and the positive test passed;
+  - the mathematical checks repeated: 900 block-length pairs, 32 compositions of six.
+- **Claude's execution** (Windows CPython 3.15.2):
+  - 243 sorter tests on three interpreters and in five fresh processes;
+  - 405 tests in all (401 passed, 4 skipped);
+  - **385/385 mutants caught**, a figure ChatGPT inspected but did not rerun in full;
+  - 174/174 S-2 negative cases.
+
+**Known limits:**
+- The sorter checks **structure, not meaning** (§G.4.4.10).
+- Lists hold scalars only.
+- Column conditions depend on one same-row column, and field conditions on one controller value.
+- Durability against power loss is not claimed.
+- An unanchored ledger rewrite is detected only with the trusted ledger head.
+- Support is claimed **only for the verified rule language 1.1.0**, not for structures outside it.
+
+**Deferred obligations** (later projects):
+- **CR-19:** structures §G.5 does not foresee. Any new *kind* of rule is investigated and versioned separately.
+- The PROJECT-10 StagePlan binding and planned-stage coverage (CR-16, F-7, F-18).
+- A preserved home for the trusted ledger head (CR-17: PROJECT-10 and the backups).
+- The real containers of PROJECT-02 … 10 (CR-18), each transcribed, independently reviewed and approved, with any status columns for combined conditions.
+- Real later-project routing examples, S.V1, and complete master-fixture verification.
 
 ### G.5 Executables
 

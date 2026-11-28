@@ -1,0 +1,17 @@
+...............F......................................
+======================================================================
+FAIL: test_read_back_failures_fail_closed (machine_sorter.tests.test_s6.Hardening.test_read_back_failures_fail_closed) [temp]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>\PycharmProjects\mathematical_language\machine_sorter\tests\test_s6.py", line 675, in test_read_back_failures_fail_closed
+    self.assertEqual(self.code(store.store_output, AP, LAB.runner, *RUNS["M"]), "store-unsupported")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'publication-refused' != 'store-unsupported'
+- publication-refused
++ store-unsupported
+
+
+----------------------------------------------------------------------
+Ran 54 tests in 7.946s
+
+FAILED (failures=1)

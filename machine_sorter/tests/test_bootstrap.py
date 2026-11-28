@@ -30,7 +30,7 @@ def dump(obj):
 
 class Bootstrap(unittest.TestCase):
     def test_schema_identity(self):
-        self.assertEqual((SCHEMA_NAME, SCHEMA_VERSION), ("machine-sorter.rules", "1.0.0"))
+        self.assertEqual((SCHEMA_NAME, SCHEMA_VERSION), ("machine-sorter.rules", "1.1.0"))
         self.assertEqual((REGISTRY.name, REGISTRY.version), (SCHEMA_NAME, SCHEMA_VERSION))
         names = {n for n, _, _ in RULE_TABLES} | {n for n, _, _ in REFERENCE_TABLES}
         self.assertEqual(REGISTRY.type_names, names | {"Literal", "RuleDocument", "ArchitectureReference"})

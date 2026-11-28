@@ -148,6 +148,31 @@ def stages_s3_to_s5():
                        {f.name for f in s.bundles[payload["type"]].fields.values() if f.kind == "table"})
             w.writerow([rs, payload["type"], rows, records, "yes" if result.accepted else "NO", "yes" if same else "NO"])
     print(f"s5_round_trips.csv: {len(cases)} payloads, {equal} satisfy SORT(TAG(p)) = normalize(p)")
+    container_evidence()
+
+
+def container_evidence():
+    """The permanent sorter's fingerprint, and CONTAINER.md section 3 as rows and columns."""
+    from machine_sorter.tests.test_container_boundary import sorter_fingerprint
+    files, whole = sorter_fingerprint()
+    with open(OUT / "sorter_fingerprint.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(["module", "sha256"])
+        w.writerows(files)
+        w.writerow(["(all modules)", whole])
+    print(f"sorter_fingerprint.csv: {len(files)} modules, sorter fingerprint {whole}")
+    text = (OUT.parent / "CONTAINER.md").read_text(encoding="utf-8")
+    section = text[text.index("## 3. What is known"):text.index("## 4.")]
+    rows = [line.strip().strip("|").split("|") for line in section.splitlines() if line.startswith("| CR-")
+            or line.startswith("| **CR-")]
+    header = [h.strip() for h in next(line for line in section.splitlines() if line.startswith("| ID")).strip(
+        "|").split("|")]
+    with open(OUT / "container_requirements.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(header)
+        for r in rows:
+            w.writerow([cell(c.strip().replace("**", "")) for c in r])
+    print(f"container_requirements.csv: {len(rows)} requirements")
 
 
 if __name__ == "__main__":

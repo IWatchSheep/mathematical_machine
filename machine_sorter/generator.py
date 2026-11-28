@@ -70,6 +70,7 @@ class FieldSpec:
     min_rows: int = None
     max_rows: int = None
     rule: ValueRule = None          # scalar fields
+    condition: tuple = None         # CR-07, presence conditional: (when_field, when_column or None, when_values)
 
 
 @dataclass(frozen=True)
@@ -212,19 +213,22 @@ def generate(rules, ruleset_id):
         tables[name] = TableSpec(name, t["architecture_id"], tuple(t["key_columns"]), columns, fks, conditions,
                                  relations, tuple(t["producers"]), tuple(t["consumers"]))
     sections = {s["bundle"]: s for s in mine("sections")}
+    conditions_of = {(c["bundle"], c["field"]): (c["when_field"], c.get("when_column"), tuple(c["when_values"]))
+                     for c in mine("field_conditions")}
     bundles = {}
     for name in sorted({b["bundle"] for b in mine("bundles")}):
         fields = {}
         for b in sorted((b for b in mine("bundles") if b["bundle"] == name), key=lambda b: b["field"]):
             if b["field"] == SOURCES:
                 raise GenerationError(f"field name {SOURCES!r} is reserved for SourceRef rows (§G.1.4)")
+            condition = conditions_of.get((name, b["field"]))
             if b["field_kind"] == "table":
                 fields[b["field"]] = FieldSpec(b["field"], "table", b["presence"], table=b["table"],
-                                               min_rows=b["min_rows"], max_rows=b.get("max_rows"))
+                                               min_rows=b["min_rows"], max_rows=b.get("max_rows"), condition=condition)
             else:
                 rule = ValueRule(b["scalar_type"], b.get("scalar_list_item_type"),
                                  tuple(b.get("scalar_enum_values") or ()), (), b["scalar_unit"])
-                fields[b["field"]] = FieldSpec(b["field"], "scalar", b["presence"], rule=rule)
+                fields[b["field"]] = FieldSpec(b["field"], "scalar", b["presence"], rule=rule, condition=condition)
         sec = sections[name]
         writers = tuple(sorted((w for w in mine("section_writers") if w["bundle"] == name),
                                key=lambda w: w["writer_id"]))

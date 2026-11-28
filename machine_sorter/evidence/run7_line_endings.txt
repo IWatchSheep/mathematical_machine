@@ -1,0 +1,25 @@
+run7: line-ending normalization (2026-11-28)
+
+1. Each module against the approved archive 3af4d499...30f7:
+   approved archive SHA-256: 3af4d4996f7795e9a3f6069eecd893c4342a064a60a27a6561bb8796066e30f7
+   __init__.py    CRLF->LF only; CRLF lines before 43, after 0; AST equal True
+   bootstrap.py   CRLF->LF only; CRLF lines before 195, after 0; AST equal True
+   checker.py     CRLF->LF only; CRLF lines before 1301, after 0; AST equal True
+   generator.py   CRLF->LF only; CRLF lines before 282, after 0; AST equal True
+   meta.py        unchanged (already LF); CRLF lines before 0, after 0; AST equal True
+   router.py      CRLF->LF only; CRLF lines before 593, after 0; AST equal True
+   sorter.py      CRLF->LF only; CRLF lines before 649, after 0; AST equal True
+   store.py       CRLF->LF only; CRLF lines before 474, after 0; AST equal True
+   tagged.py      CRLF->LF only; CRLF lines before 55, after 0; AST equal True
+   tagger.py      CRLF->LF only; CRLF lines before 120, after 0; AST equal True
+   values.py      CRLF->LF only; CRLF lines before 136, after 0; AST equal True
+
+
+2. Fingerprint (raw bytes, unchanged algorithm) in each stored form (each checkout in a new, isolated temporary repository):
+   e24a99c17a65e58476238869ec17d2314a2377044de21f616882cb5c40a15dd7  local working tree
+   e24a99c17a65e58476238869ec17d2314a2377044de21f616882cb5c40a15dd7  staged git blobs (main repository index)
+   e24a99c17a65e58476238869ec17d2314a2377044de21f616882cb5c40a15dd7  isolated test commit: blobs
+   e24a99c17a65e58476238869ec17d2314a2377044de21f616882cb5c40a15dd7  fresh Windows checkout, core.autocrlf=true
+   e24a99c17a65e58476238869ec17d2314a2377044de21f616882cb5c40a15dd7  fresh Windows checkout, core.autocrlf=false
+   e24a99c17a65e58476238869ec17d2314a2377044de21f616882cb5c40a15dd7  fresh Windows checkout, core.autocrlf=input
+   ALL EQUAL

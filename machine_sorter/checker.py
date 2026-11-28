@@ -34,6 +34,7 @@ NUMERIC_CONSTRAINTS = ("S.C.nonneg", "S.C.nonzero", "S.C.unit-interval")
 LIST_CONSTRAINTS = ("S.C.nonempty-list", "S.C.strictly-increasing", "S.C.unique-elements")
 PRESENCE = ("required", "optional", "conditional")
 FIELD_PRESENCE = ("required", "optional")
+BUNDLE_PRESENCE = ("required", "optional", "conditional")   # CR-07: a bundle field may be conditional
 FK_SCOPES = ("same-bundle", "upstream", "either")
 RELATION_OPS = ("lt", "le")
 FIELD_KINDS = ("table", "scalar")
@@ -58,7 +59,7 @@ _FIELD_NAME = re.compile(r"[a-z][a-z0-9_]*", re.ASCII)
 # Columns holding IDs (strings or lists of strings), in any rule table.
 ID_COLUMNS = ("ruleset_id", "table", "column", "rule_id", "architecture_id", "command", "component",
               "request_bundle", "result_bundle", "bundle", "field", "fk_id", "relation_id",
-              "when_column", "left", "right", "owner", "writer_id", "edge_id", "from_ruleset",
+              "when_column", "when_field", "left", "right", "owner", "writer_id", "edge_id", "from_ruleset",
               "from_bundle", "to_ruleset", "to_bundle", "pipeline", "from", "to_table", "to_column",
               "to_field", "role", "target_table", "key_columns", "producers", "consumers", "columns",
               "target_columns", "operations", "verification_tables", "constraints", "on_left",
@@ -81,7 +82,8 @@ CHECK_DESCRIPTIONS = {
     "K3": "key columns exist, are required, are not LIST, and agree with is_key",
     "K4": "composite foreign keys: columns, target key, types and units, presence and scope",
     "K5": "conditions: when_column ENUM or BOOL, typed values, presence conditional, acyclic",
-    "K6": "bundles: table or scalar fields, a table in at most one field, scalar types and units, min <= max",
+    "K6": "bundles: table or scalar fields, a table in at most one field, scalar types and units, min <= max; "
+          "conditional fields with one valid, acyclic field condition each (CR-07)",
     "K7": "relations: both columns exist, rational, the same unit",
     "K8": "routing: producer and consumer bundles, pipelines, joins, statuses, maps, coverage, acyclic",
     "K9": "conformity: each table's key, columns, foreign keys, conditions and relations equal the approved "
@@ -99,7 +101,7 @@ CONFORMITY_CODES = frozenset({
     ("K9", "relation-mismatch"), ("K9", "missing-table"),
     ("K10", "unknown-command"), ("K10", "unscoped-command"), ("K10", "missing-ruleset"),
     ("K10", "missing-command"), ("K10", "bundle-mismatch"), ("K10", "field-missing"),
-    ("K10", "field-extra"), ("K10", "field-mismatch"),
+    ("K10", "field-extra"), ("K10", "field-mismatch"), ("K10", "field-condition-mismatch"),
     ("K11", "unknown-operation"), ("K11", "operation-mismatch"),
 })
 
@@ -274,6 +276,9 @@ class _Model:
         for r in reference["operations"]:
             self.arch_cmd_ops.setdefault((r["component"], r["command"]), set()).add(r["operation_id"])
         self.scope = {(r["component"], r["command"]): r for r in reference["scope"]}
+        self.arch_field_conds = {}
+        for r in reference["field_conditions"]:
+            self.arch_field_conds.setdefault((r["component"], r["bundle"]), []).append(r)
 
     def resolve(self, ruleset_id):
         """(ruleset_id, version) if the document has exactly one version of it, else None."""
@@ -561,8 +566,8 @@ def check_k6(m, f):
             if kind not in FIELD_KINDS:
                 f.add("K6", "bad-field-kind", "BundleRule", row, "field_kind", FIELD_KINDS, kind, "")
                 continue
-            if row["presence"] not in FIELD_PRESENCE:
-                f.add("K6", "bad-presence", "BundleRule", row, "presence", FIELD_PRESENCE, row["presence"], "")
+            if row["presence"] not in BUNDLE_PRESENCE:
+                f.add("K6", "bad-presence", "BundleRule", row, "presence", BUNDLE_PRESENCE, row["presence"], "")
             scalar_cols = [c for c in ("scalar_type", "scalar_list_item_type", "scalar_enum_values",
                                        "scalar_unit") if c in row]
             table_cols = [c for c in ("table", "min_rows", "max_rows") if c in row]
@@ -607,6 +612,69 @@ def check_k6(m, f):
                 if is_enum != bool(values) or (values and len(set(values)) != len(values)):
                     f.add("K6", "scalar-enum-mismatch", "BundleRule", row, "scalar_enum_values",
                           "non-empty unique values iff ENUM", values, "")
+
+
+def _controller(m, bkey, fc):
+    """(controller field row, its value rule: (type, enum values)) or a finding code."""
+    fields = m.bundles.get(bkey, {})
+    controller = fields.get(fc["when_field"])
+    if controller is None:
+        return "unknown-controller", None
+    if controller.get("field_kind") == "scalar":
+        if "when_column" in fc:
+            return "unknown-controller", None
+        return controller, (controller.get("scalar_type"), controller.get("scalar_enum_values") or [])
+    if "when_column" not in fc:
+        return "unknown-controller", None
+    col = m.cols.get(bkey[:2] + (controller.get("table"),), {}).get(fc["when_column"])
+    if col is None:
+        return "unknown-controller", None
+    return controller, (col["column_type"], col.get("enum_values") or [])
+
+
+def check_field_conditions(m, f):
+    """CR-07: every conditional bundle field has exactly one valid condition; the conditions are acyclic."""
+    graph = {}
+    for fc in m.p["field_conditions"]:
+        bkey = _rs(fc) + (fc["bundle"],)
+        if _rs(fc) not in m.rulesets:
+            continue                                   # S.K1 orphan-ruleset
+        field = m.bundles.get(bkey, {}).get(fc["field"])
+        if field is None or field.get("presence") != "conditional":
+            f.add("K6", "not-conditional-field", "FieldConditionRule", fc, "field", "a conditional field of the bundle",
+                  fc["field"], "a field condition needs a field of presence conditional")
+            continue
+        controller, rule = _controller(m, bkey, fc)
+        if rule is None:
+            f.add("K6", "unknown-controller", "FieldConditionRule", fc, "when_field",
+                  "a scalar field, or a table field and one of its columns (when_column)",
+                  [fc["when_field"], fc.get("when_column")], "")
+            continue
+        graph.setdefault(bkey + (fc["field"],), []).append(bkey + (fc["when_field"],))
+        if controller.get("field_kind") == "table" and controller.get("max_rows") != 1:
+            f.add("K6", "controller-not-singleton", "FieldConditionRule", fc, "when_field", "max_rows = 1",
+                  controller.get("max_rows"), "a controlling table field has at most one row")
+        ctype, values = rule
+        if ctype == "BOOL":
+            allowed = ["true", "false"]
+        elif ctype == "ENUM":
+            allowed = values
+        else:
+            f.add("K6", "bad-controller-type", "FieldConditionRule", fc, "when_field", "ENUM or BOOL", ctype, "")
+            continue
+        bad = [v for v in fc["when_values"] if v not in allowed]
+        if bad or not fc["when_values"]:
+            f.add("K6", "bad-controller-value", "FieldConditionRule", fc, "when_values", allowed, fc["when_values"],
+                  "values must be typed members of the controller's values")
+    have = {_rs(fc) + (fc["bundle"], fc["field"]) for fc in m.p["field_conditions"]}
+    for bkey, fields in sorted(m.bundles.items(), key=lambda kv: repr(kv[0])):
+        for name, row in sorted(fields.items()):
+            if row.get("presence") == "conditional" and bkey + (name,) not in have:
+                f.add("K6", "missing-field-condition", "BundleRule", row, "presence", "a FieldConditionRule", "none",
+                      "a conditional field needs its condition")
+    if _has_cycle(graph):
+        f.add("K6", "field-condition-cycle", "FieldConditionRule", {}, "when_field", "an acyclic dependency graph",
+              "a cycle", "field conditions depend on each other in a cycle")
 
 
 # ------------------------------------------------------------------ S.K7
@@ -1050,6 +1118,15 @@ def check_k10(m, f):
             for name in sorted(set(have) - set(want)):
                 f.add("K10", "field-extra", "BundleRule", have[name], "field", "absent", name,
                       f"this field of {bundle} is not in the approved architecture")
+            def conditions(rows):
+                return {(r["field"], r["when_field"], r.get("when_column"), tuple(sorted(r["when_values"])))
+                        for r in rows}
+            have_c = conditions(r for r in m.p["field_conditions"] if _rs(r) == rs and r["bundle"] == bundle)
+            want_c = conditions(m.arch_field_conds.get((comp, bundle), []))
+            for expected_c, actual_c, reason_c in _diff(have_c, want_c, "field condition"):
+                f.add("K10", "field-condition-mismatch", "BundleRule", {"ruleset_id": rs[0], "version": rs[1],
+                                                                        "bundle": bundle}, "field", expected_c,
+                      actual_c, reason_c)
             for name in sorted(set(have) & set(want)):
                 actual = _field_contract(have[name], m.tables.get(rs + (have[name].get("table"),), {}))
                 expected = _field_contract(want[name], want[name])
@@ -1175,6 +1252,7 @@ CHECKS = (
     ("K4", check_k4),
     ("K5", check_k5),
     ("K6", check_k6),
+    ("K6", check_field_conditions),
     ("K7", check_k7),
     ("K8", check_k8),
     ("K9", check_k9),

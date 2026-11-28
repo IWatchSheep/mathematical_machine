@@ -25,7 +25,9 @@ from machine_sorter import (check_rules, checks_csv, encode_reference, encode_ru
 from machine_sorter.checker import CHECK_DESCRIPTIONS, CONFORMITY_CODES, FINDINGS_HEADER
 from machine_sorter.tests import fixtures as fx
 
-BASES = {"p01": fx.p01_rules, "routing": fx.routing_rules}
+from machine_sorter.tests import cond_fixtures as cfx  # noqa: E402
+
+BASES = {"p01": fx.p01_rules, "routing": fx.routing_rules, "cond": cfx.cond_rules}
 CASES = []
 
 
@@ -462,6 +464,72 @@ def _(r, ref):
 @case("K6 ENUM scalar without values", "p01", "K6 scalar-enum-mismatch")
 def _(r, ref):
     bundle(r, "CountRequest", "n")["scalar_type"] = "ENUM"
+
+
+# ================================================================ S.K6, conditional fields (CR-07)
+def fcond(r, field):
+    return fx.one(r, "field_conditions", field=field)
+
+
+@case("K6 conditional field without its condition", "cond", "K6 missing-field-condition")
+def _(r, ref):
+    r["field_conditions"].remove(fcond(r, "episode"))
+
+
+@case("K6 condition on a required field", "cond", "K6 not-conditional-field")
+def _(r, ref):
+    r["field_conditions"].append(dict(fcond(r, "episode"), field="outcome"))
+
+
+@case("K6 condition on a field the bundle does not have", "cond", "K6 not-conditional-field")
+def _(r, ref):
+    r["field_conditions"].append(dict(fcond(r, "episode"), field="nothing"))
+
+
+@case("K6 controller that is not a field", "cond", "K6 unknown-controller")
+def _(r, ref):
+    fcond(r, "items")["when_field"] = "nope"
+
+
+@case("K6 scalar controller with a column", "cond", "K6 unknown-controller")
+def _(r, ref):
+    fcond(r, "items")["when_column"] = "mode"
+
+
+@case("K6 table controller without its column", "cond", "K6 unknown-controller")
+def _(r, ref):
+    del fcond(r, "episode")["when_column"]
+
+
+@case("K6 table controller of an unknown column", "cond", "K6 unknown-controller")
+def _(r, ref):
+    fcond(r, "episode")["when_column"] = "status"
+
+
+@case("K6 table controller that may have several rows", "cond", "K6 controller-not-singleton")
+def _(r, ref):
+    del fx.one(r, "bundles", bundle="CondResult", field="outcome")["max_rows"]
+
+
+@case("K6 controller neither ENUM nor BOOL", "cond", "K6 bad-controller-type")
+def _(r, ref):
+    fcond(r, "episode")["when_column"] = "outcome_id"
+
+
+@case("K6 controller value not of its values", "cond", "K6 bad-controller-value")
+def _(r, ref):
+    fcond(r, "episode")["when_values"] = ["maybe"]
+
+
+@case("K6 controller value list empty", "cond", "K6 bad-controller-value")
+def _(r, ref):
+    fcond(r, "steps")["when_values"] = []
+
+
+@case("K6 field conditions in a cycle", "cond", "K6 field-condition-cycle")
+def _(r, ref):
+    fcond(r, "detailed").update(when_field="detailed", when_values=["true"])     # BOOL, controlling itself
+    del fcond(r, "detailed")["when_column"]
 
 
 # ================================================================ S.K7

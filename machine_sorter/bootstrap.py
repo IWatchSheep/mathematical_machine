@@ -26,7 +26,7 @@ from machine_exchange import (
 )
 
 SCHEMA_NAME = "machine-sorter.rules"
-SCHEMA_VERSION = "1.0.0"
+SCHEMA_VERSION = "1.1.0"   # 1.1.0: FieldConditionRule (conditional bundle fields, CR-07)
 
 _S, _I, _B = STRING, INTEGER, BOOLEAN
 _L = ListOf(STRING)
@@ -70,6 +70,12 @@ RULE_TABLES = (
     ("SectionRule", "sections", {
         "ruleset_id": _S, "version": _S, "bundle": _S, "owner": _S, "operations": _L,
         "role": _S, "command": _S, "verification_tables": _opt(_L)}),
+    # CR-07 (rule language 1.1.0): a bundle field present iff a controller value is one of when_values.
+    # The controller is a scalar field of the bundle (when_column absent) or one column of a table
+    # field with at most one row (when_column present).
+    ("FieldConditionRule", "field_conditions", {
+        "ruleset_id": _S, "version": _S, "bundle": _S, "field": _S, "when_field": _S,
+        "when_column": _opt(_S), "when_values": _L}),
     ("SectionWriter", "section_writers", {
         "ruleset_id": _S, "version": _S, "bundle": _S, "writer_id": _S, "kind": _S,
         "component": _opt(_S), "command": _opt(_S), "edge_id": _opt(_S)}),
@@ -105,6 +111,8 @@ REFERENCE_TABLES = (
         "architecture_id": _S, "relation_id": _S, "left": _S, "op": _S, "right": _S}),
     ("ArchCommand", "commands", {
         "component": _S, "command": _S, "request_bundle": _S, "result_bundle": _S}),
+    ("ArchFieldCondition", "field_conditions", {
+        "component": _S, "bundle": _S, "field": _S, "when_field": _S, "when_column": _opt(_S), "when_values": _L}),
     ("ArchBundleField", "bundle_fields", {
         "component": _S, "bundle": _S, "field": _S, "field_kind": _S, "architecture_id": _opt(_S),
         "scalar_type": _opt(_S), "scalar_list_item_type": _opt(_S), "scalar_enum_values": _opt(_L),
@@ -123,6 +131,7 @@ PRIMARY_KEYS = {
     "RelationRule": ("ruleset_id", "version", "table", "relation_id"),
     "BundleRule": ("ruleset_id", "version", "bundle", "field"),
     "SectionRule": ("ruleset_id", "version", "bundle"),
+    "FieldConditionRule": ("ruleset_id", "version", "bundle", "field"),
     "SectionWriter": ("ruleset_id", "version", "bundle", "writer_id"),
     "Edge": ("edge_id",),
     "EdgeStep": ("edge_id", "pipeline", "step"),
@@ -134,6 +143,7 @@ PRIMARY_KEYS = {
     "ArchCondition": ("architecture_id", "column"),
     "ArchRelation": ("architecture_id", "relation_id"),
     "ArchCommand": ("component", "command"),
+    "ArchFieldCondition": ("component", "bundle", "field"),
     "ArchBundleField": ("component", "bundle", "field"),
     "ArchOperation": ("component", "command", "operation_id"),
 }

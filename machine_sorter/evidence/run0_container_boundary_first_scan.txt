@@ -1,0 +1,20 @@
+F...
+======================================================================
+FAIL: test_no_knowledge_of_a_particular_machine_in_the_sorter_code (machine_sorter.tests.test_container_boundary.Boundary.test_no_knowledge_of_a_particular_machine_in_the_sorter_code)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>\PycharmProjects\mathematical_language\machine_sorter\tests\test_container_boundary.py", line 94, in test_no_knowledge_of_a_particular_machine_in_the_sorter_code
+    self.assertEqual(found, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: Lists differ: [('checker.py', 'definition', '_has_cycle'[880 chars]n'])] != []
+
+First list contains 16 additional elements.
+First extra element 0:
+('checker.py', 'definition', '_has_cycle', ['cycle'])
+
+Diff is 1004 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.158s
+
+FAILED (failures=1)

@@ -1,0 +1,45 @@
+..EE.
+======================================================================
+ERROR: test_every_container_on_the_same_sorter (machine_sorter.tests.test_containers.OneSorterManyContainers.test_every_container_on_the_same_sorter) [PROJECT-01 (approved)]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>\PycharmProjects\mathematical_language\machine_sorter\tests\test_containers.py", line 46, in test_every_container_on_the_same_sorter
+    bad = sort(approved, tag_bytes(approved, ruleset, broken), writer)
+                         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\PycharmProjects\mathematical_language\machine_sorter\tagger.py", line 120, in tag_bytes
+    return encode_tagged(tag(approved, ruleset_id, payload))
+                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\PycharmProjects\mathematical_language\machine_sorter\tagger.py", line 68, in tag
+    schema.encode(payload)                                 # the payload must be valid under the generated schema
+    ~~~~~~~~~~~~~^^^^^^^^^
+  File "<home>\PycharmProjects\mathematical_language\machine_sorter\generator.py", line 103, in encode
+    check_payload(self, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<home>\PycharmProjects\mathematical_language\machine_sorter\generator.py", line 267, in check_payload
+    raise SchemaError(f"{problem[0]}: {problem[1]}", f"{base}.{f.name}[{i}].{name}")
+machine_exchange.errors.SchemaError: $.payload.chains[0].cuts: constraint: S.C.strictly-increasing: each item must be greater than the one before
+
+======================================================================
+ERROR: test_every_container_on_the_same_sorter (machine_sorter.tests.test_containers.OneSorterManyContainers.test_every_container_on_the_same_sorter) [routing and ownership (test-only)]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<home>\PycharmProjects\mathematical_language\machine_sorter\tests\test_containers.py", line 46, in test_every_container_on_the_same_sorter
+    bad = sort(approved, tag_bytes(approved, ruleset, broken), writer)
+                         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\PycharmProjects\mathematical_language\machine_sorter\tagger.py", line 120, in tag_bytes
+    return encode_tagged(tag(approved, ruleset_id, payload))
+                         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<home>\PycharmProjects\mathematical_language\machine_sorter\tagger.py", line 68, in tag
+    schema.encode(payload)                                 # the payload must be valid under the generated schema
+    ~~~~~~~~~~~~~^^^^^^^^^
+  File "<home>\PycharmProjects\mathematical_language\machine_sorter\generator.py", line 103, in encode
+    check_payload(self, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<home>\PycharmProjects\mathematical_language\machine_sorter\generator.py", line 259, in check_payload
+    raise SchemaError(f"{problem[0]}: {problem[1]}", f"{base}.{f.name}")
+machine_exchange.errors.SchemaError: $.payload.total: wrong-type: POS needs an integer >= 1
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.371s
+
+FAILED (errors=2)

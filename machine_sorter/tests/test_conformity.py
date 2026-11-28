@@ -171,6 +171,17 @@ def _(r, ref):
     r["edge_maps"].remove(emap(r, 3))
 
 
+@case("a field condition other than the approved one", "cond", "K10 field-condition-mismatch")
+def _(r, ref):
+    fx.one(r, "field_conditions", field="steps")["when_values"] = ["false"]
+
+
+@case("a conditional field the architecture has as optional", "cond", "K10 field-mismatch",
+      "K6 not-conditional-field")
+def _(r, ref):
+    fx.one(r, "bundles", bundle="CondResult", field="episode")["presence"] = "optional"
+
+
 # ================================================================ positive: correctly scoped partial development
 POSITIVE_SCOPE = [
     ("only PROJECT-01 count built, scope narrowed to it", fx.p01_count_only),
