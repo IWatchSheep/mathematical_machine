@@ -1,0 +1,9 @@
+Protected fingerprints at PROJECT-02 stage 2 (relative to HEAD c646f1f)
+machine_exchange: unchanged
+machine_runner: unchanged
+machine_sorter: unchanged
+project01_ordered_units: unchanged
+tools: unchanged
+PROJECT-02 accepted stage-1 core: working tree 2a92e8f711db5582c6f596a935b8fcb920864ed1fef6973e355caa59767f386f | committed 2a92e8f711db5582c6f596a935b8fcb920864ed1fef6973e355caa59767f386f | accepted 2a92e8f711db5582c6f596a935b8fcb920864ed1fef6973e355caa59767f386f True
+sorter fingerprint e24a99c17a65e58476238869ec17d2314a2377044de21f616882cb5c40a15dd7
+PROJECT-01 accepted exe manifest: e0436267d18a65c08d91924d8b5219e74323520669220dbc4e0eb15023bb5427

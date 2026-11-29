@@ -1,0 +1,116 @@
+setUpClass (project02_uniform_fitting.tests.test_runner_store.NativeOnedir) ... skipped 'P02_EXE_ARTIFACT is not set: no built executable to test'
+test_altered_manifest (project02_uniform_fitting.tests.test_runner_store.NativeOnedirTampering.test_altered_manifest) ... skipped 'P02_EXE_ARTIFACT is not set: no built executable to test'
+test_intact_artifact_runs (project02_uniform_fitting.tests.test_runner_store.NativeOnedirTampering.test_intact_artifact_runs) ... skipped 'P02_EXE_ARTIFACT is not set: no built executable to test'
+test_missing_file (project02_uniform_fitting.tests.test_runner_store.NativeOnedirTampering.test_missing_file) ... skipped 'P02_EXE_ARTIFACT is not set: no built executable to test'
+test_modified_file (project02_uniform_fitting.tests.test_runner_store.NativeOnedirTampering.test_modified_file) ... skipped 'P02_EXE_ARTIFACT is not set: no built executable to test'
+test_modified_library_with_the_exe_unchanged (project02_uniform_fitting.tests.test_runner_store.NativeOnedirTampering.test_modified_library_with_the_exe_unchanged) ... skipped 'P02_EXE_ARTIFACT is not set: no built executable to test'
+test_unexpected_file (project02_uniform_fitting.tests.test_runner_store.NativeOnedirTampering.test_unexpected_file) ... skipped 'P02_EXE_ARTIFACT is not set: no built executable to test'
+setUpClass (project02_uniform_fitting.tests.test_runner_store.SourceLauncher) ... ERROR
+test_altered_manifest (project02_uniform_fitting.tests.test_runner_store.SourceLauncherTampering.test_altered_manifest) ... ERROR
+test_intact_artifact_runs (project02_uniform_fitting.tests.test_runner_store.SourceLauncherTampering.test_intact_artifact_runs) ... ERROR
+test_missing_file (project02_uniform_fitting.tests.test_runner_store.SourceLauncherTampering.test_missing_file) ... ERROR
+test_modified_file (project02_uniform_fitting.tests.test_runner_store.SourceLauncherTampering.test_modified_file) ... ERROR
+test_modified_library_with_the_exe_unchanged (project02_uniform_fitting.tests.test_runner_store.SourceLauncherTampering.test_modified_library_with_the_exe_unchanged) ... ERROR
+test_unexpected_file (project02_uniform_fitting.tests.test_runner_store.SourceLauncherTampering.test_unexpected_file) ... ERROR
+
+======================================================================
+ERROR: setUpClass (project02_uniform_fitting.tests.test_runner_store.SourceLauncher)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project02_uniform_fitting\tests\test_runner_store.py", line 41, in setUpClass
+    data = SCHEMA.encode(request)
+  File "<repo>\machine_sorter\generator.py", line 104, in encode
+    check_payload(self, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<repo>\machine_sorter\generator.py", line 271, in check_payload
+    raise SchemaError(f"{problem[0]}: {problem[1]}", f"{base}.{f.name}[{i}].{name}")
+machine_exchange.errors.SchemaError: $.payload.sets[3].points: wrong-type: TIME needs an exact rational
+
+======================================================================
+ERROR: test_altered_manifest (project02_uniform_fitting.tests.test_runner_store.SourceLauncherTampering.test_altered_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project02_uniform_fitting\tests\test_runner_store.py", line 123, in setUp
+    self.data = SCHEMA.encode(X.CASES["X-SET"][1])
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\machine_sorter\generator.py", line 104, in encode
+    check_payload(self, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<repo>\machine_sorter\generator.py", line 271, in check_payload
+    raise SchemaError(f"{problem[0]}: {problem[1]}", f"{base}.{f.name}[{i}].{name}")
+machine_exchange.errors.SchemaError: $.payload.sets[3].points: wrong-type: TIME needs an exact rational
+
+======================================================================
+ERROR: test_intact_artifact_runs (project02_uniform_fitting.tests.test_runner_store.SourceLauncherTampering.test_intact_artifact_runs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project02_uniform_fitting\tests\test_runner_store.py", line 123, in setUp
+    self.data = SCHEMA.encode(X.CASES["X-SET"][1])
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\machine_sorter\generator.py", line 104, in encode
+    check_payload(self, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<repo>\machine_sorter\generator.py", line 271, in check_payload
+    raise SchemaError(f"{problem[0]}: {problem[1]}", f"{base}.{f.name}[{i}].{name}")
+machine_exchange.errors.SchemaError: $.payload.sets[3].points: wrong-type: TIME needs an exact rational
+
+======================================================================
+ERROR: test_missing_file (project02_uniform_fitting.tests.test_runner_store.SourceLauncherTampering.test_missing_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project02_uniform_fitting\tests\test_runner_store.py", line 123, in setUp
+    self.data = SCHEMA.encode(X.CASES["X-SET"][1])
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\machine_sorter\generator.py", line 104, in encode
+    check_payload(self, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<repo>\machine_sorter\generator.py", line 271, in check_payload
+    raise SchemaError(f"{problem[0]}: {problem[1]}", f"{base}.{f.name}[{i}].{name}")
+machine_exchange.errors.SchemaError: $.payload.sets[3].points: wrong-type: TIME needs an exact rational
+
+======================================================================
+ERROR: test_modified_file (project02_uniform_fitting.tests.test_runner_store.SourceLauncherTampering.test_modified_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project02_uniform_fitting\tests\test_runner_store.py", line 123, in setUp
+    self.data = SCHEMA.encode(X.CASES["X-SET"][1])
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\machine_sorter\generator.py", line 104, in encode
+    check_payload(self, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<repo>\machine_sorter\generator.py", line 271, in check_payload
+    raise SchemaError(f"{problem[0]}: {problem[1]}", f"{base}.{f.name}[{i}].{name}")
+machine_exchange.errors.SchemaError: $.payload.sets[3].points: wrong-type: TIME needs an exact rational
+
+======================================================================
+ERROR: test_modified_library_with_the_exe_unchanged (project02_uniform_fitting.tests.test_runner_store.SourceLauncherTampering.test_modified_library_with_the_exe_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project02_uniform_fitting\tests\test_runner_store.py", line 123, in setUp
+    self.data = SCHEMA.encode(X.CASES["X-SET"][1])
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\machine_sorter\generator.py", line 104, in encode
+    check_payload(self, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<repo>\machine_sorter\generator.py", line 271, in check_payload
+    raise SchemaError(f"{problem[0]}: {problem[1]}", f"{base}.{f.name}[{i}].{name}")
+machine_exchange.errors.SchemaError: $.payload.sets[3].points: wrong-type: TIME needs an exact rational
+
+======================================================================
+ERROR: test_unexpected_file (project02_uniform_fitting.tests.test_runner_store.SourceLauncherTampering.test_unexpected_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project02_uniform_fitting\tests\test_runner_store.py", line 123, in setUp
+    self.data = SCHEMA.encode(X.CASES["X-SET"][1])
+                ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\machine_sorter\generator.py", line 104, in encode
+    check_payload(self, payload)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<repo>\machine_sorter\generator.py", line 271, in check_payload
+    raise SchemaError(f"{problem[0]}: {problem[1]}", f"{base}.{f.name}[{i}].{name}")
+machine_exchange.errors.SchemaError: $.payload.sets[3].points: wrong-type: TIME needs an exact rational
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.565s
+
+FAILED (errors=7, skipped=7)

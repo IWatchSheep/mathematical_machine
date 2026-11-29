@@ -1,7 +1,7 @@
 # PROJECT-02 — Interface: Independent uniform column fitting
 
 **Interface version:** 1.0.0 (candidate). **Stage 1 of 3: the mathematical core only** (this document). Stage 2 adds the production container and the CLI (`fit-rows`, `fit-set`, `skeleton`); stage 3 the onedir executable and its preservation.
-**Status:** stage 1 (the core) **accepted** (ChatGPT, 2026-11-28) and committed; protected core fingerprint `2a92e8f7…386f` (COMPLETION_RECORD §6). Stage 2 in progress.
+**Status:** stage 1 (the core) **accepted** (ChatGPT, 2026-11-28) and committed; protected core fingerprint `2a92e8f7…386f` (COMPLETION_RECORD §6). **Stage 2 (§6–§9: the container and the CLI) accepted (ChatGPT, 2026-11-28) and committed.** Stage 3 (the executable) in progress.
 **Source:** README §C (PROJECT-02), §F.3, §G.5.2 (authoritative, revision 9); embedded study 02 Defs. 7, 9–11, Props. 1–3, Cor. 2.1, Remark 2.3; 02a K1; 06 §3.
 **Language:** Python 3 standard library and PROJECT-01 (only `SegmentedChain`, for the skeleton: AR-12). Exact arithmetic: `int` and `fractions.Fraction` only.
 
@@ -64,4 +64,62 @@ No merger, common subdivision or common cycle (PROJECT-03). No Row 1 (PROJECT-04
 python -m unittest discover -s project02_uniform_fitting/tests -t . -v
 python -m project02_uniform_fitting.demo
 python project02_uniform_fitting/evidence/mutation_check.py <label>
+```
+
+## 6. The command-line program (stage 2; README §G.5.2, §G.4.3)
+
+```
+python -m project02_uniform_fitting.cli <command> --input <file> --output <file>     (source; artifact version "source")
+```
+
+| Command | Request bundle | Result bundle | Core functions used |
+|---|---|---|---|
+| `fit-rows` | `FitRowsRequest`: `rows` (Row), `sounds` (Sound), `modes` LIST⟨ENUM(G, S)⟩ | `FitRowsResult`: `rows`, `sounds` (copied), `groups`, `boundaries`, `fits`, `lattices`, `memberships`, `gaps` | `RowData`, `group_spans`, `boundaries`, `fit`, `native_indices`, `gaps` |
+| `fit-set` | `FitSetRequest`: `sets` (BoundarySet, each with its **explicit** `mode`) | `FitSetResult`: `fits`, `boundaries`, `lattices`, `memberships`, `gaps` | `fit_set`, `native_indices`, `gaps` |
+| `skeleton` | `SkeletonRequest`: `rows`, `sounds` | `SkeletonResult`: `skeletons` (GroupSkeleton), `chains` (P01 Chain), `blocks` (SkeletonBlock) | `RowData`, `skeleton` (P01 `SegmentedChain`) |
+
+Documents are `machine-exchange` documents of schema **`project02.io` 1.0.0**, whose registry is **generated** by INFRA-03 from the container. Results are canonical (rows in key order), carry provenance (component `P02`, interface `1.0.0`, the artifact version, the input's SHA-256), and pass TAG → SORT unchanged as output sections.
+
+**The container** (`container/`):
+- `rules_source.py` builds the rule document from §G.5.2, and `reference_source.py` holds the approved architecture reference as **literal rows**, written separately and never importing the rules (a test checks this);
+- `make_container.py` writes the canonical `project02_rules.json` (`80aaea17…35ca`) and `project02_reference.json` (`e3a28d38…ed20`), and never overwrites them. S.OP.CHECK passes with no findings in either gate;
+- the transcription readings R-1 … R-10 are listed in COMPLETION_RECORD stage 2.
+
+## 7. Conditions checked by the program (category E)
+
+Each refusal is `InputError` / `schema` (exit 2), located at the offending row's **original** position in the request.
+
+| Condition | Location |
+|---|---|
+| every row has at least one sound (P02.E1) | `$.payload.rows[i]` |
+| group indices of a row, and sound indices of a group, are 0 … k−1 (P02.E1) | the first sound, as written, whose index skips one: `$.payload.sounds[i].group_index` / `.sound_index` |
+| the groups of a row do not overlap (P02.E1, P02.V7; checked by the core) | `$.payload.rows[i]` |
+| `skeleton`: at most one row per phase (P02.E1; C5) | the second row with that phase, as written: `$.payload.rows[i].phase` |
+| `modes` is non-empty and repeats no mode | `$.payload.modes` |
+| generated identities `<row_id>.G`, `<row_id>.S`, `<row_id>.skeleton` are at most 64 characters | `$.payload.rows[i].row_id` |
+| the request bundle is the command's | `$.payload.type` |
+
+**Checked by the container and the generated schema, located the same way:** end > start (the relation `Sound.start < Sound.end`, at `$.payload.sounds[i].end`), repeated keys (duplicate), sounds of an unknown row (missing reference, `….row_id`), a request with no rows (cardinality, `$.payload`), points not strictly increasing (P02.E2, `$.payload.sets[i].points`), an unknown mode value, and a **missing `mode`** (a required field: the Python default of `fit_set` is never used for the wire). INFRA-01 refuses floats (P02.E3) and rationals written as JSON numbers.
+
+## 8. Engineering decisions of stage 2
+
+| # | Decision |
+|---|---|
+| C1 | The wire `BoundarySet.mode` is required and used as given; `modes` must be non-empty without repeats |
+| C2 | Identities: `set_id` = `<row_id>.<mode>` for rows (§G.5.2 A); `lattice_id` = `set_id`; `chain_id` = `<row_id>.skeleton`. Too long → input error |
+| C3 | `fit-set` returns Boundary rows for every set, unconstrained sets included; Lattice, Membership and Gap rows only for fitted sets (R-7, R-8) |
+| C4 | Every location is the row's original position. SORT rejections are mapped back to their row by key (and to the column where named); **for a repeated key, the first row with that key** is named |
+| C5 | *I guess* P02.E1's "phase not unique when `skeleton` … needs it" means a skeleton request has at most one row per phase; `fit-rows` does not check phases (the core does not use them) |
+| C6 | `rows` and `sounds` are copied into the `fit-rows` result exactly, `attribute` included (I-04, I-18) |
+| C7 | No result number (integer, numerator or denominator) may exceed 4 000 digits (INFRA-01's limit is 4 300): such a request is `UnsupportedInput`, exit 2, never rounded and never an internal failure |
+
+PROJECT-01's accepted CLI helpers (`Positions`, `Refused`, `Unsupported`, `_write`, `_fail`) are reused by import, not copied.
+
+## 9. Exit codes
+
+As PROJECT-01 (README §F.2.6 E-C): 0 a result, including `unconstrained` (P02.N1); 2 input refused (an error document and `<output>.problems.csv`); 1 an internal failure (an error document if possible).
+
+```
+python -m project02_uniform_fitting.container.make_container
+python project02_uniform_fitting/evidence/mutation_check_cli.py <label>
 ```

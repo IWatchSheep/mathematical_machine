@@ -1,0 +1,28 @@
+mutant,description,outcome,test_summary,seconds
+1,index gaps accepted,caught,"FAILED (failures=2, errors=1, skipped=1)",29.7
+2,the culprit is the last sound,SURVIVED,OK (skipped=1),29.8
+3,a row without sounds accepted,SURVIVED,OK (skipped=1),29.4
+4,overlap reported at $.payload,caught,"FAILED (failures=1, skipped=1)",29.5
+5,empty modes accepted,caught,"FAILED (failures=1, skipped=1)",29.6
+6,repeated modes accepted,caught,"FAILED (failures=1, skipped=1)",29.5
+7,identity length limit 65,caught,"FAILED (failures=1, skipped=1)",29.6
+8,the wire mode replaced by GIVEN,caught,"FAILED (failures=4, skipped=1)",29.4
+9,fit-rows without row_id,caught,"FAILED (failures=7, skipped=1)",29.5
+10,native indices replaced by positions,caught,"FAILED (failures=12, skipped=1)",25.1
+11,multiple replaced by the gap,caught,"FAILED (failures=4, skipped=1)",29.5
+12,unconstrained without reason,caught,"FAILED (failures=8, errors=1, skipped=1)",29.2
+13,phase uniqueness not checked,caught,"FAILED (failures=1, skipped=1)",29.6
+14,phases walked in key order,caught,"FAILED (failures=1, skipped=1)",29.6
+15,positions of the sorted payload,caught,"FAILED (failures=4, skipped=1)",29.6
+16,SORT rejections not located,caught,"FAILED (failures=3, skipped=1)",29.3
+17,column suffix dropped,caught,"FAILED (failures=1, skipped=1)",29.3
+18,result not normalized,SURVIVED,OK (skipped=1),29.4
+19,size limit not checked,caught,"FAILED (failures=1, skipped=1)",29.5
+20,self-check skipped,caught,"FAILED (failures=1, skipped=1)",21.0
+21,gap blocks get a group index,caught,"FAILED (failures=6, errors=2, skipped=1)",16.5
+22,attributes not copied,caught,"FAILED (failures=1, skipped=1)",29.6
+23,request bundle not checked,caught,"FAILED (failures=2, skipped=1)",29.4
+24,SORT refusal is exit 1,caught,"FAILED (failures=4, skipped=1)",29.4
+25,error document located at $.payload,caught,"FAILED (failures=3, skipped=1)",29.4
+26,altered container accepted,caught,"FAILED (failures=1, skipped=1)",29.6
+27,source runs claim an exe version,caught,"FAILED (failures=1, skipped=1)",30.5

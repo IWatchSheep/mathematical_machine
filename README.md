@@ -1664,32 +1664,34 @@ Adding supported tables, columns, keys, relationships, conditions, commands or c
 
 **G. Integration:** bundled by 02 (skeleton only), 03, 05, 06, 07, 09.
 
-#### G.5.2 PROJECT-02 — Independent uniform column fitting [P]
+#### G.5.2 PROJECT-02 — Independent uniform column fitting (core and CLI accepted, 2026-11-28; executable: stage 3)
+
+*Synchronized with the accepted production container (ChatGPT, stage-2 approval): the readings R-1 … R-10 of PROJECT-02's COMPLETION_RECORD §7.2 are applied below, marked "(accepted R-n)".*
 
 **Commands**
 
 | Command | Request bundle | Result bundle | Operations |
 |---|---|---|---|
 | `fit-rows` | `rows`: Row · `sounds`: Sound · `modes` LIST⟨ENUM(G, S)⟩ | `rows`, `sounds` (both copied; consumed by I-04 and I-18), `groups`, `boundaries`, `fits`, `lattices`, `memberships`, `gaps` | OP.BOUNDARIES, OP.FIT |
-| `fit-set` | `sets`: BoundarySet (direct boundary sets; **may be empty or a singleton**) | `fits`, `lattices`, `memberships`, `gaps` | OP.FIT |
-| `skeleton` | `rows`, `sounds` (as `fit-rows`, G-fit) | `skeletons`: GroupSkeleton · `chains`: P01 Chain | OP.BOUNDARIES, OP.FIT, OP.SKELETON |
+| `fit-set` | `sets`: BoundarySet (direct boundary sets; **may be empty or a singleton**; each with an explicit `mode`) | `fits`, `boundaries` (accepted R-7), `lattices`, `memberships`, `gaps` (the last four may be empty: R-8) | OP.FIT |
+| `skeleton` | `rows`, `sounds` (as `fit-rows`, G-fit; at most one row per phase, C5) | `skeletons`: GroupSkeleton · `chains`: P01 Chain · `blocks`: SkeletonBlock (accepted R-7) | OP.BOUNDARIES, OP.FIT, OP.SKELETON |
 
 **A. Objects**
 - `P02.T.Row`: `row_id` ID PK · `phase` ENUM(A, B). For the episode model, exactly one A row and exactly one B row (AR-4).
 - `P02.T.Sound`: (`row_id` FK, `group_index` NAT, `sound_index` NAT) PK · `start` TIME (u) · `end` TIME (u) · `attribute` TEXT (O). end > start.
 - `P02.T.BoundarySet` (request): `set_id` ID PK · `mode` ENUM(G, S, given) · `points` LIST⟨TIME⟩ (strictly increasing; **may have 0 or 1 points**).
-- `P02.T.Group` (derived): (`row_id`, `group_index`) PK · `span_start` = min start · `span_end` = max end of the group's sounds (02 Prop 1). **No requirement that sounds fill the span** (AR-1 qualification): gaps inside a group are allowed; only the outer endpoints define the span.
-- `P02.T.Boundary` (derived): (`set_id`, `boundary_index`) PK · `t` TIME. For `fit-rows`, `set_id` = `<row_id>.<mode>`; G = group span endpoints, S = all sound endpoints.
+- `P02.T.Group` (derived): (`row_id`, `group_index`) PK, `row_id` FK→Row (accepted R-6) · `span_start` = min start · `span_end` = max end of the group's sounds (02 Prop 1). **No requirement that sounds fill the span** (AR-1 qualification): gaps inside a group are allowed; only the outer endpoints define the span.
+- `P02.T.Boundary` (derived): (`set_id`, `boundary_index`) PK, `set_id` FK→Fit (accepted R-6) · `t` TIME. For `fit-rows`, `set_id` = `<row_id>.<mode>`; G = group span endpoints, S = all sound endpoints.
 
 **B. Properties**
-- `P02.T.Fit`: `set_id` PK · `row_id` ID (C: from `fit-rows`; FK→Row) · `mode` ENUM(G, S, given) (R) · `status` ENUM(fitted, unconstrained) · `lattice_id` ID (C: fitted) · `reason` TEXT (C: unconstrained, "fewer than 2 boundary points").
+- `P02.T.Fit`: `set_id` PK · `row_id` ID (C: from `fit-rows`; FK→Row) · `mode` ENUM(G, S, given) (R) · `status` ENUM(fitted, unconstrained) · `lattice_id` ID (C: fitted) · `reason` TEXT (C: unconstrained, "fewer than 2 boundary points"). `lattice_id` FK→Lattice, optional as it is conditional (accepted R-6).
 - `P02.T.Lattice`: `lattice_id` PK · `width` WIDTH (u) = the generator of D(B) · `offset` OFFSET (u) = B₀ mod width.
 
 **C. Relationships**
 - `P02.T.Membership`: (`set_id`, `boundary_index`) PK, FK→Boundary · `native_index` INT (`nat(L)`).
-- `P02.T.Gap`: (`set_id`, `gap_index`) PK · `gap` RAT (u, > 0) · `multiple` POS = gap/width.
+- `P02.T.Gap`: (`set_id`, `gap_index`) PK, `set_id` FK→Fit (accepted R-6) · `gap` RAT (u, > 0) · `multiple` POS = gap/width.
 - `P02.T.GroupSkeleton`: `row_id` PK · `chain_id` FK→Chain, where n = (last span_end − first span_start)/width_G, with a cut at **every** group start and end inside the span (native index minus that of the first start). **Corrected (R2-3):** with gaps between groups (allowed by AR-2), the gap intervals are blocks too, so the skeleton has group blocks **and gap blocks**.
-- `P02.T.SkeletonBlock`: (`row_id`, `block_index`) PK · `kind` ENUM(group, gap) · `group_index` NAT (C: kind = group) · `length` POS (`cols(L)`).
+- `P02.T.SkeletonBlock`: (`row_id`, `block_index`) PK, `row_id` FK→GroupSkeleton (accepted R-6) · `kind` ENUM(group, gap) · `group_index` NAT (C: kind = group) · `length` POS (`cols(L)`).
 
   M-A4 (no gaps): row2 → (1, 1) on [2]; row3 → (1, 1, 1, 1) on [4], all `group`. Example with a gap: groups [0, 2] and [4, 6], width 2 → chain (1, 1, 1) on [3] with kinds group, gap, group.
 

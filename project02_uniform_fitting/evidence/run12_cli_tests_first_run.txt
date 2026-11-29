@@ -1,0 +1,91 @@
+..........FFF.............F..
+======================================================================
+FAIL: test_refusals (project02_uniform_fitting.tests.test_cli.Errors.test_refusals) [E1-end-not-after-start] (why='relation start < end')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project02_uniform_fitting\tests\test_cli.py", line 270, in test_refusals
+    self.check(*self.run_cli(command, wire(payload), name), category, kind, location)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\project02_uniform_fitting\tests\test_cli.py", line 263, in check
+    self.assertEqual((err["category"], err["kind"], err["location"]), (category, kind, location))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('InputError', 'schema', '$.payload.sounds[1].end') != ('InputError', 'schema', '$.payload.sounds[1]')
+
+First differing element 2:
+'$.payload.sounds[1].end'
+'$.payload.sounds[1]'
+
+- ('InputError', 'schema', '$.payload.sounds[1].end')
+?                                              ----
+
++ ('InputError', 'schema', '$.payload.sounds[1]')
+
+======================================================================
+FAIL: test_refusals (project02_uniform_fitting.tests.test_cli.Errors.test_refusals) [E1-repeated-sound-key] (why='duplicate key (r, 0, 0)')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project02_uniform_fitting\tests\test_cli.py", line 270, in test_refusals
+    self.check(*self.run_cli(command, wire(payload), name), category, kind, location)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\project02_uniform_fitting\tests\test_cli.py", line 263, in check
+    self.assertEqual((err["category"], err["kind"], err["location"]), (category, kind, location))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('InputError', 'schema', '$.payload.sounds[0].start') != ('InputError', 'schema', '$.payload.sounds[0]')
+
+First differing element 2:
+'$.payload.sounds[0].start'
+'$.payload.sounds[0]'
+
+- ('InputError', 'schema', '$.payload.sounds[0].start')
+?                                              ------
+
++ ('InputError', 'schema', '$.payload.sounds[0]')
+
+======================================================================
+FAIL: test_refusals (project02_uniform_fitting.tests.test_cli.Errors.test_refusals) [E1-sound-of-unknown-row] (why='missing-reference to Row x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project02_uniform_fitting\tests\test_cli.py", line 270, in test_refusals
+    self.check(*self.run_cli(command, wire(payload), name), category, kind, location)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>\project02_uniform_fitting\tests\test_cli.py", line 263, in check
+    self.assertEqual((err["category"], err["kind"], err["location"]), (category, kind, location))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('InputError', 'schema', '$.payload.sounds[1].[row_id]') != ('InputError', 'schema', '$.payload.sounds[1]')
+
+First differing element 2:
+'$.payload.sounds[1].[row_id]'
+'$.payload.sounds[1]'
+
+- ('InputError', 'schema', '$.payload.sounds[1].[row_id]')
+?                                              ---------
+
++ ('InputError', 'schema', '$.payload.sounds[1]')
+
+======================================================================
+FAIL: test_negative_coordinates (project02_uniform_fitting.tests.test_cli.VerificationConditions.test_negative_coordinates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project02_uniform_fitting\tests\test_cli.py", line 250, in test_negative_coordinates
+    self.assertEqual(res["lattices"], [{"type": "Lattice", "lattice_id": "n.G", "width": F(3, 2), "offset": F(1, 2)}])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'ty[25 chars]id': 'n.G', 'width': Fraction(3, 2), 'offset': Fraction(1, 1)}] != [{'ty[25 chars]id': 'n.G', 'width': Fraction(3, 2), 'offset': Fraction(1, 2)}]
+
+First differing element 0:
+{'typ[23 chars]_id': 'n.G', 'width': Fraction(3, 2), 'offset': Fraction(1, 1)}
+{'typ[23 chars]_id': 'n.G', 'width': Fraction(3, 2), 'offset': Fraction(1, 2)}
+
+  [{'lattice_id': 'n.G',
+-   'offset': Fraction(1, 1),
+?                         ^
+
++   'offset': Fraction(1, 2),
+?                         ^
+
+    'type': 'Lattice',
+    'width': Fraction(3, 2)}]
+
+----------------------------------------------------------------------
+Ran 27 tests in 27.785s
+
+FAILED (failures=4)
