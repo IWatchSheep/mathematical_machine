@@ -1,0 +1,46 @@
+test_lattice_must_be_canonical (project02_uniform_fitting.tests.test_core.Errors.test_lattice_must_be_canonical) ... ok
+test_meeting_groups_and_overlapping_sounds_are_allowed (project02_uniform_fitting.tests.test_core.Errors.test_meeting_groups_and_overlapping_sounds_are_allowed) ... ok
+test_modes_are_required_and_never_mixed (project02_uniform_fitting.tests.test_core.Errors.test_modes_are_required_and_never_mixed) ... ok
+test_objects_are_immutable (project02_uniform_fitting.tests.test_core.Errors.test_objects_are_immutable) ... ok
+test_p02_e1_malformed_rows (project02_uniform_fitting.tests.test_core.Errors.test_p02_e1_malformed_rows) ... ok
+test_p02_e2_points_not_strictly_increasing (project02_uniform_fitting.tests.test_core.Errors.test_p02_e2_points_not_strictly_increasing) ... ok
+test_p02_e3_floats_and_other_inexact_types (project02_uniform_fitting.tests.test_core.Errors.test_p02_e3_floats_and_other_inexact_types) ... ok
+test_wrong_containers (project02_uniform_fitting.tests.test_core.Errors.test_wrong_containers) ... ok
+test_coarsest_width_against_enumeration (project02_uniform_fitting.tests.test_core.Exhaustive.test_coarsest_width_against_enumeration)
+Cor. 2.1 and P02.V3, V4, V6 on every 2-, 3- and 4-point subset of {k/6 : 0 <= k <= 12} (1079). ... ok
+test_fitting_widths_are_exactly_g_over_n (project02_uniform_fitting.tests.test_core.Exhaustive.test_fitting_widths_are_exactly_g_over_n)
+Cor. 2.1: w fits iff g/w is a positive integer, for w = g*p/q with 1 <= p, q <= 6. ... ok
+test_rows_v2_v5_v7 (project02_uniform_fitting.tests.test_core.Exhaustive.test_rows_v2_v5_v7) ... ok
+test_skeleton_v8 (project02_uniform_fitting.tests.test_core.Exhaustive.test_skeleton_v8)
+P02.V8 on every enumerated row: lengths, chronological order, no two adjacent gap blocks, sum n. ... ok
+test_translation_and_scaling (project02_uniform_fitting.tests.test_core.Exhaustive.test_translation_and_scaling)
+Translating every point keeps the width and moves the offset; scaling scales both. ... ok
+test_ar18_gap_example (project02_uniform_fitting.tests.test_core.HandExamples.test_ar18_gap_example)
+AR-18: [0, 2], [3, 5] -> width 1, (2, 1, 2). ... ok
+test_ce31_g_and_s_differ (project02_uniform_fitting.tests.test_core.HandExamples.test_ce31_g_and_s_differ)
+02 CE 3.1: spans [0, 4], [4, 8], one sound [0, 3/2]: g^G = 4, g^S = 1/2. ... ok
+test_different_origins (project02_uniform_fitting.tests.test_core.HandExamples.test_different_origins)
+06 §3: B3 = {1/2, 7/2, 13/2} -> width 3, offset 1/2 (shares width 1/2 with B2 but no line). ... ok
+test_gap_between_groups_g52c (project02_uniform_fitting.tests.test_core.HandExamples.test_gap_between_groups_g52c)
+§G.5.2 C: groups [0, 2] and [4, 6], width 2 -> (1, 1, 1) on [3]: group, gap, group. ... ok
+test_gap_inside_a_group_ar1 (project02_uniform_fitting.tests.test_core.HandExamples.test_gap_inside_a_group_ar1)
+AR-1: a group's span is its outer endpoints; sounds need not fill it. ... ok
+test_index_of_and_off_grid (project02_uniform_fitting.tests.test_core.HandExamples.test_index_of_and_off_grid) ... ok
+test_negative_and_translated_points (project02_uniform_fitting.tests.test_core.HandExamples.test_negative_and_translated_points)
+{-5/2, -1, 1/2}: gaps 3/2 -> width 3/2, offset -5/2 mod 3/2 = 1/2. ... ok
+test_points_off_the_lattice_are_refused_as_indices (project02_uniform_fitting.tests.test_core.HandExamples.test_points_off_the_lattice_are_refused_as_indices)
+native_indices and gaps never turn an OffGrid point into a number (mutation run 1). ... ok
+test_rational_gcd (project02_uniform_fitting.tests.test_core.HandExamples.test_rational_gcd) ... ok
+test_variant_m_prime (project02_uniform_fitting.tests.test_core.HandExamples.test_variant_m_prime)
+§F.5.1 M': row 2 group 0 sounds [0, 5/4], [5/4, 2]. G-fit unchanged (2); the S width changes: ... ok
+test_m_a1_to_m_a3_and_g72 (project02_uniform_fitting.tests.test_core.MasterExample.test_m_a1_to_m_a3_and_g72) ... ok
+test_m_a3_ratios (project02_uniform_fitting.tests.test_core.MasterExample.test_m_a3_ratios) ... ok
+test_m_a4_skeletons (project02_uniform_fitting.tests.test_core.MasterExample.test_m_a4_skeletons) ... ok
+test_n2_p02_n1_empty_and_singleton (project02_uniform_fitting.tests.test_core.NonExistence.test_n2_p02_n1_empty_and_singleton) ... ok
+test_rows_are_never_unconstrained (project02_uniform_fitting.tests.test_core.NonExistence.test_rows_are_never_unconstrained)
+Every valid row has >= 2 boundary points in both modes (spans have positive length). ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.305s
+
+OK

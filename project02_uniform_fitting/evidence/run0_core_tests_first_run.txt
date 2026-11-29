@@ -1,0 +1,14 @@
+..........F................
+======================================================================
+FAIL: test_rows_v2_v5_v7 (project02_uniform_fitting.tests.test_core.Exhaustive.test_rows_v2_v5_v7)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>\project02_uniform_fitting\tests\test_core.py", line 309, in test_rows_v2_v5_v7
+    self.assertGreater(count, 500)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 497 not greater than 500
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.293s
+
+FAILED (failures=1)

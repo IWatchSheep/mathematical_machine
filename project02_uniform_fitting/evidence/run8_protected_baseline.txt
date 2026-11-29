@@ -1,0 +1,8 @@
+Protected baseline at PROJECT-02 stage 1 (all relative to HEAD d0cb00c)
+machine_exchange: unchanged (git diff and untracked: none)
+machine_runner: unchanged (git diff and untracked: none)
+machine_sorter: unchanged (git diff and untracked: none)
+project01_ordered_units: unchanged (git diff and untracked: none)
+tools: unchanged (git diff and untracked: none)
+sorter fingerprint (working tree): e24a99c17a65e58476238869ec17d2314a2377044de21f616882cb5c40a15dd7 = frozen
+dist/project01/v1.1.0 manifest: e0436267d18a65c08d91924d8b5219e74323520669220dbc4e0eb15023bb5427

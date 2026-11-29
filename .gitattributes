@@ -5,3 +5,5 @@ project01_ordered_units/packaging/*.py text eol=lf
 project01_ordered_units/container/*.json -text
 project01_ordered_units/evidence/v1.1.0/final/records/** -text
 project01_ordered_units/evidence/v1.1.0/final/records_index*.json -text
+project02_uniform_fitting/*.py text eol=lf
+project02_uniform_fitting/tests/*.py text eol=lf

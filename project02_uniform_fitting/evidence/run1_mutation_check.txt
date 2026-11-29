@@ -1,0 +1,27 @@
+1  gcd replaced by min  caught  FAILED (failures=6, errors=1)  0.3
+2  offset not reduced mod width  caught  FAILED (errors=12)  0.2
+3  offset may equal width  caught  FAILED (failures=1)  0.5
+4  index_of rounds  caught  FAILED (failures=1)  0.5
+5  index_of off by one  caught  FAILED (failures=9)  0.4
+6  zero-length sounds accepted  caught  FAILED (failures=1)  0.5
+7  meeting groups refused  caught  FAILED (errors=1)  0.2
+8  overlapping groups accepted  caught  FAILED (failures=3)  0.5
+9  G boundaries: span starts only  caught  FAILED (failures=4, errors=4)  0.3
+10  S boundaries from spans  caught  FAILED (failures=6)  0.5
+11  singleton fitted  caught  FAILED (errors=1)  0.5
+12  repeated points accepted  SURVIVED  OK  0.5
+13  set_id format  caught  FAILED (errors=1)  0.5
+14  GIVEN mode allowed for rows  caught  FAILED (failures=1)  0.5
+15  width_ratio ignores modes  caught  FAILED (errors=1)  0.5
+16  width_ratio across rows  caught  FAILED (failures=1)  0.5
+17  bool accepted  caught  FAILED (failures=1)  0.5
+18  float accepted  caught  FAILED (failures=1)  0.5
+19  skeleton base from the first end  caught  FAILED (errors=4)  0.4
+20  skeleton: every block a group  caught  FAILED (failures=3)  0.4
+21  skeleton: group cuts missing  caught  FAILED (failures=3)  0.4
+22  multiples replaced by gaps  caught  FAILED (failures=4, errors=1)  0.4
+23  off-grid points accepted as indices  SURVIVED  OK  0.5
+24  fit-set default mode G  caught  FAILED (failures=2)  0.5
+25  a row without groups accepted  caught  FAILED (failures=1)  0.5
+26  unconstrained reason changed  SURVIVED  OK  0.5
+23/26 caught
