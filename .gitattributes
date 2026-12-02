@@ -14,3 +14,7 @@ project02_uniform_fitting/evidence/v1.0.0/final/records/** -text
 project02_uniform_fitting/evidence/v1.0.0/final/records_index.json -text
 project02_uniform_fitting/evidence/v1.0.0/runtime_investigation/** -text
 project02_uniform_fitting/evidence/v1.0.0/runtime_investigation_index.json -text
+project03_subdivisions_cycles/*.py text eol=lf
+project03_subdivisions_cycles/tests/*.py text eol=lf
+project03_subdivisions_cycles/container/*.py text eol=lf
+project03_subdivisions_cycles/container/*.json -text

@@ -27,3 +27,11 @@ README §F.3 also allows the operation to start from two `Fitted` results. A `Fi
 ## What this stage does not do
 
 It does not read JSON, choose Row 1's coverage, classify a terminal shape, or call the sorter. A float raises PROJECT-02's `UnsupportedInput`. Two lattices are enough; an empty boundary set is PROJECT-02's `Unconstrained` and is not a merger input.
+
+## Stage 2
+
+`adapter.lattices_from_fitted(fitted_a, fitted_b)` returns the two lattices when both values are `Fitted` and their modes are equal. A different mode, or an `Unconstrained` result, is refused. The core function is unchanged and still does not accept a `Fitted` value.
+
+The command `merge` reads a `MergeRequest` and writes a `MergeResult`, as README §G.5.3. The container is approved by the frozen sorter on every run. The calculation is the stage 1 core.
+
+A SourceRef on an input lattice is copied onto the result rows derived from that lattice. The source identity stays the original document. When both lattices cite the same original source and role, a shared result row keeps that one relationship. A disagreement in origin or source run is reported. A malformed request, including two lattice names that are not the two distinct rows, is an error document and a problems CSV.

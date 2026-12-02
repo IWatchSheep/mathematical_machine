@@ -1,6 +1,6 @@
 # PROJECT-03 — Completion Record
 
-**Status: stage 1 implemented, awaiting review. Not accepted. Not published. Not committed.**
+**Status: stage 1 is accepted and committed locally as `d76b9d2e69b0552e2f33a80777ffe0d6aae7675b`. It is not pushed. Stage 2, the container and the command line, is implemented and awaiting review. There is no executable. PROJECT-04 has not been started.**
 
 The Author authorized the mathematical core after ChatGPT accepted the documentation checkpoint (archive `94c4ee1c9ed1e1ae970b24fa3cb36258f28a12a2fb7e74fb9d315eede4fbd317`). This record covers that core only. Stage 2 (container, command line, executable, backups) has not been started. PROJECT-04 has not been started.
 
@@ -37,4 +37,30 @@ ChatGPT's first reading of this core (archive `e24f6d498771418ec713b8adb3c22011b
 
 ## 5. Not in this stage
 
-No wire document, no command line, no executable, no backup, and no change to PROJECT-01, PROJECT-02, the three infrastructure packages, the trusted records, or the published README. The published README still says PROJECT-03 has not been started; that sentence belongs to commit `5bf54626dbfc9e1fb97020c75bb004d5e7beb782`. This core is review material and is not part of that commit.
+No executable, no backup, and no change to PROJECT-01, PROJECT-02, the three infrastructure packages, the trusted records, or the published README. The published README still says PROJECT-03 has not been started; that sentence belongs to commit `5bf54626dbfc9e1fb97020c75bb004d5e7beb782`.
+
+## 6. Accepted core fingerprint
+
+Stage 1 was committed before this stage was written. The commit is `d76b9d2e69b0552e2f33a80777ffe0d6aae7675b`, parent `5bf54626dbfc9e1fb97020c75bb004d5e7beb782`. It is local only.
+
+`core.py` is SHA-256 `2aa598d0a50d98f7e2a2f6ef61b0ff37590472e842b4499fced850a2412ddc1e`. That is the file ChatGPT accepted in archive `4193ee516fc8aa680a0fb716c45875d8d81122268a020f54e8ba616961ee6955`. Stage 2 does not change it.
+
+## 7. Stage 2
+
+The container is two independent transcriptions of README §G.5.3. The frozen sorter approves them and sorts every request and result. The command is `merge`.
+
+`adapter.lattices_from_fitted` reads `.lattice` from two `Fitted` results and refuses a different mode or an unconstrained fit. The core still refuses a `Fitted` value directly.
+
+Readings R-1 through R-6 are in `container/rules_source.py`. The two points that the rule language cannot express are checked by the command: the two lattice names are distinct and name the two rows (P03.E1), and the union is omitted unless the cycle exists and a supplied start is shared.
+
+Trusted container digests, recorded after S.OP.CHECK passed:
+
+- rules `42bd301b6f189b69d78e557169b47c06d747c12bf252b742c26763bc4a9cf18d`
+- reference `bc6713492dcb7fff598fe1c85b4bf8a58005b47dd02e9cd38c9d7c5584a8c59a`
+
+## 8. Two contract corrections, still awaiting acceptance
+
+ChatGPT's review of archive `a299b3be496c07658c0461d0a040f5616388b1d9fff5b63313cc15c795207f10` accepted the mathematics and named two command defects. `core.py` was not changed.
+
+- **Sources.** A request lattice's SourceRef is copied onto every result row derived from that lattice. The source document, run, table and key stay the original upstream or fixture identity. They are not rewritten to the request. A lattice with no SourceRef adds none (§G.1.4, §G.5.3). When both lattices cite the same original source and role, a shared result row keeps that relationship once. If the origin or source run disagrees, the command reports the conflict and does not choose one copy.
+- **Diagnostics.** P03.E1 is still exit 2, and it now writes the problems CSV beside the error document, by the same path PROJECT-02 uses (§G.1.6).
