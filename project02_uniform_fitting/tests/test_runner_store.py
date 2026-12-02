@@ -101,6 +101,21 @@ class Cases:
         result, _ = self.lab.run("fit-set", X.raw(X.RAW_REFUSALS["E3-float"][0]), REG)
         self.assertEqual((result.status, result.exit_code), ("refused", None))          # the runner refuses a float
 
+    def test_every_refusal_through_the_program(self):
+        """Every schema-valid or program-level refusal of expected_cli.REFUSALS, run by this artifact: exit 2,
+        input-rejected, the stated category and ORIGINAL location, and the program's own problems CSV."""
+        for name, (command, payload, code, category, kind, location, why) in X.REFUSALS.items():
+            with self.subTest(name, why=why):
+                request = encode_document(payload, REG, allowed=set(SCHEMA.bundles))
+                result, _ = self.lab.run(command, request, REG)
+                if result.status == "refused":           # the runner's own input check refused it first
+                    self.assertIsNone(result.exit_code)
+                    continue
+                self.assertEqual((result.status, result.exit_code), ("input-rejected", code))
+                self.assertEqual((result.error["category"], result.error["kind"], result.error["location"]),
+                                 (category, kind, location))
+                self.assertTrue(result.child_problems_csv.startswith(b"role,kind,line,column,path,text,message\n"))
+
     def test_an_altered_section_is_refused_on_load(self):
         store = SectionStore(pathlib.Path(self.tmp) / "alter")
         _, result, inv = self.runs["X-FIT-M-G"]

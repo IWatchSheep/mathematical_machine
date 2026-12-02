@@ -1,7 +1,7 @@
 # PROJECT-02 — Interface: Independent uniform column fitting
 
 **Interface version:** 1.0.0 (candidate). **Stage 1 of 3: the mathematical core only** (this document). Stage 2 adds the production container and the CLI (`fit-rows`, `fit-set`, `skeleton`); stage 3 the onedir executable and its preservation.
-**Status:** stage 1 (the core) **accepted** (ChatGPT, 2026-11-28) and committed; protected core fingerprint `2a92e8f7…386f` (COMPLETION_RECORD §6). **Stage 2 (§6–§9: the container and the CLI) accepted (ChatGPT, 2026-11-28) and committed.** Stage 3 (the executable) in progress.
+**Status:** stage 1 (the core) **accepted** (ChatGPT, 2026-11-28) and committed; protected core fingerprint `2a92e8f7…386f` (COMPLETION_RECORD §6). **Stage 2 (§6–§9: the container and the CLI) accepted (ChatGPT, 2026-11-28) and committed.** Stage 3 (the executable, §10): candidate packaging submitted for review.
 **Source:** README §C (PROJECT-02), §F.3, §G.5.2 (authoritative, revision 9); embedded study 02 Defs. 7, 9–11, Props. 1–3, Cor. 2.1, Remark 2.3; 02a K1; 06 §3.
 **Language:** Python 3 standard library and PROJECT-01 (only `SegmentedChain`, for the skeleton: AR-12). Exact arithmetic: `int` and `fractions.Fraction` only.
 
@@ -122,4 +122,25 @@ As PROJECT-01 (README §F.2.6 E-C): 0 a result, including `unconstrained` (P02.N
 ```
 python -m project02_uniform_fitting.container.make_container
 python project02_uniform_fitting/evidence/mutation_check_cli.py <label>
+```
+
+## 10. The executable (stage 3)
+
+- **Reused, not redesigned:** `packaging/build_exe.py` and `packaging/backup_artifact.py` load PROJECT-01's accepted, frozen `build_exe.py` and `backup_artifact.py` as separate module objects and give them PROJECT-02's names. All their functions are PROJECT-01's accepted code; PROJECT-01's files and backups are not changed:
+  - snapshots of committed blobs checked against their git object ids;
+  - the entry script inside the source fingerprint;
+  - the recipe check;
+  - the pinned build environment (PROJECT-01's `requirements-build.txt`, PyInstaller 6.22.3, CPython 3.15.2);
+  - the records contract and trusted index;
+  - the link and hard-link refusals.
+- **Additional refusals before building:**
+  - the snapshot's PROJECT-02 stage-1 core must be the accepted one (`2a92e8f7…`);
+  - its PROJECT-01 files must equal PROJECT-01's accepted commit `d0cb00c`;
+  - its container documents must have the trusted digests.
+- **Onedir** (`project02_v1.0.0.exe`), with only the two container documents as data. `packaging/exe_entry.py` calls `cli.main` with artifact version `1.0.0`.
+- The accepted artifact will be `dist/project02/v1.0.0/project02_v1.0.0/` with `manifest.json` beside it; backups go to `project02/v1.0.0/` in the two authorized locations, beside PROJECT-01's.
+
+```
+python project02_uniform_fitting/packaging/build_exe.py --label <new label> [--source <git revision>]
+set P02_EXE_ARTIFACT=<release folder>/project02/v1.0.0       (the native test classes then run)
 ```

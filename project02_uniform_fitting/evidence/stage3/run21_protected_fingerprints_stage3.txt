@@ -1,0 +1,12 @@
+Protected fingerprints at PROJECT-02 stage 3 candidate (relative to HEAD e42de01)
+machine_exchange: unchanged
+machine_runner: unchanged
+machine_sorter: unchanged
+project01_ordered_units: unchanged
+tools: unchanged
+project02_uniform_fitting/core.py: unchanged since the accepted commit
+project02_uniform_fitting/cli.py: unchanged since the accepted commit
+project02_uniform_fitting/container/project02_rules.json: unchanged since the accepted commit
+project02_uniform_fitting/container/project02_reference.json: unchanged since the accepted commit
+sorter e24a99c17a65e58476238869ec17d2314a2377044de21f616882cb5c40a15dd7
+PROJECT-01 exe manifest e0436267d18a65c08d91924d8b5219e74323520669220dbc4e0eb15023bb5427

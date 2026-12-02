@@ -1,0 +1,12 @@
+test_project01_modules_keep_project01_names (project02_uniform_fitting.tests.test_packaging.Reuse.test_project01_modules_keep_project01_names) ... ok
+test_project02_names (project02_uniform_fitting.tests.test_packaging.Reuse.test_project02_names) ... ok
+test_stage1_core_pins (project02_uniform_fitting.tests.test_packaging.Reuse.test_stage1_core_pins) ... ok
+test_the_reused_files_are_project01s_accepted_bytes (project02_uniform_fitting.tests.test_packaging.Reuse.test_the_reused_files_are_project01s_accepted_bytes)
+The loaded PROJECT-01 files are the ones in PROJECT-01's accepted final records. ... ok
+test_a_project01_index_is_refused (project02_uniform_fitting.tests.test_packaging.ReusedBackup.test_a_project01_index_is_refused) ... ok
+test_backup_into_project02_folders (project02_uniform_fitting.tests.test_packaging.ReusedBackup.test_backup_into_project02_folders) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.095s
+
+OK

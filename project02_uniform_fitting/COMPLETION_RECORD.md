@@ -1,6 +1,6 @@
 # PROJECT-02 — Completion Record
 
-**Status: STAGE 1 (the mathematical core) ACCEPTED (§6) and committed (`c646f1f`). STAGE 2 (the production container and the CLI, §7) ACCEPTED (§8) and committed with the Author's authorization.** Stage 3 (the executable) in progress. Authorized by the Author on 2026-11-28, after PROJECT-01 1.1.0's full acceptance. Implemented by Claude (Opus 5.5); reviewed by ChatGPT.
+**Status: STAGE 1 (the mathematical core) ACCEPTED (§6) and committed (`c646f1f`). STAGE 2 (the production container and the CLI, §7) ACCEPTED (§8) and committed with the Author's authorization.** Stage 3 (the executable, §9): candidate packaging and native tests submitted for review; the final build comes from the commit afterwards. Authorized by the Author on 2026-11-28, after PROJECT-01 1.1.0's full acceptance. Implemented by Claude (Opus 5.5); reviewed by ChatGPT.
 
 **Plan** (each stage reviewed before the next):
 1. the mathematical core with independent acceptance tests (this record);
@@ -209,3 +209,81 @@ The sorter was **not** changed: every requirement is expressible in rule languag
 **README §G.5.2** was synchronized with R-6, R-7, R-8 and C5 (marked "accepted R-n"); the mathematical study is unchanged.
 
 **Protected from here on** (with the stage-1 core `2a92e8f7…386f`): `cli.py` and `container/` as committed.
+
+## 9. Stage 3: the executable (candidate, submitted for review)
+
+Authorized by the Author on 2026-11-28 with stage 2's acceptance.
+
+**Why a candidate first:** the final executable must be built from committed bytes, and the stage-3 packaging code (below) is new and not yet reviewed. As for PROJECT-01, a candidate is built from the working tree and tested natively. After review and the Author's commit authorization, the final executable is built from the commit, its evidence records are reviewed, and then come the backups and the restore test.
+
+### 9.1 Packaging, reusing PROJECT-01's accepted procedure
+
+| File | What it does |
+|---|---|
+| `packaging/exe_entry.py` | calls `cli.main(..., artifact_version="1.0.0")` |
+| `packaging/build_exe.py` | loads PROJECT-01's accepted `build_exe.py` as its **own module object**, sets PROJECT-02's names (`PACKAGES` + `project02_uniform_fitting`, the entry, the recipe files), and reuses its accepted functions unchanged. Its own `main` adds three refusals: the PROJECT-02 stage-1 core must be the accepted one; the PROJECT-01 files must equal PROJECT-01's accepted commit `d0cb00c`; the container must have the trusted digests. The recipe files it checks are its own script, PROJECT-01's `build_exe.py` and PROJECT-01's pinned requirements |
+| `packaging/backup_artifact.py` | loads PROJECT-01's accepted `backup_artifact.py` the same way, with component `P02`, folders `project02/v<version>/` and index format `project02.records-index/1.0.0`; everything else is PROJECT-01's |
+| `tests/test_packaging.py` | 6 tests: PROJECT-02's names are set; **PROJECT-01's own module objects keep PROJECT-01's names**; the loaded PROJECT-01 files are byte-identical to PROJECT-01's accepted final records; the stage-1 pins; the reused backup tool writes `project02/v1.0.0/` beside an existing PROJECT-01 backup, which stays untouched; a PROJECT-01 index is refused |
+
+### 9.2 Candidates (working tree; neither is the final executable)
+
+| | `p02-cand1` | `p02-cand2` |
+|---|---|---|
+| source | working tree, parent `e42de01` | the same, after the data-file fix |
+| source fingerprint | `647b5b95…abac` (44 files, entry included) | `647b5b95…abac`, the same: only the build script changed, a recipe file outside the snapshot (its hash is in the build record's `recipe_files`) |
+| refusal checks | all passed: sorter frozen, P01 files = `d0cb00c` (7 files), container digests trusted, pins exact | all passed |
+| artifact | 66 files, manifest `e1382f11…a9a8` | **62 files**, 23 972 108 bytes, manifest `e23ce39e…521a`, `.exe` `129ba2e1…939f` |
+| native tests | 12/12 native tests pass (`run18`) | all pass, the new refusal sweep included (`run19`) |
+
+**Finding on candidate 1, corrected in candidate 2:** `--add-data` named the whole `container/` folder, so the artifact carried the container's Python **source** (`rules_source.py`, `reference_source.py`, `make_container.py`, `__init__.py`) as inert data, beside the two documents it needs. Those files never ran, but they do not belong in the artifact. Candidate 2 adds only `project02_rules.json` and `project02_reference.json`: 62 files, and the only container files are those two.
+
+### 9.3 Native verification of candidate 2 (Claude, Windows 11; not independently executed)
+
+Through INFRA-02 with `launcher` `native` (`tests/test_runner_store.py`, `NativeOnedir` and `NativeOnedirTampering`):
+- **commands and results:** all three commands; every acceptance example of `expected_cli.py` (the master example, the skeletons, the supplied sets with negative coordinates, the key-order example), with exact rationals, canonical output and provenance (P02, 1.0.0, artifact 1.0.0);
+- **refusals:** **every refusal of `expected_cli.REFUSALS` through the executable** (exit 2, category and original location, the program's own problems CSV); a float refused by the runner;
+- **storage and identity:** STORE and LOAD of every real result; `section-exists`; another run's answer refused; an altered stored section refused on LOAD;
+- **tampering:** a modified `.exe`, a **modified library with the `.exe` unchanged**, a missing file, an unexpected file and an altered manifest are each refused before execution.
+
+### 9.4 Regression and protected fingerprints
+
+- `run22_regression_*.txt`: INFRA-01 59 OK; INFRA-02 69 OK (4 skipped); INFRA-03 243 OK; tools 5 OK; PROJECT-01 109 OK (17 skip entries); PROJECT-02 82 OK (8 skip entries without `P02_EXE_ARTIFACT`). 0 failures.
+- `run21_protected_fingerprints_stage3.txt`: everything unchanged:
+  - INFRA-01/02/03, PROJECT-01 and tools since `e42de01`;
+  - PROJECT-02 `core.py`, `cli.py` and both container documents since their accepted commits;
+  - the sorter `e24a99c1…`;
+  - PROJECT-01's exe manifest `e0436267…`.
+
+### 9.5 Next (after review)
+
+1. Commit the stage-3 packaging and tests (Author's authorization).
+2. Build the final onedir executable from that commit.
+3. Run the native tests on it.
+4. Preserve it in `dist/project02/v1.0.0/`.
+5. Prepare the evidence records and the proposed index, and submit them for review.
+6. After review, make both backups and run the restore test from the external copy.
+
+## 10. Stopping point (2026-11-28)
+
+**ChatGPT approved the stage-3 packaging and candidate 2** (review archive `5e50a04e0bdaec1437f26e0c7cbe0178f08077f5a62ba6aca23ab51c7ae1dcda`); no further packaging corrections are required. Work stopped here at the Author's request, before any further build.
+
+**State:** stage 1 committed (`c646f1f`), stage 2 committed (`e42de01`); the approved stage-3 files are in the working tree, not yet committed. The frozen sorter is `e24a99c1…5dd7`.
+
+**Next:**
+1. Commit the approved stage-3 packaging.
+2. Build the final onedir executable from that exact commit.
+3. Run the native verification.
+4. Preserve it in `dist/project02/v1.0.0/`.
+5. Prepare the evidence records and the proposed index for review.
+6. Make the two backups and run the restore test.
+7. Final acceptance.
+
+## 11. Notes recorded with the stage-3 packaging commit
+
+### 11.1 Duplicate test collection
+
+`tests/test_cli.py` imports `Exhaustive` from `tests/test_core.py`. Unittest discovery therefore collects those five test methods twice. A reported execution count is not necessarily a count of unique tests. The previously accepted test implementation remains unchanged for this release.
+
+### 11.2 README §G introductory status
+
+The opening of README §G still says that INFRA-03 is not built and that PROJECT-02 through PROJECT-10 are only planned. Later sections (§F.0, §G.2 and §G.5.2) record the accepted infrastructure and PROJECT-02's accepted core and CLI. This discrepancy is recorded for correction during the final PROJECT-02 documentation update. This packaging commit does not change the README.

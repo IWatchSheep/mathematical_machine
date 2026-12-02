@@ -9,3 +9,4 @@ project02_uniform_fitting/*.py text eol=lf
 project02_uniform_fitting/tests/*.py text eol=lf
 project02_uniform_fitting/container/*.py text eol=lf
 project02_uniform_fitting/container/*.json -text
+project02_uniform_fitting/packaging/*.py text eol=lf
