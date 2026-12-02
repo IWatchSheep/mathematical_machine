@@ -1,0 +1,8 @@
+check,executed_by,environment,subject,result,evidence
+"build refusal checks: frozen sorter, accepted stage-1 core, PROJECT-01 files equal d0cb00c, trusted container, pinned environment, recipe equals the commit",Grok,"Windows 11, build env CPython 3.15.2, PyInstaller 6.22.3",final-c1c59fd,passed (the build ran),build_record.json
+INFRA-02 verify_artifact of the staged release before native tests,Grok,Windows 11,build/stage/final-c1c59fd/release,"22 files, 21926780 bytes, 0 findings",logs/artifact_verify.csv
+"runner, STORE/LOAD, program refusals and tampering, source launcher and native executable, staged release",Grok,"Windows 11 native, CPython 3.15.2",build/stage/final-c1c59fd/release/project02/v1.0.0,OK (skipped=1); run 26,logs/run_native_staged.txt
+"INFRA-02 verify_artifact of the staged release after those tests, then copy into dist (destination was absent; no links and no hard links)",Grok,Windows 11,dist/project02/v1.0.0,"same manifest and executable hashes, 0 findings",logs/artifact_verify.csv
+"native executable only, on the dist copy: fit-rows, fit-set, skeleton, exact results, program refusals (exit 2) and runner refusals (exit code none)",Grok,Windows 11 native,dist/project02/v1.0.0,OK; run 13,logs/run_native_dist.txt
+INFRA-02 verify_artifact of dist after the native retest,Grok,Windows 11,dist/project02/v1.0.0,"22 files, 0 findings, executable hash unchanged",logs/artifact_verify.csv
+downloaded wheel hashes against requirements-build.txt,Grok,"Windows 11, pip download --require-hashes",seven pinned wheels,all seven matched; this is not a byte audit of every installed file,build_env_packages.csv

@@ -1,0 +1,19 @@
+test_an_altered_section_is_refused_on_load (project02_uniform_fitting.tests.test_runner_store.NativeOnedir.test_an_altered_section_is_refused_on_load) ... ok
+test_every_example_runs_ok_with_the_expected_result (project02_uniform_fitting.tests.test_runner_store.NativeOnedir.test_every_example_runs_ok_with_the_expected_result) ... ok
+test_every_refusal_through_the_program (project02_uniform_fitting.tests.test_runner_store.NativeOnedir.test_every_refusal_through_the_program)
+Every schema-valid or program-level refusal of expected_cli.REFUSALS, run by this artifact: exit 2, ... ok
+test_invalid_inputs (project02_uniform_fitting.tests.test_runner_store.NativeOnedir.test_invalid_inputs) ... ok
+test_request_invocation_and_provenance_agree (project02_uniform_fitting.tests.test_runner_store.NativeOnedir.test_request_invocation_and_provenance_agree) ... ok
+test_store_then_load_the_real_results (project02_uniform_fitting.tests.test_runner_store.NativeOnedir.test_store_then_load_the_real_results) ... ok
+test_wrong_identities (project02_uniform_fitting.tests.test_runner_store.NativeOnedir.test_wrong_identities) ... ok
+test_altered_manifest (project02_uniform_fitting.tests.test_runner_store.NativeOnedirTampering.test_altered_manifest) ... ok
+test_intact_artifact_runs (project02_uniform_fitting.tests.test_runner_store.NativeOnedirTampering.test_intact_artifact_runs) ... ok
+test_missing_file (project02_uniform_fitting.tests.test_runner_store.NativeOnedirTampering.test_missing_file) ... ok
+test_modified_file (project02_uniform_fitting.tests.test_runner_store.NativeOnedirTampering.test_modified_file) ... ok
+test_modified_library_with_the_exe_unchanged (project02_uniform_fitting.tests.test_runner_store.NativeOnedirTampering.test_modified_library_with_the_exe_unchanged) ... ok
+test_unexpected_file (project02_uniform_fitting.tests.test_runner_store.NativeOnedirTampering.test_unexpected_file) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 12.849s
+
+OK

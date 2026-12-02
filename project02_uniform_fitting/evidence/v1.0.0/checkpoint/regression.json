@@ -1,0 +1,209 @@
+[
+ {
+  "suite": "machine_exchange",
+  "testsRun": 59,
+  "wasSuccessful": true,
+  "seconds": 0.57,
+  "counts": {
+   "pass": 59
+  },
+  "rows": 59,
+  "unique_ids": 59,
+  "duplicate_ids": [],
+  "class_skips": {},
+  "method_skips": [],
+  "failures": []
+ },
+ {
+  "suite": "machine_runner",
+  "testsRun": 69,
+  "wasSuccessful": true,
+  "seconds": 18.024,
+  "counts": {
+   "pass": 65,
+   "skip-method": 4
+  },
+  "rows": 69,
+  "unique_ids": 69,
+  "duplicate_ids": [],
+  "class_skips": {},
+  "method_skips": [
+   {
+    "id": "machine_runner.tests.test_review8.R1LinkedPaths.test_artifact_folder_replaced_by_a_symbolic_link",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "this account cannot create symbolic links"
+   },
+   {
+    "id": "machine_runner.tests.test_review8.R1LinkedPaths.test_artifact_manifest_replaced_by_a_symbolic_link",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "this account cannot create symbolic links"
+   },
+   {
+    "id": "machine_runner.tests.test_review8.R3TemporaryFiles.test_symbolic_link_at_the_old_temporary_name",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "this account cannot create symbolic links"
+   },
+   {
+    "id": "machine_runner.tests.test_runner.Stage2Integrity.test_links_are_refused",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "this account cannot create symbolic links"
+   }
+  ],
+  "failures": []
+ },
+ {
+  "suite": "machine_sorter",
+  "testsRun": 243,
+  "wasSuccessful": true,
+  "seconds": 28.502,
+  "counts": {
+   "pass": 243
+  },
+  "rows": 243,
+  "unique_ids": 243,
+  "duplicate_ids": [],
+  "class_skips": {},
+  "method_skips": [],
+  "failures": []
+ },
+ {
+  "suite": "project01_ordered_units",
+  "testsRun": 118,
+  "wasSuccessful": true,
+  "seconds": 31.426,
+  "counts": {
+   "pass": 109,
+   "skip-method": 9,
+   "skip-class": 1
+  },
+  "rows": 119,
+  "unique_ids": 119,
+  "duplicate_ids": [],
+  "class_skips": {
+   "P01_EXE_ONEFILE is not set: no built executable to test": 1
+  },
+  "method_skips": [
+   {
+    "id": "project01_ordered_units.tests.test_packaging.Independence.test_chatgpt_experiment_a_record_replaced_by_a_symbolic_link",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "symbolic links are not permitted for this account here: A required privilege is not held by the client"
+   },
+   {
+    "id": "project01_ordered_units.tests.test_packaging.Independence.test_the_index_replaced_by_a_symbolic_link",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "symbolic links are not permitted for this account here: A required privilege is not held by the client"
+   },
+   {
+    "id": "project01_ordered_units.tests.test_runner_store.NativeOnefileTampering.test_altered_manifest",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "P01_EXE_ONEFILE is not set: no built executable to test"
+   },
+   {
+    "id": "project01_ordered_units.tests.test_runner_store.NativeOnefileTampering.test_intact_artifact_runs",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "P01_EXE_ONEFILE is not set: no built executable to test"
+   },
+   {
+    "id": "project01_ordered_units.tests.test_runner_store.NativeOnefileTampering.test_missing_file",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "P01_EXE_ONEFILE is not set: no built executable to test"
+   },
+   {
+    "id": "project01_ordered_units.tests.test_runner_store.NativeOnefileTampering.test_modified_file",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "P01_EXE_ONEFILE is not set: no built executable to test"
+   },
+   {
+    "id": "project01_ordered_units.tests.test_runner_store.NativeOnefileTampering.test_modified_library_with_the_exe_unchanged",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "P01_EXE_ONEFILE is not set: no built executable to test"
+   },
+   {
+    "id": "project01_ordered_units.tests.test_runner_store.NativeOnefileTampering.test_unexpected_file",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "P01_EXE_ONEFILE is not set: no built executable to test"
+   },
+   {
+    "id": "project01_ordered_units.tests.test_runner_store.SourceLauncherTampering.test_modified_library_with_the_exe_unchanged",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "this artifact has no separate libraries (source launcher or single file)"
+   }
+  ],
+  "failures": []
+ },
+ {
+  "suite": "project02_uniform_fitting",
+  "testsRun": 101,
+  "wasSuccessful": true,
+  "seconds": 48.371,
+  "counts": {
+   "pass": 97,
+   "skip-method": 4
+  },
+  "rows": 101,
+  "unique_ids": 96,
+  "duplicate_ids": [
+   "project02_uniform_fitting.tests.test_core.Exhaustive.test_coarsest_width_against_enumeration",
+   "project02_uniform_fitting.tests.test_core.Exhaustive.test_fitting_widths_are_exactly_g_over_n",
+   "project02_uniform_fitting.tests.test_core.Exhaustive.test_rows_v2_v5_v7",
+   "project02_uniform_fitting.tests.test_core.Exhaustive.test_skeleton_v8",
+   "project02_uniform_fitting.tests.test_core.Exhaustive.test_translation_and_scaling"
+  ],
+  "class_skips": {},
+  "method_skips": [
+   {
+    "id": "project02_uniform_fitting.tests.test_runner_store.SourceLauncherTampering.test_modified_library_with_the_exe_unchanged",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "this artifact has no separate libraries (source launcher)"
+   },
+   {
+    "id": "project02_uniform_fitting.tests.test_supplemental_preservation.SupplementalIndependence.test_a_linked_index_is_refused",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "symbolic links are not permitted for this account here: A required privilege is not held by the client"
+   },
+   {
+    "id": "project02_uniform_fitting.tests.test_supplemental_preservation.SupplementalIndependence.test_a_linked_investigation_file_is_refused",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "symbolic links are not permitted for this account here: A required privilege is not held by the client"
+   },
+   {
+    "id": "project02_uniform_fitting.tests.test_supplemental_preservation.SupplementalIndependence.test_a_supplemental_directory_symlink_is_refused",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "symbolic links are not permitted for this account here: A required privilege is not held by the client"
+   }
+  ],
+  "failures": []
+ },
+ {
+  "suite": "tools",
+  "testsRun": 5,
+  "wasSuccessful": true,
+  "seconds": 1.593,
+  "counts": {
+   "pass": 5
+  },
+  "rows": 5,
+  "unique_ids": 5,
+  "duplicate_ids": [],
+  "class_skips": {},
+  "method_skips": [],
+  "failures": []
+ }
+]

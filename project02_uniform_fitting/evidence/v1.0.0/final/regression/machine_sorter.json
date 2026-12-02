@@ -1,0 +1,17 @@
+[
+ {
+  "suite": "machine_sorter",
+  "testsRun": 243,
+  "wasSuccessful": true,
+  "seconds": 29.07,
+  "counts": {
+   "pass": 243
+  },
+  "rows": 243,
+  "unique_ids": 243,
+  "duplicate_ids": [],
+  "class_skips": {},
+  "method_skips": [],
+  "failures": []
+ }
+]

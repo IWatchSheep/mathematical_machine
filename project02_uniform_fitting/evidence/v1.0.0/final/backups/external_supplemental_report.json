@@ -1,0 +1,12 @@
+{
+ "component": "P02",
+ "artifact_version": "1.0.0",
+ "executable_sha256": "fa9799fab0038078d956b339a003b61ec7e480b39422e6c47b758ca681ba1010",
+ "manifest_sha256": "52ee92bad2c9fb9de5f4661db65ff9344632713fb53a0b09cf0af8424969b9e4",
+ "records_index_sha256": "e1da95da7bfcfdf86c5696be3ed6f7e2a6f029beb7f72da0bf260bcbbebb5992",
+ "supplemental_index_sha256": "a54e9f4217ff596e92a6813e5766dc6a290620a49e6b10e83c639b88fec80d92",
+ "investigation_files": 3,
+ "findings": [],
+ "verified": true,
+ "checked": "2026-12-02T08:07:45-0800"
+}

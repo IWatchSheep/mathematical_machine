@@ -1,0 +1,70 @@
+468 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.10
+469 INFO: Python: 3.15.2
+495 INFO: Platform: Windows-11-10.0.26300-SP0
+495 INFO: Python environment: <repo>\build\env-pyinstaller
+496 INFO: wrote <repo>\build\stage\final-c1c59fd\project02_v1.0.0.spec
+501 INFO: Removing temporary files and cleaning cache in <home>\AppData\Local\pyinstaller
+512 INFO: Module search paths (PYTHONPATH):
+['<repo>\\build\\stage\\final-c1c59fd\\src',
+ 'C:\\Program Files\\Python315\\python315.zip',
+ 'C:\\Program Files\\Python315\\DLLs',
+ 'C:\\Program Files\\Python315\\Lib',
+ 'C:\\Program Files\\Python315',
+ '<repo>\\build\\env-pyinstaller',
+ '<repo>\\build\\env-pyinstaller\\Lib\\site-packages',
+ '<repo>\\build\\stage\\final-c1c59fd\\src']
+890 INFO: Appending 'datas' from .spec
+890 INFO: checking Analysis
+890 INFO: Building Analysis because Analysis-00.toc is non existent
+890 INFO: Looking for Python shared library...
+890 INFO: Using Python shared library: C:\Program Files\Python315\python315.dll
+890 INFO: Running Analysis Analysis-00.toc
+890 INFO: Target bytecode optimization level: 0
+890 INFO: Initializing module dependency graph...
+892 INFO: Initializing module graph hook caches...
+910 INFO: Analyzing modules for base_library.zip ...
+2704 INFO: Processing standard module hook 'hook-encodings.py' from '<repo>\\build\\env-pyinstaller\\Lib\\site-packages\\PyInstaller\\hooks'
+3482 INFO: Processing standard module hook 'hook-math.py' from '<repo>\\build\\env-pyinstaller\\Lib\\site-packages\\PyInstaller\\hooks'
+4643 INFO: Processing standard module hook 'hook-difflib.py' from '<repo>\\build\\env-pyinstaller\\Lib\\site-packages\\PyInstaller\\hooks'
+4659 INFO: Processing standard module hook 'hook-heapq.py' from '<repo>\\build\\env-pyinstaller\\Lib\\site-packages\\PyInstaller\\hooks'
+5922 INFO: Processing standard module hook 'hook-pickle.py' from '<repo>\\build\\env-pyinstaller\\Lib\\site-packages\\PyInstaller\\hooks'
+6945 INFO: Caching module dependency graph...
+6972 INFO: Analyzing <repo>\build\stage\final-c1c59fd\src\p02_exe_entry.py
+7390 INFO: Processing standard module hook 'hook-platform.py' from '<repo>\\build\\env-pyinstaller\\Lib\\site-packages\\PyInstaller\\hooks'
+7436 INFO: Processing standard module hook 'hook-sysconfig.py' from '<repo>\\build\\env-pyinstaller\\Lib\\site-packages\\PyInstaller\\hooks'
+7444 INFO: Processing standard module hook 'hook-_ctypes.py' from '<repo>\\build\\env-pyinstaller\\Lib\\site-packages\\PyInstaller\\hooks'
+7560 INFO: Processing module hooks (post-graph stage)...
+7574 INFO: Performing binary vs. data reclassification (3 entries)
+7576 INFO: Looking for ctypes DLLs
+7589 INFO: Analyzing run-time hooks ...
+7590 INFO: Including run-time hook 'pyi_rth_inspect.py' from '<repo>\\build\\env-pyinstaller\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+7596 INFO: Creating base_library.zip...
+7617 INFO: Looking for dynamic libraries
+7921 INFO: Extra DLL search directories (AddDllDirectory): []
+7922 INFO: Extra DLL search directories (PATH): []
+8093 INFO: Warnings written to <repo>\build\stage\final-c1c59fd\work\project02_v1.0.0\warn-project02_v1.0.0.txt
+8109 INFO: Graph cross-reference written to <repo>\build\stage\final-c1c59fd\work\project02_v1.0.0\xref-project02_v1.0.0.html
+8124 INFO: checking PYZ
+8124 INFO: Building PYZ because PYZ-00.toc is non existent
+8124 INFO: Building PYZ (ZlibArchive) <repo>\build\stage\final-c1c59fd\work\project02_v1.0.0\PYZ-00.pyz
+8240 INFO: Building PYZ (ZlibArchive) <repo>\build\stage\final-c1c59fd\work\project02_v1.0.0\PYZ-00.pyz completed successfully.
+8244 INFO: checking PKG
+8245 INFO: Building PKG because PKG-00.toc is non existent
+8245 INFO: Building PKG (CArchive) project02_v1.0.0.pkg
+8264 INFO: Building PKG (CArchive) project02_v1.0.0.pkg completed successfully.
+8265 INFO: Bootloader <repo>\build\env-pyinstaller\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+8265 INFO: checking EXE
+8265 INFO: Building EXE because EXE-00.toc is non existent
+8265 INFO: Building EXE from EXE-00.toc
+8266 INFO: Copying bootloader EXE to <repo>\build\stage\final-c1c59fd\work\project02_v1.0.0\project02_v1.0.0.exe
+8273 INFO: Copying icon to EXE
+8325 INFO: Copying 0 resources to EXE
+8325 INFO: Embedding manifest in EXE
+8365 INFO: Appending PKG archive to EXE
+8430 INFO: Fixing EXE headers
+8634 INFO: Building EXE from EXE-00.toc completed successfully.
+8637 INFO: checking COLLECT
+8637 INFO: Building COLLECT because COLLECT-00.toc is non existent
+8637 INFO: Building COLLECT COLLECT-00.toc
+8766 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+8767 INFO: Build complete! The results are available in: <repo>\build\stage\final-c1c59fd\pyinstaller-dist

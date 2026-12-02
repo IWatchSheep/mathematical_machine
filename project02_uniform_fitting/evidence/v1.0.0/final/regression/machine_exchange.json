@@ -1,0 +1,17 @@
+[
+ {
+  "suite": "machine_exchange",
+  "testsRun": 59,
+  "wasSuccessful": true,
+  "seconds": 0.594,
+  "counts": {
+   "pass": 59
+  },
+  "rows": 59,
+  "unique_ids": 59,
+  "duplicate_ids": [],
+  "class_skips": {},
+  "method_skips": [],
+  "failures": []
+ }
+]

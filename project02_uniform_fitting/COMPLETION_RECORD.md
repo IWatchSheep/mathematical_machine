@@ -1,6 +1,8 @@
 # PROJECT-02 — Completion Record
 
-**Status: STAGE 1 (the mathematical core) ACCEPTED (§6) and committed (`c646f1f`). STAGE 2 (the production container and the CLI, §7) ACCEPTED (§8) and committed with the Author's authorization.** Stage 3 (the executable, §9): candidate packaging and native tests submitted for review; the final build comes from the commit afterwards. Authorized by the Author on 2026-11-28, after PROJECT-01 1.1.0's full acceptance. Implemented by Claude (Opus 5.5); reviewed by ChatGPT.
+**Status (2026-12-02): FULL ACCEPTANCE. PROJECT-02 version 1.0.0 is technically accepted for the verified Windows 11 AMD64 environment (§14). Publication of this record and the release evidence is pending the Author's authorization. The accepted executable must not be rebuilt.**
+
+Stage 1 (the mathematical core) is accepted (§6) and committed (`c646f1f`). Stage 2 (the production container and the CLI, §7) is accepted (§8). Authorized by the Author on 2026-11-28, after PROJECT-01 1.1.0's full acceptance. Implemented by Claude (Opus 5.5); reviewed by ChatGPT. Sections 9 through 11 record the executable work as it stood while it was in progress.
 
 **Plan** (each stage reviewed before the next):
 1. the mathematical core with independent acceptance tests (this record);
@@ -287,3 +289,97 @@ Through INFRA-02 with `launcher` `native` (`tests/test_runner_store.py`, `Native
 ### 11.2 README §G introductory status
 
 The opening of README §G still says that INFRA-03 is not built and that PROJECT-02 through PROJECT-10 are only planned. Later sections (§F.0, §G.2 and §G.5.2) record the accepted infrastructure and PROJECT-02's accepted core and CLI. This discrepancy is recorded for correction during the final PROJECT-02 documentation update. This packaging commit does not change the README.
+
+## 12. Executable identity, trusted records, backups and restoration
+
+Prepared after ChatGPT accepted the runtime investigation. These documentation changes are in the working tree and are not committed. Full final acceptance is not declared.
+
+**Accepted identities**
+
+| Identity | Kind | Value |
+|---|---|---|
+| source commit | Git commit | `c1c59fd6f10afd27d626faffda4bdb8b77426304` |
+| committed-source snapshot (44 files) | SHA-256 | `e4f737512bd365a88a3306504b06658664b07c0f8f40ae58c82b9983eeac9570` |
+| executable | SHA-256 | `fa9799fab0038078d956b339a003b61ec7e480b39422e6c47b758ca681ba1010` |
+| artifact manifest | SHA-256 | `52ee92bad2c9fb9de5f4661db65ff9344632713fb53a0b09cf0af8424969b9e4` |
+| records index (63 records), designated trusted | SHA-256 | `e1da95da7bfcfdf86c5696be3ed6f7e2a6f029beb7f72da0bf260bcbbebb5992` |
+
+Before the backups, the release was checked again: 22 artifact files, the manifest, the executable, all 63 indexed records, the records index, the 44-file source snapshot, the git bundle (clone HEAD equals the source commit, `fsck` exit 0), the five-file mathematical core `2a92e8f7…386f`, both production container documents, and the frozen sorter `e24a99c1…5dd7`. There were no discrepancies. The records index bytes were unchanged, so the fingerprint ChatGPT approved is now designated trusted configuration. The indexed records were not modified.
+
+**Supplemental runtime investigation.** Kept at `evidence/v1.0.0/runtime_investigation/`, outside the trusted records. Its index is `evidence/v1.0.0/runtime_investigation_index.json`, format `project02.runtime-investigation-index/1.0.0`, SHA-256 `a54e9f4217ff596e92a6813e5766dc6a290620a49e6b10e83c639b88fec80d92` (3 files). The index names the executable, the manifest and the trusted records index above. ChatGPT accepted the explanation of the 40 omitted Windows DLLs and accepted the 22-file artifact for this Windows 11 AMD64 computer. No rebuild was made, and those DLLs were not added back. ChatGPT did not itself run the Windows isolation tests.
+
+**Verified environment.** Windows 11, version 10.0.26300, 64-bit AMD64 (PE machine `0x8664`). The executable was not run on a second computer, on Windows 10, or on a 32-bit or ARM installation. Portability beyond this computer has not been established.
+
+**Backups.** Made with the accepted PROJECT-02 wrapper around PROJECT-01's frozen backup tool, into the two locations the Author authorized on 2026-11-28 for every later executable. The external drive was used only after its existing PROJECT-01 1.1.0 backup verified against `e0436267…5427` and `e5b42e21…113a` (62 files, 0 findings). The earlier local PROJECT-01 backup folder was not present on this computer; nothing of PROJECT-01 was deleted or overwritten. That local copy was later recovered from the external backup (§13). Each PROJECT-02 backup then verified at creation and again separately: 22 artifact files, 0 findings. The supplemental investigation was copied beside each backup, not into the folder the frozen tool verifies, and each copy verified against the supplemental index. After both backups, the external PROJECT-01 backup still verified (62 files, 0 findings). Reports: `evidence/v1.0.0/final/backups/`. Private paths are not recorded here.
+
+**Restoration from the external backup** (`final/restore_test.py`, label `p02-external1`):
+
+| Step | Result |
+|---|---|
+| external backup and supplemental evidence, before the restore | pass, 0 findings |
+| restored copy of the release and the investigation | pass, 0 findings |
+| `dist/` renamed away, so the tests could not use the original executable | pass |
+| 13 native acceptance tests on the restored executable | pass, 13/13 in 13.787s |
+| restored release and investigation after the tests | pass, 0 findings |
+| `dist/` returned and verified; executable hash unchanged | pass |
+| external backup and supplemental evidence after the test | pass, 0 findings |
+| original trusted records index | unchanged |
+
+The original artifact was not deleted.
+
+**Regression after the restoration.** All six suites passed with the protected fingerprints identical before and after: the executable, the manifest, the trusted records index, the mathematical core, both container documents, the frozen sorter and the 44-file source snapshot. machine_exchange 59 passed; machine_runner 65 passed and 4 method skips (this account cannot create symbolic links); machine_sorter 243 passed; PROJECT-01 109 passed, 9 method skips and 1 class skip (no onefile executable is configured); PROJECT-02 88 passed and 1 method skip (the source launcher has no separate library); tools 5 passed. No failures. The five PROJECT-02 exhaustive methods are collected twice, as recorded in §11.1.
+
+**Still required before final acceptance.** ChatGPT's review of this backup, restoration and documentation evidence. No publication, and no commit of these documentation updates, until that review and the Author's authorization. PROJECT-03 has not been started.
+
+## 13. Supplemental link check, local PROJECT-01 recovery, and one wording clarification
+
+ChatGPT's review of archive `3ab3c2fa…d236` accepted the backup and restoration evidence and found that `preserve_supplemental.py` treated a linked investigation directory or a linked supplemental index as verified. The helper now uses INFRA-02 `find_link` and `is_link_like`, and judges those paths before opening them. It refuses a linked supplemental folder, a linked investigation folder, a linked nested folder, a linked or hard-linked index, and a linked or hard-linked investigation file. The frozen backup tool was not modified. The indexed investigation files were not modified. Focused tests are in `tests/test_supplemental_preservation.py`; on this computer the three symbolic-link cases are skipped because this account cannot create symbolic links, and the junction and hard-link cases passed. Both existing supplemental copies were checked again with the corrected helper and still verify. They were not replaced. The new reports are `local_supplemental_reverify.json` and `external_supplemental_reverify.json`.
+
+The local PROJECT-01 1.1.0 backup, absent after the reformat, was recovered from the verified external backup with PROJECT-01's accepted `backup` procedure. The external backup verified before and after (62 files, 0 findings). The local destination was absent. The recovered copy verifies against manifest `e0436267…5427` and records index `e5b42e21…113a`, and its files are not links or hard links. The local PROJECT-02 backup still verifies. The accepted PROJECT-01 executable was not rebuilt. Evidence: `project01_ordered_units/evidence/v1.1.0/final/backups/local_recovery.json`.
+
+One wording clarification, kept outside the indexed investigation: the final binaries declare 14 API-set imports. Thirteen of those names are among the 40 omitted files. `api-ms-win-core-path-l1-1-0.dll` is one of the 14 declared imports and is not one of the 40. See `evidence/v1.0.0/api_set_clarification.md`. This does not change the runtime acceptance of the 22-file artifact.
+
+After these corrections the six suites passed again. The protected fingerprints were identical before and after. PROJECT-02 ran 101 tests: 97 passed and 4 method skips (the source-launcher library test, and three symbolic-link tests this account cannot create). No failures.
+
+## 14. Final independent acceptance (ChatGPT, 2026-12-02)
+
+**FULL ACCEPTANCE. PROJECT-02 version 1.0.0 is technically accepted** for the verified Windows 11 AMD64 environment. Publication of this record and the release evidence is pending the Author's authorization. This section supersedes the "still required" note in §12. PROJECT-03 has not been started.
+
+**Accepted review archive:** `279065e83f24435968a4ed19340abc211eacbd601d9c83a3635fe0ecac850912` (4,297,685 bytes, 586 members, 584 indexed files, all sizes and hashes verified).
+
+**Accepted identities**
+
+| Identity | Kind | Value |
+|---|---|---|
+| source commit | Git commit | `c1c59fd6f10afd27d626faffda4bdb8b77426304` |
+| committed-source snapshot (44 files) | SHA-256 | `e4f737512bd365a88a3306504b06658664b07c0f8f40ae58c82b9983eeac9570` |
+| executable | SHA-256 | `fa9799fab0038078d956b339a003b61ec7e480b39422e6c47b758ca681ba1010` |
+| artifact manifest | SHA-256 | `52ee92bad2c9fb9de5f4661db65ff9344632713fb53a0b09cf0af8424969b9e4` |
+| trusted release records index | SHA-256 | `e1da95da7bfcfdf86c5696be3ed6f7e2a6f029beb7f72da0bf260bcbbebb5992` |
+| supplemental runtime investigation index | SHA-256 | `a54e9f4217ff596e92a6813e5766dc6a290620a49e6b10e83c639b88fec80d92` |
+| frozen sorter | SHA-256 | `e24a99c17a65e58476238869ec17d2314a2377044de21f616882cb5c40a15dd7` |
+| protected mathematical core | SHA-256 | `2a92e8f711db5582c6f596a935b8fcb920864ed1fef6973e355caa59767f386f` |
+
+The trusted records and the supplemental investigation were not altered for this acceptance. The executable was not rebuilt.
+
+**Independent Linux regression** (CPython 3.13.5), not including a second count of the focused preservation tests:
+
+| Suite | Executions | Passed | Method skips |
+|---|---|---|---|
+| machine_exchange | 59 | 59 | 0 |
+| machine_runner | 69 | 66 | 3 |
+| machine_sorter | 243 | 243 | 0 |
+| project01_ordered_units | 109 | 95 | 14 |
+| project02_uniform_fitting | 94 | 87 | 7 |
+| tools | 5 | 5 | 0 |
+| Total | 579 | 555 | 24 |
+
+Three further class-level skips. Zero failures and zero errors. ChatGPT also ran the twelve focused supplemental tests separately: 12 passed, 0 skips, including the three symbolic-link cases that this Windows account cannot create.
+
+**Scope of the acceptance.** ChatGPT verified the submitted source, the mathematical regression, the archive integrity and the release evidence. Native Windows execution and the physical backup checks were performed on this computer and are recorded here. Second-computer portability has not been established. The executable was not run on Windows 10, 32-bit Windows, or ARM Windows.
+
+**Backups confirmed again** on 2026-12-02, after this acceptance, with 0 findings: PROJECT-01 local and external (62 files each, manifest `e0436267…5427`, records index `e5b42e21…113a`); PROJECT-02 local and external (22 files each, manifest `52ee92ba…b9e4`, records index `e1da95da…5992`); both supplemental copies against `a54e9f42…0d92`. No backup was replaced.
+
+**Known limits, retained.** Native Windows execution was not repeated by ChatGPT. Portability beyond this computer is unverified. The 22-file artifact is the accepted one; the 40 Windows API-set DLLs omitted from candidate 2 are not part of it (`api_set_clarification.md`). The executable and the backup mechanisms are not security sandboxes.
+
+**Publication checkpoint, this computer** (CPython 3.15.2, Windows 11 AMD64). The six suites passed again after the acceptance above was recorded, and the protected fingerprints were identical before and after. Counts: machine_exchange 59 passed; machine_runner 69 executions, 65 passed, 4 method skips; machine_sorter 243 passed; project01_ordered_units 118 executions, 109 passed, 9 method skips, plus 1 class skip; project02_uniform_fitting 101 executions, 97 passed, 4 method skips; tools 5 passed. Zero failures. The three PROJECT-02 method skips are symbolic links this account cannot create; ChatGPT's Linux run passed those cases.

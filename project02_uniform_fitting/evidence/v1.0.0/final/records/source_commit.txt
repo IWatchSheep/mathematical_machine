@@ -1,0 +1,16 @@
+component: P02 (PROJECT-02 Independent uniform column fitting)
+interface_version: 1.0.0
+artifact_version: 1.0.0
+source_commit: c1c59fd6f10afd27d626faffda4bdb8b77426304
+parent_commit: e42de01995246a9f650bf3f9b6334570e4d57104
+commit_tree: 70d33971ee97a7544180abc0bb8038133e954bde
+commit_subject: Add PROJECT-02 stage 3 packaging so the final executable can be built from committed source.
+approved_packaging_review_archive_sha256: 5e50a04e0bdaec1437f26e0c7cbe0178f08077f5a62ba6aca23ab51c7ae1dcda
+source_snapshot_fingerprint: e4f737512bd365a88a3306504b06658664b07c0f8f40ae58c82b9983eeac9570 (44 files, committed blobs, entry included)
+entry_sha256: f11330ddc4e4f46ebf238789716485697f21a7acc352cb51dd0d41ba087c2ec7
+artifact_manifest_sha256: 52ee92bad2c9fb9de5f4661db65ff9344632713fb53a0b09cf0af8424969b9e4
+exe_sha256: fa9799fab0038078d956b339a003b61ec7e480b39422e6c47b758ca681ba1010
+records_index: proposed, not trusted
+published: no (a local commit; pushing needs the Author's separate authorization)
+permanent_backups: not made (not authorized at this checkpoint)
+full_acceptance: not declared

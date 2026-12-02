@@ -1,0 +1,87 @@
+Candidate 2 COLLECT source directory for all 40 omitted files:
+C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit
+
+That directory is absent on this computer. The final COLLECT has none of these names.
+
+26 api-ms-win-core DLLs:
+api-ms-win-core-console-l1-1-0.dll
+api-ms-win-core-datetime-l1-1-0.dll
+api-ms-win-core-debug-l1-1-0.dll
+api-ms-win-core-errorhandling-l1-1-0.dll
+api-ms-win-core-fibers-l1-1-0.dll
+api-ms-win-core-file-l1-1-0.dll
+api-ms-win-core-file-l1-2-0.dll
+api-ms-win-core-file-l2-1-0.dll
+api-ms-win-core-handle-l1-1-0.dll
+api-ms-win-core-heap-l1-1-0.dll
+api-ms-win-core-interlocked-l1-1-0.dll
+api-ms-win-core-libraryloader-l1-1-0.dll
+api-ms-win-core-localization-l1-2-0.dll
+api-ms-win-core-memory-l1-1-0.dll
+api-ms-win-core-namedpipe-l1-1-0.dll
+api-ms-win-core-processenvironment-l1-1-0.dll
+api-ms-win-core-processthreads-l1-1-0.dll
+api-ms-win-core-processthreads-l1-1-1.dll
+api-ms-win-core-profile-l1-1-0.dll
+api-ms-win-core-rtlsupport-l1-1-0.dll
+api-ms-win-core-string-l1-1-0.dll
+api-ms-win-core-synch-l1-1-0.dll
+api-ms-win-core-synch-l1-2-0.dll
+api-ms-win-core-sysinfo-l1-1-0.dll
+api-ms-win-core-timezone-l1-1-0.dll
+api-ms-win-core-util-l1-1-0.dll
+
+13 api-ms-win-crt DLLs:
+api-ms-win-crt-conio-l1-1-0.dll
+api-ms-win-crt-convert-l1-1-0.dll
+api-ms-win-crt-environment-l1-1-0.dll
+api-ms-win-crt-filesystem-l1-1-0.dll
+api-ms-win-crt-heap-l1-1-0.dll
+api-ms-win-crt-locale-l1-1-0.dll
+api-ms-win-crt-math-l1-1-0.dll
+api-ms-win-crt-process-l1-1-0.dll
+api-ms-win-crt-runtime-l1-1-0.dll
+api-ms-win-crt-stdio-l1-1-0.dll
+api-ms-win-crt-string-l1-1-0.dll
+api-ms-win-crt-time-l1-1-0.dll
+api-ms-win-crt-utility-l1-1-0.dll
+
+ucrtbase.dll
+
+Final import tables name 14 of those API sets and do not name ucrtbase.dll:
+api-ms-win-core-path-l1-1-0.dll
+api-ms-win-crt-conio-l1-1-0.dll
+api-ms-win-crt-convert-l1-1-0.dll
+api-ms-win-crt-environment-l1-1-0.dll
+api-ms-win-crt-filesystem-l1-1-0.dll
+api-ms-win-crt-heap-l1-1-0.dll
+api-ms-win-crt-locale-l1-1-0.dll
+api-ms-win-crt-math-l1-1-0.dll
+api-ms-win-crt-process-l1-1-0.dll
+api-ms-win-crt-runtime-l1-1-0.dll
+api-ms-win-crt-stdio-l1-1-0.dll
+api-ms-win-crt-string-l1-1-0.dll
+api-ms-win-crt-time-l1-1-0.dll
+api-ms-win-crt-utility-l1-1-0.dll
+
+Resolution on this computer:
+api-ms-win-core-console-l1-1-0.dll -> not found; include_library True
+api-ms-win-crt-runtime-l1-1-0.dll -> not found; include_library True
+ucrtbase.dll -> C:\WINDOWS\system32\ucrtbase.dll; include_library True
+System32 does not contain api-ms-win-core-console-l1-1-0.dll.
+System32 does contain ucrtbase.dll.
+
+Executable difference, candidate 2 versus final:
+same size 2500811
+embedded package sha256 prefix 32d350c749a2e1c6 for both
+nine differing bytes, at offsets 272-274, 352-354, and 278548-278550
+COFF timestamp 1795916904 (2026-11-28 17:48:24) versus 1796224272 (2026-12-02 07:11:12)
+the same four timestamp bytes are repeated at offset 278548
+offset 352 is the PE checksum
+
+base_library.zip:
+152 names in both, same ZipInfo fields by name, different member order
+file sha256 candidate 2: 9916779193318d53efa520aaea9f10b26727476c4289d4891706061bd04ab8cf
+file sha256 final: a6049c384d125e691f7e05deccab0df755420036cf497d29073e66d9b4926917
+
+PROJECT-01 accepted COLLECT records ucrtbase.dll from the same Toolkit directory.

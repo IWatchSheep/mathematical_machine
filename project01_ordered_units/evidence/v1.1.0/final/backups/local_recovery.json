@@ -1,0 +1,29 @@
+{
+ "component": "P01",
+ "artifact_version": "1.1.0",
+ "action": "recovered the absent local backup from the verified external backup",
+ "manifest_sha256": "e0436267d18a65c08d91924d8b5219e74323520669220dbc4e0eb15023bb5427",
+ "records_index_sha256": "e5b42e216c46bb73ed148ea770332d6101663e150a8da03a0546107aba17113a",
+ "external_before": {
+  "verified": true,
+  "artifact_files": 62,
+  "findings": []
+ },
+ "recovered_local": {
+  "verified": true,
+  "artifact_files": 62,
+  "findings": [],
+  "independent": true
+ },
+ "external_after": {
+  "verified": true,
+  "artifact_files": 62,
+  "findings": []
+ },
+ "local_project02_unchanged": {
+  "verified": true,
+  "artifact_files": 22,
+  "findings": []
+ },
+ "checked": "2026-12-02T08:27:16-0800"
+}

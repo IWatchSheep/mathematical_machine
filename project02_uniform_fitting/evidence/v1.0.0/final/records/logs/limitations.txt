@@ -1,0 +1,13 @@
+The final artifact has 22 files. Candidate 2 had 62. The 40 files present only in candidate 2 are Windows API-set forwarding DLLs and ucrtbase.dll. Every file in the final artifact was also in candidate 2. The final executable is a new build from commit c1c59fd and is not claimed to be byte-identical to candidate 2.
+
+The seven pinned wheel hashes were checked by downloading those wheels. That check does not re-hash every file installed in the build environment.
+
+Native execution was performed on this Windows computer. It has not been repeated by ChatGPT.
+
+The records-index SHA-256 produced after these records is proposed. It is not a trusted fingerprint.
+
+Permanent backups were not made. PROJECT-02 is not fully accepted.
+
+README section G's opening status sentence is outdated and is recorded for a later documentation correction. The five Exhaustive tests are collected twice because test_cli.py imports that class. The accepted tests were not changed.
+
+No test in this final native run failed. The one skip in the combined staged run is the source-launcher library tampering test, which has no separate library to modify.

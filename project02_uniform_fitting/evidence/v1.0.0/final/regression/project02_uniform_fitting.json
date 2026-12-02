@@ -1,0 +1,31 @@
+[
+ {
+  "suite": "project02_uniform_fitting",
+  "testsRun": 89,
+  "wasSuccessful": true,
+  "seconds": 50.514,
+  "counts": {
+   "pass": 88,
+   "skip-method": 1
+  },
+  "rows": 89,
+  "unique_ids": 84,
+  "duplicate_ids": [
+   "project02_uniform_fitting.tests.test_core.Exhaustive.test_coarsest_width_against_enumeration",
+   "project02_uniform_fitting.tests.test_core.Exhaustive.test_fitting_widths_are_exactly_g_over_n",
+   "project02_uniform_fitting.tests.test_core.Exhaustive.test_rows_v2_v5_v7",
+   "project02_uniform_fitting.tests.test_core.Exhaustive.test_skeleton_v8",
+   "project02_uniform_fitting.tests.test_core.Exhaustive.test_translation_and_scaling"
+  ],
+  "class_skips": {},
+  "method_skips": [
+   {
+    "id": "project02_uniform_fitting.tests.test_runner_store.SourceLauncherTampering.test_modified_library_with_the_exe_unchanged",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "this artifact has no separate libraries (source launcher)"
+   }
+  ],
+  "failures": []
+ }
+]

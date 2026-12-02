@@ -1,0 +1,17 @@
+test_a_hard_linked_index_is_refused (project02_uniform_fitting.tests.test_supplemental_preservation.SupplementalIndependence.test_a_hard_linked_index_is_refused) ... ok
+test_a_hard_linked_investigation_file_is_refused (project02_uniform_fitting.tests.test_supplemental_preservation.SupplementalIndependence.test_a_hard_linked_investigation_file_is_refused) ... ok
+test_a_linked_index_is_refused (project02_uniform_fitting.tests.test_supplemental_preservation.SupplementalIndependence.test_a_linked_index_is_refused) ... skipped 'symbolic links are not permitted for this account here: A required privilege is not held by the client'
+test_a_linked_investigation_directory_is_refused (project02_uniform_fitting.tests.test_supplemental_preservation.SupplementalIndependence.test_a_linked_investigation_directory_is_refused) ... ok
+test_a_linked_investigation_file_is_refused (project02_uniform_fitting.tests.test_supplemental_preservation.SupplementalIndependence.test_a_linked_investigation_file_is_refused) ... skipped 'symbolic links are not permitted for this account here: A required privilege is not held by the client'
+test_a_linked_nested_directory_is_refused (project02_uniform_fitting.tests.test_supplemental_preservation.SupplementalIndependence.test_a_linked_nested_directory_is_refused) ... ok
+test_a_linked_supplemental_directory_is_refused (project02_uniform_fitting.tests.test_supplemental_preservation.SupplementalIndependence.test_a_linked_supplemental_directory_is_refused) ... ok
+test_a_missing_investigation_file_is_refused (project02_uniform_fitting.tests.test_supplemental_preservation.SupplementalIndependence.test_a_missing_investigation_file_is_refused) ... ok
+test_a_modified_investigation_file_is_refused (project02_uniform_fitting.tests.test_supplemental_preservation.SupplementalIndependence.test_a_modified_investigation_file_is_refused) ... ok
+test_a_preserved_copy_verifies_and_is_independent (project02_uniform_fitting.tests.test_supplemental_preservation.SupplementalIndependence.test_a_preserved_copy_verifies_and_is_independent) ... ok
+test_a_supplemental_directory_symlink_is_refused (project02_uniform_fitting.tests.test_supplemental_preservation.SupplementalIndependence.test_a_supplemental_directory_symlink_is_refused) ... skipped 'symbolic links are not permitted for this account here: A required privilege is not held by the client'
+test_an_unexpected_investigation_file_is_refused (project02_uniform_fitting.tests.test_supplemental_preservation.SupplementalIndependence.test_an_unexpected_investigation_file_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.305s
+
+OK (skipped=3)

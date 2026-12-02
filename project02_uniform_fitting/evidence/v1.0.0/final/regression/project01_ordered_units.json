@@ -1,0 +1,76 @@
+[
+ {
+  "suite": "project01_ordered_units",
+  "testsRun": 118,
+  "wasSuccessful": true,
+  "seconds": 35.949,
+  "counts": {
+   "pass": 109,
+   "skip-method": 9,
+   "skip-class": 1
+  },
+  "rows": 119,
+  "unique_ids": 119,
+  "duplicate_ids": [],
+  "class_skips": {
+   "P01_EXE_ONEFILE is not set: no built executable to test": 1
+  },
+  "method_skips": [
+   {
+    "id": "project01_ordered_units.tests.test_packaging.Independence.test_chatgpt_experiment_a_record_replaced_by_a_symbolic_link",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "symbolic links are not permitted for this account here: A required privilege is not held by the client"
+   },
+   {
+    "id": "project01_ordered_units.tests.test_packaging.Independence.test_the_index_replaced_by_a_symbolic_link",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "symbolic links are not permitted for this account here: A required privilege is not held by the client"
+   },
+   {
+    "id": "project01_ordered_units.tests.test_runner_store.NativeOnefileTampering.test_altered_manifest",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "P01_EXE_ONEFILE is not set: no built executable to test"
+   },
+   {
+    "id": "project01_ordered_units.tests.test_runner_store.NativeOnefileTampering.test_intact_artifact_runs",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "P01_EXE_ONEFILE is not set: no built executable to test"
+   },
+   {
+    "id": "project01_ordered_units.tests.test_runner_store.NativeOnefileTampering.test_missing_file",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "P01_EXE_ONEFILE is not set: no built executable to test"
+   },
+   {
+    "id": "project01_ordered_units.tests.test_runner_store.NativeOnefileTampering.test_modified_file",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "P01_EXE_ONEFILE is not set: no built executable to test"
+   },
+   {
+    "id": "project01_ordered_units.tests.test_runner_store.NativeOnefileTampering.test_modified_library_with_the_exe_unchanged",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "P01_EXE_ONEFILE is not set: no built executable to test"
+   },
+   {
+    "id": "project01_ordered_units.tests.test_runner_store.NativeOnefileTampering.test_unexpected_file",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "P01_EXE_ONEFILE is not set: no built executable to test"
+   },
+   {
+    "id": "project01_ordered_units.tests.test_runner_store.SourceLauncherTampering.test_modified_library_with_the_exe_unchanged",
+    "outcome": "skip-method",
+    "seconds": 0,
+    "message": "this artifact has no separate libraries (source launcher or single file)"
+   }
+  ],
+  "failures": []
+ }
+]

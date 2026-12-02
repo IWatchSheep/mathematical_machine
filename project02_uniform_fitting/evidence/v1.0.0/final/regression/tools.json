@@ -1,0 +1,17 @@
+[
+ {
+  "suite": "tools",
+  "testsRun": 5,
+  "wasSuccessful": true,
+  "seconds": 1.838,
+  "counts": {
+   "pass": 5
+  },
+  "rows": 5,
+  "unique_ids": 5,
+  "duplicate_ids": [],
+  "class_skips": {},
+  "method_skips": [],
+  "failures": []
+ }
+]

@@ -1,0 +1,42 @@
+original exe fa9799fab0038078d956b339a003b61ec7e480b39422e6c47b758ca681ba1010
+original manifest 52ee92bad2c9fb9de5f4661db65ff9344632713fb53a0b09cf0af8424969b9e4
+original files 23 bytes 21932483
+verify copy before run: 0 findings
+child PATH C:\WINDOWS\System32;C:\WINDOWS
+child has PYTHONPATH False
+child has VIRTUAL_ENV False
+where python in child env: exit 1
+X-SET: isolated_exit 0 oracle_exit 0 payload_equal True artifact_version 1.0.0 stderr_bytes 0 stdout_bytes 0
+X-SKEL-GAP: isolated_exit 0 oracle_exit 0 payload_equal True artifact_version 1.0.0 stderr_bytes 0 stdout_bytes 0
+X-FIT-ORDER: isolated_exit 0 oracle_exit 0 payload_equal True artifact_version 1.0.0 stderr_bytes 0 stdout_bytes 0
+float refusal: exit 2 contains_UnsupportedInput True stderr 
+usage: exit 2 stderr usage: project02 <command> --input <file> --output <file>; commands: fit-rows, fit-set, skeleton
+module sample exit 0
+module sample matching lines 10
+  <home>\AppData\Local\Temp\p02-dll-investigation\v1.0.0\project02_v1.0.0\_internal\_bz2.pyd
+  <home>\AppData\Local\Temp\p02-dll-investigation\v1.0.0\project02_v1.0.0\_internal\_ctypes.pyd
+  <home>\AppData\Local\Temp\p02-dll-investigation\v1.0.0\project02_v1.0.0\_internal\_lzma.pyd
+  <home>\AppData\Local\Temp\p02-dll-investigation\v1.0.0\project02_v1.0.0\_internal\_zstd.pyd
+  <home>\AppData\Local\Temp\p02-dll-investigation\v1.0.0\project02_v1.0.0\_internal\libffi-8.dll
+  <home>\AppData\Local\Temp\p02-dll-investigation\v1.0.0\project02_v1.0.0\_internal\python315.dll
+  <home>\AppData\Local\Temp\p02-dll-investigation\v1.0.0\project02_v1.0.0\_internal\VCRUNTIME140.dll
+  <home>\AppData\Local\Temp\p02-dll-investigation\v1.0.0\project02_v1.0.0\project02_v1.0.0.exe
+  C:\WINDOWS\System32\KERNEL32.DLL
+  C:\WINDOWS\System32\ucrtbase.dll
+verify copy after run: 0 findings
+copy matches original bytes True
+verify original after run: 0 findings
+original exe after fa9799fab0038078d956b339a003b61ec7e480b39422e6c47b758ca681ba1010
+original manifest after 52ee92bad2c9fb9de5f4661db65ff9344632713fb53a0b09cf0af8424969b9e4
+copy exe after fa9799fab0038078d956b339a003b61ec7e480b39422e6c47b758ca681ba1010
+copy manifest after 52ee92bad2c9fb9de5f4661db65ff9344632713fb53a0b09cf0af8424969b9e4
+cand2 exe size 2500811 archive_magic_at 2500723
+final exe size 2500811 archive_magic_at 2500723
+cand2 zip dates [(1980, 1, 1, 0, 0, 0)]
+final zip dates [(1980, 1, 1, 0, 0, 0)]
+cand2 zip file 9916779193318d53efa520aaea9f10b26727476c4289d4891706061bd04ab8cf
+final zip file a6049c384d125e691f7e05deccab0df755420036cf497d29073e66d9b4926917
+final exe PE machine 0x8664
+disposable copy removed True
+expected exe sha still True
+expected manifest sha still True
