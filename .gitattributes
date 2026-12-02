@@ -18,3 +18,4 @@ project03_subdivisions_cycles/*.py text eol=lf
 project03_subdivisions_cycles/tests/*.py text eol=lf
 project03_subdivisions_cycles/container/*.py text eol=lf
 project03_subdivisions_cycles/container/*.json -text
+project03_subdivisions_cycles/packaging/*.py text eol=lf

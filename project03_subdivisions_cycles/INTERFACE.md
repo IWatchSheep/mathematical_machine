@@ -35,3 +35,15 @@ It does not read JSON, choose Row 1's coverage, classify a terminal shape, or ca
 The command `merge` reads a `MergeRequest` and writes a `MergeResult`, as README §G.5.3. The container is approved by the frozen sorter on every run. The calculation is the stage 1 core.
 
 A SourceRef on an input lattice is copied onto the result rows derived from that lattice. The source identity stays the original document. When both lattices cite the same original source and role, a shared result row keeps that one relationship. A disagreement in origin or source run is reported. A malformed request, including two lattice names that are not the two distinct rows, is an error document and a problems CSV.
+
+## Stage 3
+
+The onedir executable is built by loading PROJECT-01's accepted `build_exe.py` and giving it PROJECT-03's names. PROJECT-01's file is not modified. The build environment is the pinned one (`build/env-pyinstaller`, PyInstaller 6.22.3, CPython 3.15.2). A revision build uses that commit's stored blobs.
+
+The interface version stays `0.2.0`. The artifact version of the executable is `1.0.0`. `packaging/exe_entry.py` calls `cli.main` with that artifact version. A source run keeps artifact version `source`.
+
+The candidate is staged under `build/stage/<label>/release/project03/v1.0.0/`. It is not copied into `dist/`, and it is not a trusted release. No permanent backup is made at this checkpoint.
+
+```
+python project03_subdivisions_cycles/packaging/build_exe.py --label <new label> --source <git revision>
+```

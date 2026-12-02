@@ -306,7 +306,8 @@ def _parse(argv):
     return argv[0], options["--input"], options["--output"]
 
 
-def main(argv=None):
+def main(argv=None, *, artifact_version="source"):
+    """Run one command. artifact_version is "source" for the package, 1.0.0 for a frozen executable."""
     argv = sys.argv[1:] if argv is None else list(argv)
     try:
         command, input_path, output_path = _parse(argv)
@@ -319,7 +320,7 @@ def main(argv=None):
         return _fail(output_path, encode_error(INPUT_ERROR, f"cannot read the input file: {exc.strerror}", "$",
                                                kind=KIND_SCHEMA), EXIT_INPUT, None)
     try:
-        provenance = make_provenance(COMPONENT, INTERFACE_VERSION, "source", [("input", sha256_hex(data))])
+        provenance = make_provenance(COMPONENT, INTERFACE_VERSION, artifact_version, [("input", sha256_hex(data))])
         approved = approved_container()
     except Exception as exc:
         return _fail(output_path, encode_error("InternalError", f"{type(exc).__name__}: {exc}", "$"), EXIT_INTERNAL, None)

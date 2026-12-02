@@ -1,8 +1,8 @@
 # PROJECT-03 — Completion Record
 
-**Status: stage 1 is accepted and committed locally as `d76b9d2e69b0552e2f33a80777ffe0d6aae7675b`. It is not pushed. Stage 2, the container and the command line, is implemented and awaiting review. There is no executable. PROJECT-04 has not been started.**
+**Status: stage 1 is accepted and committed locally as `d76b9d2e69b0552e2f33a80777ffe0d6aae7675b`. Stage 2 is accepted (archive `3b8163f650a214214c2e8102fca469c2bb19f7ce52f3b971d816f7fcedf25a05`) and committed locally. Neither commit is pushed. Stage 3, the onedir executable, is a candidate built from committed source and is awaiting review. It is not in `dist/`, not trusted, and not backed up. PROJECT-04 has not been started.**
 
-The Author authorized the mathematical core after ChatGPT accepted the documentation checkpoint (archive `94c4ee1c9ed1e1ae970b24fa3cb36258f28a12a2fb7e74fb9d315eede4fbd317`). This record covers that core only. Stage 2 (container, command line, executable, backups) has not been started. PROJECT-04 has not been started.
+The Author authorized the mathematical core after ChatGPT accepted the documentation checkpoint (archive `94c4ee1c9ed1e1ae970b24fa3cb36258f28a12a2fb7e74fb9d315eede4fbd317`). Stage 2 was later accepted and committed. This record now also covers that container and the stage 3 candidate. PROJECT-04 has not been started.
 
 ## 1. Project and source
 
@@ -58,9 +58,13 @@ Trusted container digests, recorded after S.OP.CHECK passed:
 - rules `42bd301b6f189b69d78e557169b47c06d747c12bf252b742c26763bc4a9cf18d`
 - reference `bc6713492dcb7fff598fe1c85b4bf8a58005b47dd02e9cd38c9d7c5584a8c59a`
 
-## 8. Two contract corrections, still awaiting acceptance
+## 8. Contract corrections, accepted with stage 2
 
-ChatGPT's review of archive `a299b3be496c07658c0461d0a040f5616388b1d9fff5b63313cc15c795207f10` accepted the mathematics and named two command defects. `core.py` was not changed.
+ChatGPT's review of archive `a299b3be496c07658c0461d0a040f5616388b1d9fff5b63313cc15c795207f10` accepted the mathematics and named two command defects. `core.py` was not changed. Archive `3b8163f650a214214c2e8102fca469c2bb19f7ce52f3b971d816f7fcedf25a05` then accepted the corrections, including the shared-source case.
 
 - **Sources.** A request lattice's SourceRef is copied onto every result row derived from that lattice. The source document, run, table and key stay the original upstream or fixture identity. They are not rewritten to the request. A lattice with no SourceRef adds none (§G.1.4, §G.5.3). When both lattices cite the same original source and role, a shared result row keeps that relationship once. If the origin or source run disagrees, the command reports the conflict and does not choose one copy.
 - **Diagnostics.** P03.E1 is still exit 2, and it now writes the problems CSV beside the error document, by the same path PROJECT-02 uses (§G.1.6).
+
+## 9. Stage 3 candidate
+
+The packaging loads PROJECT-01's accepted build and backup tools as separate module objects and gives them PROJECT-03's names. PROJECT-01, PROJECT-02, the frozen sorter, and `core.py` are unchanged. The executable is onedir, interface `0.2.0`, artifact `1.0.0`, built from the stage-3 commit's stored blobs with the pinned environment. It is staged for review and is not a trusted release. No permanent backup has been made. The digest is recorded with the review evidence after the build.
