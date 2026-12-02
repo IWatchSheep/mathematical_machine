@@ -1,6 +1,6 @@
 # PROJECT-02 — Completion Record
 
-**Status (2026-12-02): FULL ACCEPTANCE. PROJECT-02 version 1.0.0 is technically accepted for the verified Windows 11 AMD64 environment (§14). Publication of this record and the release evidence is pending the Author's authorization. The accepted executable must not be rebuilt.**
+**Status (2026-12-02): PUBLISHED. PROJECT-02 version 1.0.0 is accepted and published for the verified Windows 11 AMD64 environment (§14, §15), commit `6ce4845ca44002ee6d00d231d13ab3ce54bca9a6`. The accepted executable must not be rebuilt.**
 
 Stage 1 (the mathematical core) is accepted (§6) and committed (`c646f1f`). Stage 2 (the production container and the CLI, §7) is accepted (§8). Authorized by the Author on 2026-11-28, after PROJECT-01 1.1.0's full acceptance. Implemented by Claude (Opus 5.5); reviewed by ChatGPT. Sections 9 through 11 record the executable work as it stood while it was in progress.
 
@@ -383,3 +383,20 @@ Three further class-level skips. Zero failures and zero errors. ChatGPT also ran
 **Known limits, retained.** Native Windows execution was not repeated by ChatGPT. Portability beyond this computer is unverified. The 22-file artifact is the accepted one; the 40 Windows API-set DLLs omitted from candidate 2 are not part of it (`api_set_clarification.md`). The executable and the backup mechanisms are not security sandboxes.
 
 **Publication checkpoint, this computer** (CPython 3.15.2, Windows 11 AMD64). The six suites passed again after the acceptance above was recorded, and the protected fingerprints were identical before and after. Counts: machine_exchange 59 passed; machine_runner 69 executions, 65 passed, 4 method skips; machine_sorter 243 passed; project01_ordered_units 118 executions, 109 passed, 9 method skips, plus 1 class skip; project02_uniform_fitting 101 executions, 97 passed, 4 method skips; tools 5 passed. Zero failures. The three PROJECT-02 method skips are symbolic links this account cannot create; ChatGPT's Linux run passed those cases.
+
+## 15. Publication (Author authorized, 2026-12-02)
+
+This section records the publication that §14 said was still pending. §14 is unchanged.
+
+| Fact | Value |
+|---|---|
+| publication commit | `6ce4845ca44002ee6d00d231d13ab3ce54bca9a6` |
+| parent | `c1c59fd6f10afd27d626faffda4bdb8b77426304` |
+| files in that commit | 99, the reviewed set |
+| local `main` and `origin/main` | both that commit |
+
+The push also published three earlier local commits that were not yet on GitHub: `c646f1f` (stage 1), `e42de01` (stage 2) and `c1c59fd` (stage 3).
+
+ChatGPT's publication review archive was `789ff4abb532581b56e582a973fee2a6342c470bd16f8e2108ed54c4c52dc04f` (8,474,548 bytes). The later retrospective audit, `88a62cf41af5219960619c8915d64f977e350b3e4908b260d506a7e469a81ee1` (4,315,431 bytes), was accepted and did not change the mathematics.
+
+The protected identities in §14 were rechecked after the push and were unchanged. The executable was not rebuilt. Portability beyond this Windows 11 AMD64 computer remains unverified. PROJECT-03 had not been started at publication.

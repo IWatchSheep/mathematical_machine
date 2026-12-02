@@ -36,7 +36,7 @@ This single document contains the active specification, the original README and 
 
 ## C. Proposed small-project roadmap
 
-All ten projects below are **proposals, not completed work**. The source references name sections of the embedded final mathematical summary (06) and detailed study documents (02–05 plus their corrections). Dependencies refer to projects in this new repository, not historical jobs.
+**PROJECT-01 and PROJECT-02 are accepted and published.** PROJECT-03 through PROJECT-10 below remain proposals. The source references name sections of the embedded final mathematical summary (06) and detailed study documents (02–05 plus their corrections). Dependencies refer to projects in this new repository, not historical jobs.
 
 ### PROJECT-01 — Ordered units and partitions
 
@@ -182,7 +182,7 @@ PROJECT-01 is complete as version 1.0.0 (the core). Its version 1.1.0 (CLI and e
 6. Freeze, verify and back up the selected accepted artifact (§F.2.6 E-A). **Done:** built from the committed blobs of `62f7292` (PyInstaller 6.22.3, CPython 3.15.2, hash-pinned build environment) and preserved in `dist/project01/v1.1.0/`. Its artifact manifest `e0436267d18a65c08d91924d8b5219e74323520669220dbc4e0eb15023bb5427` and its evidence-records index `e5b42e216c46bb73ed148ea770332d6101663e150a8da03a0546107aba17113a` are the **trusted fingerprints** (ChatGPT's evidence approval). Two independent backups (a local folder outside the repository, and an external USB drive) each verified against both at that acceptance, and a restore test from the external copy passed. That is the historical backup acceptance. After this computer was reformatted the local PROJECT-01 folder was absent; it has since been recovered from the verified external backup, and the recovered local copy verifies against the same two fingerprints. The accepted executable was not rebuilt. **Preservation procedure:** `project01_ordered_units/packaging/backup_artifact.py` (`index`, `backup`, `verify`); details in PROJECT-01's COMPLETION_RECORD §16 and §24–§26.
 7. Demonstrate safe process execution and rejection of altered artifacts (§F.2.6 E-E, E-F). **Done** on the final executable, its `dist` copy and its restored copy: INFRA-02 runs, STORE/LOAD of the real results, and refusal of altered, missing and unexpected files and of altered sections. These are Claude's native Windows runs; ChatGPT verified the source on Linux. The executable has not been run on a second Windows computer.
 **PROJECT-01 1.1.0: FULL ACCEPTANCE** (ChatGPT, 2026-11-28). The accepted executable must not be rebuilt or overwritten. Known limits: native Windows execution was performed by Claude, not independently; portability to a second Windows computer is unverified; on Windows a clone must lie in a folder whose path is shorter than about 107 characters (the longest repository path is 152); the executable and the backup mechanisms are not security sandboxes.
-8. Only then proceed to PROJECT-02, and so on through PROJECT-10 and final acceptance (§F.8). **PROJECT-02 1.0.0 is technically accepted** (ChatGPT, 2026-12-02; completion record §14). Publication is pending the Author's authorization. Native Windows execution and the physical backups were checked on this computer; portability to a second Windows computer has not been established. PROJECT-03 has not been started.
+8. Only then proceed to PROJECT-02, and so on through PROJECT-10 and final acceptance (§F.8). **PROJECT-02 1.0.0 is accepted and published** (technical acceptance, ChatGPT, 2026-12-02, completion record §14; publication commit `6ce4845ca44002ee6d00d231d13ab3ce54bca9a6`, completion record §15). Native Windows execution and the physical backups were checked on this computer; portability to a second Windows computer has not been established. PROJECT-03 has not been started.
 
 There are still ten mathematical projects. The infrastructure is supporting engineering, not an additional project. Phase 2 (§F.10) is outside the authorized scope.
 
@@ -775,7 +775,7 @@ The idea: the abstract machine becomes the **engine**, and each Phase 2 project 
 
 ## G. Row-and-column architecture (approved baseline)
 
-**Status: approved for staged implementation** (ChatGPT, review of architecture revision 9; the Author's direction). It is the specification that every remaining executable, every job and the universal sorter (INFRA-03) must follow. **INFRA-03 is built and frozen** (fingerprint `e24a99c1…5dd7`, §G.2). **PROJECT-02 version 1.0.0 is technically accepted** for this Windows 11 AMD64 computer (completion record §14). Publication of that acceptance is pending. PROJECT-03 through PROJECT-10 remain planned. Portability of the PROJECT-02 executable to other Windows computers has not been established.
+**Status: approved for staged implementation** (ChatGPT, review of architecture revision 9; the Author's direction). It is the specification that every remaining executable, every job and the universal sorter (INFRA-03) must follow. **INFRA-03 is built and frozen** (fingerprint `e24a99c1…5dd7`, §G.2). **PROJECT-01 1.1.0 and PROJECT-02 1.0.0 are accepted and published.** PROJECT-02's publication commit is `6ce4845ca44002ee6d00d231d13ab3ce54bca9a6` (completion record §15). PROJECT-03 through PROJECT-10 remain planned. Portability of the PROJECT-02 executable to other Windows computers has not been established.
 
 **Status markers:** **[A]** accepted and published · **[R]** implemented, accepted in review, not yet published · **[P]** planned, specified here only. **Verification states:** *specified* (in this section) · *implemented* (tests exist) · *verified* (tests pass and are independently reviewed).
 
@@ -930,7 +930,7 @@ Order is explicit: either a `LIST⟨T⟩` column, when order is part of the valu
 | INFRA-02 | verified isolated runs; rows; publication | library | — | INFRA-01 | P10, tests | INFRA-01 | 1.0.0 / bundled | verified (independent Linux regression: 162 tests, 159 passed, 3 skipped) | **[A]** `a46656a` |
 | INFRA-03 | universal tagged-data sorter + rule checker (Author's proposal, §G.4.4) | library (`check`, `sort`, `tag`, `route`, `assemble`, `store`, `load`) | §G.4.4 | INFRA-01; uses INFRA-02 for routing published outputs | all executables' CLIs; P10 | INFRA-01, INFRA-02 | rule language 1.1.0; frozen code fingerprint `e24a99c1…5dd7` (§G.4.4.14) / bundled | verified (independent Linux regression: 405 tests, 402 passed, 3 skipped) | **[A]** frozen, `c35056c` |
 | PROJECT-01 | ordered units, partitions | `describe`, `equal-partitions`, `refine`, `join-meet`, `count` | §G.5.1 | — | 02, 03, 05, 06, 07, 09 | INFRA-01, INFRA-02, INFRA-03 | core 1.0.0 **[A]**; CLI 1.1.0 **[A]** `62f7292`; executable 1.1.0 **[A]** (built from `62f7292`; manifest `e0436267…5427`, trusted records index `e5b42e21…113a`; two backups verified at the 2026-11-28 acceptance and a restore test passed; the local backup was later recovered from the external copy after it was absent) | core and CLI verified (independent Linux regression of the source: 485 tests, 468 passed, 0 failures) | core, CLI and executable 1.1.0 **[A]**, fully accepted and frozen |
-| PROJECT-02 | uniform fitting (Stage A) | `fit-rows`, `fit-set`, `skeleton` | §G.5.2 | 01 (BUNDLED, skeleton only) | 03, 04 | 01, INFRA-01 | core and CLI 1.0.0 **[R]**; executable 1.0.0 **[R]** built from `c1c59fd` (manifest `52ee92ba…b9e4`, trusted records index `e1da95da…5992`, supplemental index `a54e9f42…0d92`). Publication pending | core, CLI and executable verified. Independent Linux regression: 94 executions, 87 passed, 7 method skips. Native Windows execution was on this Windows 11 AMD64 computer only | **[R]** technically accepted; not yet published |
+| PROJECT-02 | uniform fitting (Stage A) | `fit-rows`, `fit-set`, `skeleton` | §G.5.2 | 01 (BUNDLED, skeleton only) | 03, 04 | 01, INFRA-01 | core and CLI 1.0.0 **[A]**; executable 1.0.0 **[A]** built from `c1c59fd` (manifest `52ee92ba…b9e4`, trusted records index `e1da95da…5992`, supplemental index `a54e9f42…0d92`), published in `6ce4845` | core, CLI and executable verified. Independent Linux regression: 94 executions, 87 passed, 7 method skips. Native Windows execution was on this Windows 11 AMD64 computer only | **[A]** accepted and published |
 | PROJECT-03 | merger, cycles (Stage B) | `merge` | §G.5.3 | 02 (BUNDLED + DATA), 01 (BUNDLED) | 04, 06, 09 | 01, 02, INFRA-01 | 1.0.0 [P] | specified | [P] |
 | PROJECT-04 | Row 1, terminal span (Stage C) | `row1` | §G.5.4 | 02 (BUNDLED + DATA), 03 (DATA) | 05, 06, 07, 09 | 01, 02, INFRA-01 | 1.0.0 [P] | specified | [P] |
 | PROJECT-05 | trajectories (Stage D) | `trajectory`, `refine`, `census` | §G.5.5 | 01 (BUNDLED), 04 (DATA) | 06 (VERIFY), 07, 08, 09 | 01, INFRA-01 | 1.0.0 [P] | specified | [P] |
@@ -1606,7 +1606,7 @@ Adding supported tables, columns, keys, relationships, conditions, commands or c
 - **CR-19:** structures §G.5 does not foresee. Any new *kind* of rule is investigated and versioned separately.
 - The PROJECT-10 StagePlan binding and planned-stage coverage (CR-16, F-7, F-18).
 - A preserved home for the trusted ledger head (CR-17: PROJECT-10 and the backups).
-- The real containers of PROJECT-02 … 10 (CR-18), each transcribed, independently reviewed and approved, with any status columns for combined conditions.
+- PROJECT-02's container was transcribed, reviewed and published in `6ce4845`. The containers of PROJECT-03 through PROJECT-10 remain deferred (CR-18).
 - Real later-project routing examples, S.V1, and complete master-fixture verification.
 
 ### G.5 Executables
@@ -1664,7 +1664,7 @@ Adding supported tables, columns, keys, relationships, conditions, commands or c
 
 **G. Integration:** bundled by 02 (skeleton only), 03, 05, 06, 07, 09.
 
-#### G.5.2 PROJECT-02 — Independent uniform column fitting (version 1.0.0 technically accepted, 2026-12-02; publication pending)
+#### G.5.2 PROJECT-02 — Independent uniform column fitting (version 1.0.0 accepted and published, 2026-12-02, commit `6ce4845`)
 
 *Synchronized with the accepted production container (ChatGPT, stage-2 approval): the readings R-1 … R-10 of PROJECT-02's COMPLETION_RECORD §7.2 are applied below, marked "(accepted R-n)".*
 
