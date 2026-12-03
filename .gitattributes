@@ -60,3 +60,10 @@ project07_main_terminal_journeys/*.py text eol=lf
 project07_main_terminal_journeys/tests/*.py text eol=lf
 project07_main_terminal_journeys/container/*.py text eol=lf
 project07_main_terminal_journeys/container/*.json -text
+project07_main_terminal_journeys/packaging/*.py text eol=lf
+project07_main_terminal_journeys/evidence/v1.0.0/candidate/records/** -text
+project07_main_terminal_journeys/evidence/v1.0.0/candidate/records_index.json -text
+project07_main_terminal_journeys/evidence/v1.0.0/candidate/CANDIDATE.txt -text
+project07_main_terminal_journeys/evidence/v1.0.0/proposed/records/** -text
+project07_main_terminal_journeys/evidence/v1.0.0/proposed/records_index.json -text
+project07_main_terminal_journeys/evidence/v1.0.0/proposed/make_release_records.py text eol=lf
