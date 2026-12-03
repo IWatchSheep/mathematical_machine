@@ -1,10 +1,10 @@
 # PROJECT-04 — Interface: Row 1 and boundary preservation
 
-**Interface version:** 0.2.0. **Artifact version:** 1.0.0, technically accepted; publication pending (completion record §9).
+**Interface version:** 0.2.0. **Artifact version:** 1.0.0, accepted and published (completion record §9 and §10), commit `47bdb9fd2160455141330e720f58debefccdc775`.
 
 **Stage 1 status, as reviewed:** implemented, then accepted and committed locally. That record is unchanged below.
 
-**Current status:** ChatGPT granted full technical approval, archive `0f8d3388009857956679fd3f8f7b8db1f443c427f9c8c46e72b8b7f7e6d75f81`. Publication is pending. The local commits are not pushed. `origin/main` is still `3212e1156e0534279210b105c6c0c4b949525624`. The executable was not rebuilt. PROJECT-05 has not been started.
+**Current status:** published in commit `47bdb9fd2160455141330e720f58debefccdc775`. Local `main` and `origin/main` are both that commit. The executable was not rebuilt. PROJECT-05 has not been started.
 
 **Source:** README §C (PROJECT-04), §F.3, §F.4 assumptions A1, A2, and A4, §F.5.2 M-C1 through M-C5, §F.5.3 N-4 and N-5, §G.1.3, §G.5.4, §G.7.3 S-1 and S-2, §G.8.
 
@@ -86,4 +86,4 @@ The published README still says PROJECT-04 has not been started.
 
 ## 8. Trusted release
 
-The expanded records index `045c2e097a2e8725788cf3c73b3904e1a888fcdee66a3096e7158a593e64f16d` is designated trusted configuration. Its bytes were not changed. The seven-record candidate index `a25da3663581da9a265574c76e98b8baafa07885f71ec2cb16c9930d7b96f894` is preserved separately. The same executable is at `dist/project04/v1.0.0/`. It was not rebuilt. Permanent local and external backups were made with the accepted backup tool and were verified. Completion record §9 records full technical acceptance. Publication is pending. Earlier sections record the checkpoints at which the README still said this project had not been started. PROJECT-05 has not been started.
+The expanded records index `045c2e097a2e8725788cf3c73b3904e1a888fcdee66a3096e7158a593e64f16d` is designated trusted configuration. Its bytes were not changed. The seven-record candidate index `a25da3663581da9a265574c76e98b8baafa07885f71ec2cb16c9930d7b96f894` is preserved separately. The same executable is at `dist/project04/v1.0.0/`. It was not rebuilt. Permanent local and external backups were made with the accepted backup tool and were verified. Completion record §9 records full technical acceptance. Section 10 records publication in commit `47bdb9fd2160455141330e720f58debefccdc775`. Earlier sections record the checkpoints at which publication was still pending. PROJECT-05 has not been started.

@@ -1,5 +1,7 @@
 # PROJECT-04 — Completion Record
 
+**Status (2026-12-02): PUBLISHED. PROJECT-04 version 1.0.0 is accepted and published for the verified Windows 11 AMD64 environment (§9, §10), commit `47bdb9fd2160455141330e720f58debefccdc775`. The accepted executable must not be rebuilt. PROJECT-05 has not been started.**
+
 **Stage 1 record:** the mathematical core was implemented for review. The paragraphs below are that record.
 
 **Current status:** ChatGPT accepted stage 1, archive `7e9e2d8ddb5b86c61c3e6417bc7712e4cdfde4bdc58c43cf8cad4127bef60522`. The Author authorized a local commit only. That commit is `1999262228f8e5b5d1d67933774df838a7b4763e`, parent `3212e1156e0534279210b105c6c0c4b949525624`. `origin/main` is still `3212e1156e0534279210b105c6c0c4b949525624`. Stage 2, the container and command, is implemented for review and is not committed. PROJECT-05 has not been started. No executable has been built.
@@ -160,3 +162,26 @@ The trusted records and the preserved candidate records were not altered for thi
 **Line endings.** The existing `.gitattributes` rules already mark both PROJECT-04 records collections, both records indexes, and `candidate/CANDIDATE.txt` as `-text`. No attribute rule was added or changed for this checkpoint. The check passed after staging: 109 files are staged and every staged blob matches its working-tree bytes. The candidate index is still `a25da366…f894` and the trusted index is still `045c2e09…f16d`.
 
 **Staged, not committed.** The publication set is the README status lines, this completion record, the interface status, and `evidence/v1.0.0/`. The attribute rules are already in the packaging commit and are not part of this change. Review-only files, including the handoff, the scope manifest, and this review archive, are not in that set. Root `main.py` and `%SystemDrive%/` stay untracked. Nothing is committed, pushed, or published until ChatGPT reviews this checkpoint and the Author authorizes it. PROJECT-05 has not been started. The executable was not rebuilt.
+
+## 10. Publication (Author authorized, 2026-12-02)
+
+This section records the publication that §9 said was still pending. §9 is unchanged. The historical sentences in §1 through §9, including the statements that publication was pending and that the local commits were not pushed, remain the record of those checkpoints.
+
+| Fact | Value |
+|---|---|
+| publication commit | `47bdb9fd2160455141330e720f58debefccdc775` |
+| parent | `52acc2f6f1c589eedd648eac1570104044a9ba1c` |
+| files in that commit | 109, the reviewed set |
+| local `main` and `origin/main` | both that commit |
+
+The push also published three earlier local commits that were not yet on GitHub: `1999262228f8e5b5d1d67933774df838a7b4763e` (stage 1), `f7bca5648c93c7929a30fc4e5258e964009ccf7d` (stage 2), and `52acc2f6f1c589eedd648eac1570104044a9ba1c` (stage 3 packaging). The published range is `3212e1156e0534279210b105c6c0c4b949525624..47bdb9fd2160455141330e720f58debefccdc775`.
+
+ChatGPT's publication review archive was `321279cde52e2c73872e296f8f10300a930bc9b28f62313bd2cd47544d30b209` (10,656,626 bytes, 843 members, 841 indexed files). ChatGPT accepted the publication report. The committed blobs matched the approved 109-file manifest before the commit. `make_release_records.py` was already in the packaging commit and was correctly outside that 109-file set.
+
+**Independent Linux regression** of that archive: eight suites, 710 executions, 39 reported skip records including class-level skips, zero failures and errors. All eight processes exited successfully. All 843 extracted files remained byte-identical.
+
+The protected identities in §9 were unchanged. The executable was not rebuilt. Portability beyond this Windows 11 AMD64 computer remains unverified. PROJECT-05 has not been started.
+
+After the push, `git status` listed only the untracked root `main.py` and `%SystemDrive%/`. No tracked file was modified. The records collections and both indexes were not touched.
+
+This documentation correction is not part of commit `47bdb9fd`. It is not committed until ChatGPT reviews it and the Author authorizes the commit.
