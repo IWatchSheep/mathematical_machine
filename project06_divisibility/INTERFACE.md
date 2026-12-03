@@ -2,7 +2,7 @@
 
 **Interface version:** 0.2.0 for the `arithmetic` command. The stage 1 function contract below was reviewed as 0.1.0 and is unchanged.
 
-**Current status:** stage 1 is local commit `2905be525d646634548c5822fc4599a6f734ff52` and is not pushed. Stage 2, the container and command, is prepared for review and is not committed. `core.py` is SHA-256 `aebf0d1d4e95f0ff8ad26303334bfef8c95e9acef16c967bd1ebf0d15e84fa2e`. The executable has not been built. PROJECT-07 has not been started.
+**Current status:** version 1.0.0 is technically accepted. Publication is pending (completion record §10). The publication set is staged and is not committed. `core.py` is still SHA-256 `aebf0d1d4e95f0ff8ad26303334bfef8c95e9acef16c967bd1ebf0d15e84fa2e`. The executable was not rebuilt. PROJECT-07 has not been started.
 
 **Source:** README §C PROJECT-06, §F.3 Stage E, §F.5.2 M-E1 through M-E4, §F.5.3 N-8, §G.5.6, §G.7.2 stage E, and the arguments those sections cite (03a B1–B3, 04a M11, 05 Bijections 3.1 and 4.1, 06 §5). The arguments are in `PROOFS.md`.
 
@@ -85,4 +85,16 @@ A SourceRef on a request integer is copied onto every result row derived from th
 
 A value at or below zero, and a repeated `integer_id`, are sorter rejections. The sorter sentence is kept and named P06.E1. A Boolean, a float, and a repeated `pair_id` are refused without that name.
 
-No executable is built in this stage. The published README still says PROJECT-06 has not been started. This stage does not edit it.
+No executable is built in stage 2. The published README still says PROJECT-06 has not been started. This stage does not edit it.
+
+## Stage 3 candidate
+
+The executable `project06_v1.0.0` was built once from packaging commit `fa94a5418017929da25592f48622049d5f672ebf`, using that commit's stored blobs and the pinned environment CPython 3.15.2 and PyInstaller 6.22.3. It was not rebuilt for the evidence. The staged release is `build/stage/p06-rev-fa94a54/release/project06/v1.0.0/`. It has 22 files and 21,974,623 bytes. The executable SHA-256 is `10f3725089b598fa23dd9d23d4ae750adc33684e8b797a1a4b9a5a7b2149cc87`. The manifest SHA-256 is `06f105df19a8a221fad4aa10b5caea5bf3184827e8267ef1519b3eaec857c189`.
+
+The seven-record candidate index is `dfa6392f3cd3a926ec3c35813cdcb8a661a7e2ab8cd00c2c778feb0364587b26`. The proposed index is `c0ddfc37612f00fff4f8066ddf346dffee4ab6c09256a36fd07f932c03f1ef5a`. Neither index is trusted. No permanent backup has been made. The hash sentences in this section are not part of the packaging commit.
+
+The expanded records index `c0ddfc37612f00fff4f8066ddf346dffee4ab6c09256a36fd07f932c03f1ef5a` is designated trusted configuration. Its bytes were not changed. The seven-record candidate index `dfa6392f3cd3a926ec3c35813cdcb8a661a7e2ab8cd00c2c778feb0364587b26` is preserved separately. The same executable is at `dist/project06/v1.0.0/`. It was not rebuilt. Permanent local and external backups were made with the accepted backup tool and were verified. Completion record §9 records that checkpoint. The sentences above describe the evidence before this authorization. PROJECT-07 has not been started.
+
+## 10. Technical acceptance, publication pending
+
+Completion record §10 records full technical approval of version 1.0.0. Publication of this record and the release evidence is pending the Author's authorization. The trusted index bytes and the indexed limitations were not changed. PROJECT-07 has not been started.

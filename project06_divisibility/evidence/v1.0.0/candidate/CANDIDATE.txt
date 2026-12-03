@@ -1,0 +1,7 @@
+This folder is review evidence for the PROJECT-06 1.0.0 candidate executable.
+The records index is not trusted configuration.
+The executable remains at build/stage/p06-rev-fa94a54/release/project06/v1.0.0/.
+It has not been copied to dist/ and no permanent backup has been made.
+manifest 06f105df19a8a221fad4aa10b5caea5bf3184827e8267ef1519b3eaec857c189
+executable 10f3725089b598fa23dd9d23d4ae750adc33684e8b797a1a4b9a5a7b2149cc87
+records index dfa6392f3cd3a926ec3c35813cdcb8a661a7e2ab8cd00c2c778feb0364587b26
