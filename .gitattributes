@@ -82,3 +82,10 @@ project09_common_representations/*.py text eol=lf
 project09_common_representations/tests/*.py text eol=lf
 project09_common_representations/container/*.py text eol=lf
 project09_common_representations/container/*.json -text
+project09_common_representations/packaging/*.py text eol=lf
+project09_common_representations/evidence/v1.0.0/candidate/records/** -text
+project09_common_representations/evidence/v1.0.0/candidate/records_index.json -text
+project09_common_representations/evidence/v1.0.0/candidate/CANDIDATE.txt -text
+project09_common_representations/evidence/v1.0.0/proposed/records/** -text
+project09_common_representations/evidence/v1.0.0/proposed/records_index.json -text
+project09_common_representations/evidence/v1.0.0/proposed/make_release_records.py text eol=lf
