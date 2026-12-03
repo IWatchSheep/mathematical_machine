@@ -1,0 +1,10 @@
+{
+ "component": "P09",
+ "artifact_version": "1.0.0",
+ "manifest_sha256": "17d9536435cf36f96b59a2874bfeb0831ccdb48ac5bb1de78e908966565dfbee",
+ "records_index_sha256": "d87f2836d4a988bdb26a452a99d57aff60476b03120969e4e52eb5223242e503",
+ "artifact_files": 22,
+ "findings": [],
+ "verified": true,
+ "checked": "2026-12-03T04:56:52-0800"
+}

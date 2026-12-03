@@ -1,0 +1,149 @@
+[
+ {
+  "place": "local",
+  "project": "P09",
+  "files": 22,
+  "findings": 0,
+  "verified": true
+ },
+ {
+  "place": "local",
+  "project": "P01",
+  "files": 62,
+  "findings": 0,
+  "verified": true
+ },
+ {
+  "place": "local",
+  "project": "P02",
+  "files": 22,
+  "findings": 0,
+  "verified": true
+ },
+ {
+  "place": "local",
+  "project": "P03",
+  "files": 22,
+  "findings": 0,
+  "verified": true
+ },
+ {
+  "place": "local",
+  "project": "P04",
+  "files": 22,
+  "findings": 0,
+  "verified": true
+ },
+ {
+  "place": "local",
+  "project": "P05",
+  "files": 22,
+  "findings": 0,
+  "verified": true
+ },
+ {
+  "place": "local",
+  "project": "P06",
+  "files": 22,
+  "findings": 0,
+  "verified": true
+ },
+ {
+  "place": "local",
+  "project": "P07",
+  "files": 22,
+  "findings": 0,
+  "verified": true
+ },
+ {
+  "place": "local",
+  "project": "P08",
+  "files": 22,
+  "findings": 0,
+  "verified": true
+ },
+ {
+  "place": "local",
+  "project": "P02-supplemental",
+  "files": 3,
+  "findings": 0,
+  "verified": true
+ },
+ {
+  "place": "external",
+  "project": "P09",
+  "files": 22,
+  "findings": 0,
+  "verified": true
+ },
+ {
+  "place": "external",
+  "project": "P01",
+  "files": 62,
+  "findings": 0,
+  "verified": true
+ },
+ {
+  "place": "external",
+  "project": "P02",
+  "files": 22,
+  "findings": 0,
+  "verified": true
+ },
+ {
+  "place": "external",
+  "project": "P03",
+  "files": 22,
+  "findings": 0,
+  "verified": true
+ },
+ {
+  "place": "external",
+  "project": "P04",
+  "files": 22,
+  "findings": 0,
+  "verified": true
+ },
+ {
+  "place": "external",
+  "project": "P05",
+  "files": 22,
+  "findings": 0,
+  "verified": true
+ },
+ {
+  "place": "external",
+  "project": "P06",
+  "files": 22,
+  "findings": 0,
+  "verified": true
+ },
+ {
+  "place": "external",
+  "project": "P07",
+  "files": 22,
+  "findings": 0,
+  "verified": true
+ },
+ {
+  "place": "external",
+  "project": "P08",
+  "files": 22,
+  "findings": 0,
+  "verified": true
+ },
+ {
+  "place": "external",
+  "project": "P02-supplemental",
+  "files": 3,
+  "findings": 0,
+  "verified": true
+ },
+ {
+  "place": "restored",
+  "project": "P09",
+  "files": 22,
+  "findings": 0,
+  "verified": true
+ }
+]

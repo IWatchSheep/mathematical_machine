@@ -1,7 +1,9 @@
 # PROJECT-09 interface
 
-Stage 2 commands, version 0.2.0. The accepted core is commit
-`513ee23674194bc7170dba211edf85e7b458045e`.
+Stage 3 executable, interface version 0.2.0, artifact version 1.0.0. The
+accepted core is commit `513ee23674194bc7170dba211edf85e7b458045e`. The
+executable was built from packaging commit
+`932d5fa1fe1da0e58acd0202024d3455c256b6f8`.
 
 ```
 python -m project09_common_representations.cli project --input <file> --output <file>
@@ -9,7 +11,12 @@ python -m project09_common_representations.cli correspond --input <file> --outpu
 python -m project09_common_representations.cli losses --input <file> --output <file>
 ```
 
-There is no executable. PROJECT-10 has not been started.
+The same executable is at `dist/project09/v1.0.0/`. It was copied from the
+staged release and was not rebuilt. The expanded records index
+`d87f2836d4a988bdb26a452a99d57aff60476b03120969e4e52eb5223242e503` is
+designated trusted. The seven-record candidate index is preserved separately.
+Both permanent backups verified, and the external backup was restored with
+`dist/` unavailable. PROJECT-10 has not been started.
 
 ## project
 
@@ -94,3 +101,11 @@ reading, a different arithmetic chain, a story-step request without both
 phases, a missing correspondence row, an inexact source identity, and the
 sorter rejections for a missing citation or a repeated request key. Other
 sorter sentences keep their own names. The frozen sorter is not modified.
+
+## 8. Technical acceptance, publication pending
+
+Completion record §8 records full technical approval of version 1.0.0.
+Publication of this record and the release evidence is pending the Author's
+authorization. The trusted index bytes and the indexed limitations were not
+changed. Earlier sentences record the checkpoints at which publication was
+still pending. PROJECT-10 has not been started.

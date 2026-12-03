@@ -1,0 +1,7 @@
+This folder is review evidence for the PROJECT-09 1.0.0 candidate executable.
+The records index is not trusted configuration.
+The executable remains at build/stage/p09-rev-932d5fa/release/project09/v1.0.0/.
+It has not been copied to dist/ and no permanent backup has been made.
+manifest 17d9536435cf36f96b59a2874bfeb0831ccdb48ac5bb1de78e908966565dfbee
+executable b7af03c5686062a3bdc3529118305790175316fd67fce9366a624132d6fed731
+records index 1e3f8c9f412e214a5a0a45cdb4296a928c6f823a795c373ab2c5336d124e293b

@@ -1,0 +1,26 @@
+test_a_different_lattice_document_is_refused (project09_common_representations.tests.test_executable.NativeOnedir.test_a_different_lattice_document_is_refused) ... ok
+test_a_different_lattice_key_is_refused (project09_common_representations.tests.test_executable.NativeOnedir.test_a_different_lattice_key_is_refused) ... ok
+test_an_unrelated_journey_is_refused (project09_common_representations.tests.test_executable.NativeOnedir.test_an_unrelated_journey_is_refused) ... ok
+test_the_corrected_loss_fixture_runs (project09_common_representations.tests.test_executable.NativeOnedir.test_the_corrected_loss_fixture_runs) ... ok
+test_the_witness_carries_both_skeleton_chains (project09_common_representations.tests.test_executable.NativeOnedir.test_the_witness_carries_both_skeleton_chains) ... ok
+test_altered_manifest (project09_common_representations.tests.test_executable.NativeOnedirTampering.test_altered_manifest) ... ok
+test_intact_artifact_runs (project09_common_representations.tests.test_executable.NativeOnedirTampering.test_intact_artifact_runs) ... ok
+test_missing_file (project09_common_representations.tests.test_executable.NativeOnedirTampering.test_missing_file) ... ok
+test_modified_file (project09_common_representations.tests.test_executable.NativeOnedirTampering.test_modified_file) ... ok
+test_unexpected_file (project09_common_representations.tests.test_executable.NativeOnedirTampering.test_unexpected_file) ... ok
+test_a_different_lattice_document_is_refused (project09_common_representations.tests.test_executable.SourceLauncher.test_a_different_lattice_document_is_refused) ... ok
+test_a_different_lattice_key_is_refused (project09_common_representations.tests.test_executable.SourceLauncher.test_a_different_lattice_key_is_refused) ... ok
+test_an_unrelated_journey_is_refused (project09_common_representations.tests.test_executable.SourceLauncher.test_an_unrelated_journey_is_refused) ... ok
+test_the_corrected_loss_fixture_runs (project09_common_representations.tests.test_executable.SourceLauncher.test_the_corrected_loss_fixture_runs) ... ok
+test_the_witness_carries_both_skeleton_chains (project09_common_representations.tests.test_executable.SourceLauncher.test_the_witness_carries_both_skeleton_chains) ... ok
+test_altered_manifest (project09_common_representations.tests.test_executable.SourceLauncherTampering.test_altered_manifest) ... ok
+test_intact_artifact_runs (project09_common_representations.tests.test_executable.SourceLauncherTampering.test_intact_artifact_runs) ... ok
+test_missing_file (project09_common_representations.tests.test_executable.SourceLauncherTampering.test_missing_file) ... ok
+test_modified_file (project09_common_representations.tests.test_executable.SourceLauncherTampering.test_modified_file) ... ok
+test_unexpected_file (project09_common_representations.tests.test_executable.SourceLauncherTampering.test_unexpected_file) ... ok
+test_the_package_reports_artifact_version_source (project09_common_representations.tests.test_executable.SourceProvenance.test_the_package_reports_artifact_version_source) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 7.371s
+
+OK
