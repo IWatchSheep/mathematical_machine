@@ -23,3 +23,5 @@ project03_subdivisions_cycles/evidence/v1.0.0/candidate/records/** -text
 project03_subdivisions_cycles/evidence/v1.0.0/candidate/records_index.json -text
 project03_subdivisions_cycles/evidence/v1.0.0/proposed/records/** -text
 project03_subdivisions_cycles/evidence/v1.0.0/proposed/records_index.json -text
+project04_row1_boundaries/*.py text eol=lf
+project04_row1_boundaries/tests/*.py text eol=lf
