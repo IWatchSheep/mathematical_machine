@@ -36,7 +36,7 @@ This single document contains the active specification, the original README and 
 
 ## C. Proposed small-project roadmap
 
-**PROJECT-01, PROJECT-02, PROJECT-03, PROJECT-04, PROJECT-05, PROJECT-06, PROJECT-07, PROJECT-08, and PROJECT-09 are accepted and published.** PROJECT-03's publication commit is `7c20667b8b69d644f817a9ac45f4b2ea555969ed` (completion record §12). PROJECT-04's publication commit is `47bdb9fd2160455141330e720f58debefccdc775` (completion record §10). PROJECT-05's publication commit is `9ff243f9614d5affa33a11f7cde505b9ed144f02` (completion record §10). PROJECT-06's publication commit is `1e9965d58d377218d33ccd6e437506be2f38d09d` (completion record §11). PROJECT-07's publication commit is `5fc4ce7e67d99dd4fa45fe330d5939ef1a9cd02a` (completion record §9). PROJECT-08's publication commit is `d48ddb3e790cca64badd071fc7af748dc8aae522` (completion record §9). PROJECT-09's publication commit is `8971a7d33c1a05a1b6215637c89717300e45e4e7` (completion record §9). PROJECT-10 Stage 1, the scheduling core, is prepared for review and is not accepted. The source references name sections of the embedded final mathematical summary (06) and detailed study documents (02–05 plus their corrections). Dependencies refer to projects in this new repository, not historical jobs.
+**PROJECT-01, PROJECT-02, PROJECT-03, PROJECT-04, PROJECT-05, PROJECT-06, PROJECT-07, PROJECT-08, and PROJECT-09 are accepted and published.** PROJECT-03's publication commit is `7c20667b8b69d644f817a9ac45f4b2ea555969ed` (completion record §12). PROJECT-04's publication commit is `47bdb9fd2160455141330e720f58debefccdc775` (completion record §10). PROJECT-05's publication commit is `9ff243f9614d5affa33a11f7cde505b9ed144f02` (completion record §10). PROJECT-06's publication commit is `1e9965d58d377218d33ccd6e437506be2f38d09d` (completion record §11). PROJECT-07's publication commit is `5fc4ce7e67d99dd4fa45fe330d5939ef1a9cd02a` (completion record §9). PROJECT-08's publication commit is `d48ddb3e790cca64badd071fc7af748dc8aae522` (completion record §9). PROJECT-09's publication commit is `8971a7d33c1a05a1b6215637c89717300e45e4e7` (completion record §9). PROJECT-10 Stage 1, the scheduling core, is accepted and committed as `d6c342b2a9528860dc15f06a482fbf8c1c3ad9a6`. Stage 2, the production machine, is prepared for review. It is not committed, not packaged as an executable, and not §F.8 acceptance. The source references name sections of the embedded final mathematical summary (06) and detailed study documents (02–05 plus their corrections). Dependencies refer to projects in this new repository, not historical jobs.
 
 ### PROJECT-01 — Ordered units and partitions
 
@@ -182,7 +182,7 @@ PROJECT-01 is complete as version 1.0.0 (the core). Its version 1.1.0 (CLI and e
 6. Freeze, verify and back up the selected accepted artifact (§F.2.6 E-A). **Done:** built from the committed blobs of `62f7292` (PyInstaller 6.22.3, CPython 3.15.2, hash-pinned build environment) and preserved in `dist/project01/v1.1.0/`. Its artifact manifest `e0436267d18a65c08d91924d8b5219e74323520669220dbc4e0eb15023bb5427` and its evidence-records index `e5b42e216c46bb73ed148ea770332d6101663e150a8da03a0546107aba17113a` are the **trusted fingerprints** (ChatGPT's evidence approval). Two independent backups (a local folder outside the repository, and an external USB drive) each verified against both at that acceptance, and a restore test from the external copy passed. That is the historical backup acceptance. After this computer was reformatted the local PROJECT-01 folder was absent; it has since been recovered from the verified external backup, and the recovered local copy verifies against the same two fingerprints. The accepted executable was not rebuilt. **Preservation procedure:** `project01_ordered_units/packaging/backup_artifact.py` (`index`, `backup`, `verify`); details in PROJECT-01's COMPLETION_RECORD §16 and §24–§26.
 7. Demonstrate safe process execution and rejection of altered artifacts (§F.2.6 E-E, E-F). **Done** on the final executable, its `dist` copy and its restored copy: INFRA-02 runs, STORE/LOAD of the real results, and refusal of altered, missing and unexpected files and of altered sections. These are Claude's native Windows runs; ChatGPT verified the source on Linux. The executable has not been run on a second Windows computer.
 **PROJECT-01 1.1.0: FULL ACCEPTANCE** (ChatGPT, 2026-11-28). The accepted executable must not be rebuilt or overwritten. Known limits: native Windows execution was performed by Claude, not independently; portability to a second Windows computer is unverified; on Windows a clone must lie in a folder whose path is shorter than about 107 characters (the longest repository path is 152); the executable and the backup mechanisms are not security sandboxes.
-8. Only then proceed to PROJECT-02, and so on through PROJECT-10 and final acceptance (§F.8). **PROJECT-02 1.0.0 is accepted and published** (technical acceptance, ChatGPT, 2026-12-02, completion record §14; publication commit `6ce4845ca44002ee6d00d231d13ab3ce54bca9a6`, completion record §15). Native Windows execution and the physical backups were checked on this computer; portability to a second Windows computer has not been established. **PROJECT-03 1.0.0 is accepted and published** (technical acceptance, ChatGPT, 2026-12-02, completion record §11; publication commit `7c20667b8b69d644f817a9ac45f4b2ea555969ed`, completion record §12). The executable was not rebuilt. Native Windows execution and the physical backups were checked on this computer; portability to a second Windows computer has not been established. **PROJECT-04 version 1.0.0 is accepted and published** (technical acceptance, ChatGPT, 2026-12-02, completion record §9; publication commit `47bdb9fd2160455141330e720f58debefccdc775`, completion record §10). The executable was not rebuilt. Native Windows execution and the physical backups were checked on this computer; portability to a second Windows computer has not been established. **PROJECT-05 version 1.0.0 is accepted and published** (technical acceptance, ChatGPT, 2026-12-02, completion record §9; publication commit `9ff243f9614d5affa33a11f7cde505b9ed144f02`, completion record §10). The executable was not rebuilt. Native Windows execution and the physical backups were checked on this computer; portability to a second Windows computer has not been established. **PROJECT-06 version 1.0.0 is accepted and published** (technical acceptance, ChatGPT, 2026-12-02, completion record §10; publication commit `1e9965d58d377218d33ccd6e437506be2f38d09d`, completion record §11). The executable was not rebuilt. Native Windows execution and the physical backups were checked on this computer; portability to a second Windows computer has not been established. **PROJECT-07 version 1.0.0 is accepted and published** (technical acceptance, ChatGPT, 2026-12-03, completion record §8; publication commit `5fc4ce7e67d99dd4fa45fe330d5939ef1a9cd02a`, completion record §9). The executable was not rebuilt. Native Windows execution and the physical backups were checked on this computer; portability to a second Windows computer has not been established. **PROJECT-08 version 1.0.0 is accepted and published** (technical acceptance, ChatGPT, 2026-12-03, completion record §8; publication commit `d48ddb3e790cca64badd071fc7af748dc8aae522`, completion record §9). The executable was not rebuilt. Native Windows execution and the physical backups were checked on this computer; portability to a second Windows computer has not been established. **PROJECT-09 version 1.0.0 is accepted and published** (technical acceptance, ChatGPT, 2026-12-03, completion record §8; publication commit `8971a7d33c1a05a1b6215637c89717300e45e4e7`, completion record §9). The executable was not rebuilt. Native Windows execution and the physical backups were checked on this computer; portability to a second Windows computer has not been established. PROJECT-10 Stage 1, the scheduling core, is prepared for review and is not accepted.
+8. Only then proceed to PROJECT-02, and so on through PROJECT-10 and final acceptance (§F.8). **PROJECT-02 1.0.0 is accepted and published** (technical acceptance, ChatGPT, 2026-12-02, completion record §14; publication commit `6ce4845ca44002ee6d00d231d13ab3ce54bca9a6`, completion record §15). Native Windows execution and the physical backups were checked on this computer; portability to a second Windows computer has not been established. **PROJECT-03 1.0.0 is accepted and published** (technical acceptance, ChatGPT, 2026-12-02, completion record §11; publication commit `7c20667b8b69d644f817a9ac45f4b2ea555969ed`, completion record §12). The executable was not rebuilt. Native Windows execution and the physical backups were checked on this computer; portability to a second Windows computer has not been established. **PROJECT-04 version 1.0.0 is accepted and published** (technical acceptance, ChatGPT, 2026-12-02, completion record §9; publication commit `47bdb9fd2160455141330e720f58debefccdc775`, completion record §10). The executable was not rebuilt. Native Windows execution and the physical backups were checked on this computer; portability to a second Windows computer has not been established. **PROJECT-05 version 1.0.0 is accepted and published** (technical acceptance, ChatGPT, 2026-12-02, completion record §9; publication commit `9ff243f9614d5affa33a11f7cde505b9ed144f02`, completion record §10). The executable was not rebuilt. Native Windows execution and the physical backups were checked on this computer; portability to a second Windows computer has not been established. **PROJECT-06 version 1.0.0 is accepted and published** (technical acceptance, ChatGPT, 2026-12-02, completion record §10; publication commit `1e9965d58d377218d33ccd6e437506be2f38d09d`, completion record §11). The executable was not rebuilt. Native Windows execution and the physical backups were checked on this computer; portability to a second Windows computer has not been established. **PROJECT-07 version 1.0.0 is accepted and published** (technical acceptance, ChatGPT, 2026-12-03, completion record §8; publication commit `5fc4ce7e67d99dd4fa45fe330d5939ef1a9cd02a`, completion record §9). The executable was not rebuilt. Native Windows execution and the physical backups were checked on this computer; portability to a second Windows computer has not been established. **PROJECT-08 version 1.0.0 is accepted and published** (technical acceptance, ChatGPT, 2026-12-03, completion record §8; publication commit `d48ddb3e790cca64badd071fc7af748dc8aae522`, completion record §9). The executable was not rebuilt. Native Windows execution and the physical backups were checked on this computer; portability to a second Windows computer has not been established. **PROJECT-09 version 1.0.0 is accepted and published** (technical acceptance, ChatGPT, 2026-12-03, completion record §8; publication commit `8971a7d33c1a05a1b6215637c89717300e45e4e7`, completion record §9). The executable was not rebuilt. Native Windows execution and the physical backups were checked on this computer; portability to a second Windows computer has not been established. PROJECT-10 Stage 1, the scheduling core, is accepted and committed as `d6c342b2a9528860dc15f06a482fbf8c1c3ad9a6`. Stage 2, the production machine, is prepared for review. It is not committed, not packaged as an executable, and not §F.8 acceptance.
 
 There are still ten mathematical projects. The infrastructure is supporting engineering, not an additional project. Phase 2 (§F.10) is outside the authorized scope.
 
@@ -775,7 +775,7 @@ The idea: the abstract machine becomes the **engine**, and each Phase 2 project 
 
 ## G. Row-and-column architecture (approved baseline)
 
-**Status: approved for staged implementation** (ChatGPT, review of architecture revision 9; the Author's direction). It is the specification that every remaining executable, every job and the universal sorter (INFRA-03) must follow. **INFRA-03 is built and frozen** (fingerprint `e24a99c1…5dd7`, §G.2). **PROJECT-01 1.1.0 and PROJECT-02 1.0.0 are accepted and published.** PROJECT-02's publication commit is `6ce4845ca44002ee6d00d231d13ab3ce54bca9a6` (completion record §15). **PROJECT-03 1.0.0 is accepted and published.** Its publication commit is `7c20667b8b69d644f817a9ac45f4b2ea555969ed` (completion record §12). **PROJECT-04 version 1.0.0 is accepted and published.** Its publication commit is `47bdb9fd2160455141330e720f58debefccdc775` (completion record §10). **PROJECT-05 version 1.0.0 is accepted and published.** Its publication commit is `9ff243f9614d5affa33a11f7cde505b9ed144f02` (completion record §10). **PROJECT-06 version 1.0.0 is accepted and published.** Its publication commit is `1e9965d58d377218d33ccd6e437506be2f38d09d` (completion record §11). **PROJECT-07 version 1.0.0 is accepted and published.** Its publication commit is `5fc4ce7e67d99dd4fa45fe330d5939ef1a9cd02a` (completion record §9). **PROJECT-08 version 1.0.0 is accepted and published.** Its publication commit is `d48ddb3e790cca64badd071fc7af748dc8aae522` (completion record §9). **PROJECT-09 version 1.0.0 is accepted and published.** Its publication commit is `8971a7d33c1a05a1b6215637c89717300e45e4e7` (completion record §9). PROJECT-10 Stage 1, the scheduling core, is prepared for review and is not accepted. Portability of the PROJECT-02, PROJECT-03, PROJECT-04, PROJECT-05, PROJECT-06, PROJECT-07, PROJECT-08, and PROJECT-09 executables to other Windows computers has not been established.
+**Status: approved for staged implementation** (ChatGPT, review of architecture revision 9; the Author's direction). It is the specification that every remaining executable, every job and the universal sorter (INFRA-03) must follow. **INFRA-03 is built and frozen** (fingerprint `e24a99c1…5dd7`, §G.2). **PROJECT-01 1.1.0 and PROJECT-02 1.0.0 are accepted and published.** PROJECT-02's publication commit is `6ce4845ca44002ee6d00d231d13ab3ce54bca9a6` (completion record §15). **PROJECT-03 1.0.0 is accepted and published.** Its publication commit is `7c20667b8b69d644f817a9ac45f4b2ea555969ed` (completion record §12). **PROJECT-04 version 1.0.0 is accepted and published.** Its publication commit is `47bdb9fd2160455141330e720f58debefccdc775` (completion record §10). **PROJECT-05 version 1.0.0 is accepted and published.** Its publication commit is `9ff243f9614d5affa33a11f7cde505b9ed144f02` (completion record §10). **PROJECT-06 version 1.0.0 is accepted and published.** Its publication commit is `1e9965d58d377218d33ccd6e437506be2f38d09d` (completion record §11). **PROJECT-07 version 1.0.0 is accepted and published.** Its publication commit is `5fc4ce7e67d99dd4fa45fe330d5939ef1a9cd02a` (completion record §9). **PROJECT-08 version 1.0.0 is accepted and published.** Its publication commit is `d48ddb3e790cca64badd071fc7af748dc8aae522` (completion record §9). **PROJECT-09 version 1.0.0 is accepted and published.** Its publication commit is `8971a7d33c1a05a1b6215637c89717300e45e4e7` (completion record §9). PROJECT-10 Stage 1, the scheduling core, is accepted and committed as `d6c342b2a9528860dc15f06a482fbf8c1c3ad9a6`. Stage 2, the production machine, is prepared for review. It is not committed, not packaged as an executable, and not §F.8 acceptance. Portability of the PROJECT-02, PROJECT-03, PROJECT-04, PROJECT-05, PROJECT-06, PROJECT-07, PROJECT-08, and PROJECT-09 executables to other Windows computers has not been established.
 
 **Status markers:** **[A]** accepted and published · **[R]** implemented, accepted in review, not yet published · **[P]** planned, specified here only. **Verification states:** *specified* (in this section) · *implemented* (tests exist) · *verified* (tests pass and are independently reviewed).
 
@@ -938,7 +938,7 @@ Order is explicit: either a `LIST⟨T⟩` column, when order is part of the valu
 | PROJECT-07 | journeys, episode | `journey` | §G.5.7 | 01 (BUNDLED), 04 (DATA), 05 (DATA) | 08, 09 | 01, INFRA-01 | interface 0.2.0; artifact 1.0.0 **[A]** built from `4e40aaf` (manifest `13017c1c…2028`, trusted records index `f8444516…d122`, preserved seven-record index `3193b9a6…bf36`), published in `5fc4ce7` | core, CLI and executable verified on this Windows 11 AMD64 computer. Independent Linux regression of archive `376e153d`: eleven suites, 919 executions, 57 skip records including class-level skips, 0 failures | **[A]** accepted and published |
 | PROJECT-08 | outcomes, catalogue | `outcome`, `catalogue` | §G.5.8 | 05 (DATA), 07 (DATA) | 09 | INFRA-01 | interface 0.2.0; artifact 1.0.0 **[A]** built from `76d587a` (manifest `f1b8cc29…6ce7`, trusted records index `d59eb16a…a9b7`, preserved seven-record index `abbd1441…9141`), published in `d48ddb3` | core, CLI and executable verified on this Windows 11 AMD64 computer. Independent Linux regression of archive `9a46eda4`: twelve suites, 990 executions, 63 skip records including class-level skips, 0 failures | **[A]** accepted and published |
 | PROJECT-09 | correspondences, losses | `project`, `correspond`, `losses` | §G.5.9 | 01 (BUNDLED), 01–08 (DATA) | 10 | 01, INFRA-01 | interface 0.2.0; artifact 1.0.0 **[A]** built from `932d5fa` (manifest `17d95364…fbee`, trusted records index `d87f2836…e503`, preserved seven-record index `1e3f8c9f…293b`), published in `8971a7d` | core, CLI and executable verified on this Windows 11 AMD64 computer. Independent Linux regression of archive `7f543f65`: thirteen suites, 1,059 executions, 69 skip records including class-level skips, 0 failures | **[A]** accepted and published |
-| PROJECT-10 | coordination; machine report | `machine` | §G.5.10 | 01–09 (subprocess) | — | INFRA-01, INFRA-02, INFRA-03 | 1.0.0 [P]; Stage 1 scheduling core prepared for review | scheduling core tested on this computer; not an end-to-end machine run | [P] Stage 1 prepared for review; not accepted |
+| PROJECT-10 | coordination; machine report | `machine` | §G.5.10 | 01–09 (subprocess) | — | INFRA-01, INFRA-02, INFRA-03 | 1.0.0 [P]; Stage 1 accepted; Stage 2 prepared for review | fixture M published P01–P08, the skeleton, the catalogue, correspond and project; losses is not-run | [P] Stage 2 prepared for review; not §F.8 acceptance |
 
 ---
 
@@ -2055,7 +2055,7 @@ The status is decided **in this order**: no terminal_end → `absent`; t_s ≠ t
 
 **G. Integration:** from 01, 03, 05, 06, 07 (I-12 … I-15); → 10.
 
-#### G.5.10 PROJECT-10 — Integration (Stage 1 scheduling core prepared for review; not accepted)
+#### G.5.10 PROJECT-10 — Integration (Stage 1 accepted; Stage 2 prepared for review, not §F.8 acceptance)
 
 **Command `machine`**
 
@@ -5863,3 +5863,141 @@ Statement 32 is strictly an exploratory research idea. It:
 - Does **not** impose artificial constraints forcing pieces to have prime column counts.
 - Does **not** claim a mathematical proof of the Riemann hypothesis or a demonstrated connection between the zeta function and music.
 - Leaves the current engineering focus entirely on completing and validating the remaining jobs of the Visual Music Machine.
+
+
+---
+
+# Research appendix — Music, Gravity and Number Theory: Three-Row Architecture, Theoretical Investigation 01
+
+**Date:** 2026-12-03  
+**Review record:** Author, ChatGPT, Claude and Grok; mathematical phase accepted with corrections in the recorded dialogue. Physical verification pending.  
+**Authority:** Supplemental research only. This appendix does not amend the active specification, Section G, the original Author statements, accepted components, interfaces, tests, release records, frozen infrastructure, project roadmap, or authorization gates. It neither reopens the stopped Music Project nor authorizes changes to either repository. No new implementation, commit, push, or physical experiment is authorized by this text.
+
+**Labels:** [E] established mathematics or physics; [P] proposed interpretation or conditional model; [H] unverified empirical hypothesis.
+
+## 1. Origin and relationship to the existing machine
+
+The Author's four stages remain: (A) independently fit uniform columns over all selected material in Rows 2 and 3 (points A and B); (B) merge into uniform columns fitting both; (C) transfer the merged structure into constant-size Row 1, the target; (D) represent the result by linear and curved mappings in the two-dimensional graph. The musical target includes the terminal low-to-high crescendo. Row size and column width must not be conflated, nor must a graph transformation silently change source timing or fitting semantics.
+
+The Author proposed that a falling rock and rain in air illustrate a direct spatial path; water held on a windshield illustrates Rows 2 and 3; pooling, coalescence and smoothing illustrate intermediate transformations; and sliding, detachment and falling illustrate a nonlinear route back to Row 1. An initially irregular bump becoming smooth and the unified endpoint 1 motivated an exploratory connection to primes and the Riemann hypothesis (RH).
+
+The investigation distinguishes three layers: the original musical architecture; exact number theory of grids; and a conditional physical model. Their shared representational concepts do not imply identical operations or a shared dynamical law. In particular, the equal-span abstract grid example below is not a replacement for the general translated-lattice, rational-width or sound-fitting contracts in the active specification.
+
+## 2. Exact two-row grid arithmetic [E]
+
+For positive integer n, define $P(n)=\{k/n:0\le k\le n\}$, the boundaries of n uniform cells on the common interval [0,1]. For positive row counts a,b, write g=gcd(a,b), l=lcm(a,b), and u=a+b−g.
+
+- Common uniform refinement: P(l), the coarsest uniform grid containing both boundary sets.
+- Boundary union: P(a) ∪ P(b), with u cells (not generally uniform).
+- Common coarsening: P(g)=P(a) ∩ P(b), with g cells.
+- P(a) ⊆ P(b) exactly when a divides b. In this convention, more boundaries means finer.
+- Prime exponents give componentwise min for gcd, max for lcm and addition for multiplication. Since min(α,β)+max(α,β)=α+β, gl=ab.
+
+| a | b | g | u | l | ab |
+|---:|---:|---:|---:|---:|---:|
+| 3 | 4 | 1 | 6 | 12 | 12 |
+| 4 | 6 | 2 | 8 | 12 | 24 |
+| 2 | 15 | 1 | 16 | 30 | 30 |
+| 3 | 10 | 1 | 12 | 30 | 30 |
+
+The triple (l,u,g) recovers the unordered pair of row sizes as the roots of $z^2-(u+g)z+gl=0$. The pair (g,l) alone does not. The triple does not recover row order, origin, musical content, offsets or source observations. Per-prime unordered exponent pairs are equivalent to (g,l), not sufficient to recover the cross-prime assignments. If a,b differ at k≥1 primes, there are 2^(k−1) compatible unordered integer pairs; if k=0 there is one.
+
+For coprime rows g=1, the shared grid is P(1)={0,1}, with no internal shared boundary. The limiting density of coprime integer pairs is 1/ζ(2)=6/π². For two loops of a and b pulses on a common pulse, simultaneous phase advancement on ℤ/a × ℤ/b gives g orbits of length l, covering ab phase pairs. Coprimality yields one orbit. This is a separate polymeter interpretation, not a change to the four-stage pipeline. Neither row needs to be prime (e.g. 4 and 9). The integer 1 is a unit, not a prime.
+
+## 3. Two classical RH equivalences [E]
+
+### 3.1 Farey accumulation (Franel–Landau)
+
+Let F_N=⋃_{n=1}^N P(n). A reduced internal fraction k/n first occurs at denominator n precisely when gcd(k,n)=1. For n≥2 there are φ(n) such points; P(1) supplies both endpoints. Let Φ(N)=Σ_{n≤N}φ(n), list F_N in (0,1] as r_1,…,r_Φ, and let u_ν=ν/Φ(N), δ_ν=r_ν−u_ν. RH is equivalent to each of the following classical estimates, for every ε>0 as N→∞:
+
+- Σ δ_ν² = O(N^(−1+ε)).
+- Σ |δ_ν| = O(N^(1/2+ε)).
+
+### 3.2 Uniform accumulation (Chebyshev/von Koch)
+
+L(N)=lcm(1,…,N); F_N ⊆ P(L(N)), the coarsest uniform hull. Unique factorization gives L(N)=∏_{q≤N}q^⌊log_q N⌋, with q prime. For N≥2, L(N)/L(N−1)=q when N=q^k (k≥1), and 1 otherwise. Consequently log L(N)=Σ_{n≤N}Λ(n)=ψ(N), where Λ is the von Mangoldt function. RH is equivalent to ψ(x)=x+O(√x log²x) as x→∞. For Re(s)>1, −ζ′(s)/ζ(s)=Σ Λ(n)n^(−s), providing the classical Dirichlet-series context.
+
+These are known equivalences, not proofs of RH or novel theorems. They concern cumulative grids of every integer size through N, not arbitrary pairs of musical rows. F_N determines L(N); L(N) alone need not determine N (L(5)=L(6)=60). Finite examples verify arithmetic only, not the asymptotic conjecture.
+
+| N | Φ(N) | L(N) | Σ abs(δ) | Σδ² |
+|---:|---:|---:|---:|---:|
+| 1 | 1 | 1 | 0 | 0 |
+| 2 | 2 | 2 | 0 | 0 |
+| 3 | 4 | 6 | 1/6 | 1/72 |
+| 4 | 6 | 12 | 1/6 | 1/72 |
+| 5 | 10 | 60 | 11/30 | 49/1800 |
+| 6 | 12 | 60 | 4/15 | 1/60 |
+| 7 | 18 | 420 | 43/90 | 197/7560 |
+| 8 | 22 | 840 | 61/110 | 1339/55440 |
+
+## 4. Coordinate transformations and preservation of evidence [E]
+
+The transported discrepancy f(r_ν)−f(u_ν) is not the discrepancy f(r_ν)−u_ν against an unchanged uniform reference. For a bi-Lipschitz increasing map f fixing the endpoints, the transported absolute and squared discrepancy sums are comparable to the originals by constants independent of N (for fixed f). This does not imply the same result against the untransformed uniform reference. A nonlinear map can introduce order-Φ(N) discrepancy against that reference.
+
+For f(x)=x+c x(x−1), |c|≤1, the map is increasing and endpoint-preserving. Reflection r↔1−r, u↔1−u pairs opposite deviations. Since f(r)−f(u)=(r−u)[1+c(r+u−1)], paired absolute deviations sum to 2|r−u|. The transported absolute sum is therefore unchanged, even for f(x)=x², which is not bi-Lipschitz on the whole interval. This special identity does not automatically preserve the squared sum or apply to arbitrary monotone maps.
+
+Exact N=8 check for f(x)=x²:
+
+| Measurement | Absolute discrepancy sum |
+|---|---:|
+| Original | 61/110 |
+| Transformed points, unchanged reference | 20047/5040 ≈ 3.9776 |
+| Both points and reference transformed | 61/110 |
+
+Equalization r_ν↦u_ν removes deviations from output coordinates. Keeping δ_ν permits exact reconstruction r_ν=u_ν+δ_ν. A known Farey construction can also be regenerated from N (or its uniquely identifying count Φ(N)); arbitrary measured inputs cannot generally be regenerated this way. An invertible curve is not inherently information-losing; a changed measurement is not equivalent to discarded data. Constant row length and uniform widths are different constraints. Preserve original reference coordinates, map definitions, and provenance when they matter. These observations are analytical notes, not new mandatory machine fields or acceptance tests.
+
+## 5. Complementary operations [E/P]
+
+For positive scalar A,B and real p≠0 define M_p=(A^p+B^p)^(1/p), Q_p=((A^p+B^p)/2)^(1/p). For two inputs M_p M_−p=AB and Q_p Q_−p=AB: A^(−p)+B^(−p)=(A^p+B^p)/(AB)^p. Neither identity generalizes to the product of three or more inputs (e.g. 1,1,2 at p=1 gives M_1 M_−1=8/5). The unnormalized power sum is singular at p=0; Q_0=√(AB). For p>0, M_p+M_−p>A+B at finite p, approaching equality as p→∞. Limits are max/min. For finite p>0 the scalar pair M_p,M_−p recovers the unordered inputs: A^p,B^p are roots of t²−M_p^p t+(M_p M_−p)^p=0.
+
+Power sums are associative on appropriate scalar domains but not idempotent; binary normalized means are idempotent but generally not associative. For p>0 the zero input is a power-sum identity; negative powers require positive inputs or a stated continuous extension (zero absorbing, infinity identity in the extended domain). GCD and LCM are idempotent and cannot be isomorphic to non-idempotent addition. Transport by a bijection h gives the isomorphic operation h(h⁻¹(u)+h⁻¹(v)); exp/log is another example.
+
+For positive integers A,B, at each prime q write A_q=q^α, B_q=q^β. Define normalized soft-LCM=∏_q Q_p(A_q,B_q) and normalized soft-GCD=∏_q Q_−p(A_q,B_q), p≥0. Their product is AB, their p→∞ limits are lcm and gcd, and at p=0 both are √(AB). Irrelevant primes contribute 1. Unnormalized versions using M_p depend on the explicitly chosen finite prime set; adding absent primes changes individual values. The normalized pair is determined by (g,l) and does not recover cross-prime assignments. These constructions generally produce nonintegers, fail to supply a valid uniform column count, and cannot substitute for L(N) in the Chebyshev identity. Associativity of scalar power sums does not imply associativity of an integer prime-power construction without a closed domain. [P] Diagnostic only; no implementation requested.
+
+## 6. Physical layer [E/P]
+
+Gravity acts throughout. Ideal vertical fall in still air with quadratic drag and release from rest satisfies m dv/dt=mg−cv², v_t=√(mg/c), v=v_t tanh(gt/v_t), y=(v_t²/g)log cosh(gt/v_t). The path is straight under these assumptions; distance is approximately quadratic at first and linear near terminal speed. General detachment can have nonzero initial velocity. A straight spatial path is not a linear time-position graph.
+
+For a drop on an inclined surface at angle α to horizontal, downhill gravity is F_g=ρVg sin α. Approximate maximum static contact-line retention is F_r,max=kγw(cos θ_r−cos θ_a), with surface tension γ, transverse footprint width w, and advancing/receding angles θ_a,θ_r. This is a conditional retention approximation. Define Γ=F_g/F_r,max for a nonzero drop with nonzero retention. At zero volume Γ=0 is only a mathematical continuous extension of the ideal model. Γ≈1 marks marginal balance; Γ>1 exceeds maximum static retention, not necessarily the net force during sliding.
+
+Under geometrically similar three-dimensional drops, fixed contact angles, shape factor and material properties, F_g∝V and F_r,max∝V^(1/3). Thus Γ=(V/V_c)^(2/3)=x^(2/3), where V_c is the critical volume at the fixed conditions. Adding volumes gives x_M=x_A+x_B and equivalently Γ_M=(Γ_A^(3/2)+Γ_B^(3/2))^(2/3). This is one operation in two coordinate systems. The straight boundary Σx_i=1 and curved boundary ΣΓ_i^(3/2)=1 are equivalent; subcritical pairs may become supercritical after merging. For Γ_A=Γ_B=0.7, Γ_M≈1.1112. The ideal operation is associative and commutative, but the physical sequence is path-dependent because of retention, geometry, mass loss and intermediate release. Preserve the excess above 1 if modelling it; clipping destroys it.
+
+For constant-height, geometrically comparable puddles with V∝w² and the same retention assumptions, Γ∝V^(1/2), corresponding to p=2 rather than p=3/2 in force coordinates. No universal exponent is asserted. Around Bond number ρgR²/γ≈1, a fixed-shape approximation is especially limited.
+
+Smoothing changes surface shape and energy, not weight at fixed mass and uniform gravity. It may alter footprint, contact angles or shape factor and thereby increase or decrease retention. It is distinct from mass accumulation, volume-conserving coalescence, threshold crossing, sliding, edge detachment and falling. Coalescence coarsens a mass partition, whereas music refinement adds boundaries. Heat-flow smoothing is injective at finite positive time under the standard heat-equation model but its inverse is unstable; this is not proof that real drop dynamics are reversible. Surface equilibrium need not be flat. A hybrid model could distinguish pinned, sliding, pendant, falling and removed states with continuous mass, position, velocity and geometry variables. Re-pinning and evaporation can prevent release or subsequent falling. No dynamics of this kind are required by the current machine.
+
+## 7. Inflow and minimum release angle [E, conditional model]
+
+With a fixed shape law and constant retention parameters, small-drop critical volume scales as V_c∝(sin α)^(−3/2), and the ideal constant-height puddle threshold as (sin α)^(−2). With zero initial volume, constant inflow Q and no loss, T_r=V_c/Q. For a fixed inclined patch receiving vertical uniform rain, Q=I A cos α (I is rain depth per horizontal area per time; A is physical patch area). Hence:
+
+- Controlled angle-independent inflow: T_r∝(sin α)^(−3/2) for small drops.
+- Vertical rain, fixed glass patch: T_r∝(sin α)^(−3/2)/cos α.
+
+For the second formula, on 0<α<π/2, d log T_r/dα=−(3/2)cot α+tan α. The unique minimum is tan²α=3/2, α=arctan√(3/2)≈50.76848° from horizontal, since the model diverges at both endpoints. This is a mathematical consequence of ideal assumptions, not a verified optimum for actual windshields; it does not apply to constant syringe inflow. The large volumes predicted near horizontal may invalidate the small-drop regime. Every time-scaling statement must identify its inflow law.
+
+## 8. Six meanings of 1 [E/P]
+
+Normalized length, terminal coordinate, conserved normalized total, multiplicative unit, one-column common grid P(1), and physical force-balance threshold are different mathematical objects. The arithmetic unit is not a prime; a shared endpoint does not show a new physical law. The proposed shared interface consists of explicitly typed quantities and maps, not a claim that they are equal.
+
+## 9. Empirical hypotheses and deferred work [H/P]
+
+- H1 [H], sole next proposed experiment: compare release threshold for continuous growth and coalescence under the same controlled conditions. Future supervised benchtop study with a stable non-glass inclined surface, one fixed angle and liquid, controlled measured inflow, repeated observations and predeclared equivalence margin; compare at matched total volume. No physical trial has been performed. A difference exceeding uncertainty and the margin challenges path independence; a nonsignificant result alone does not establish equivalence.
+- H2 [H], deferred: critical-volume and release-time scaling with tilt and controlled inflow, distinguishing natural-rain projection.
+- H3 [P]: ideal 3/2 merger boundary follows from volume addition, similarity and path-independent retention. A re-expression of H1 data, not an independent physical law.
+- H4 [H], deferred: orientation of merging may change release volume through contact geometry. Not predicted by the volume-only model.
+- H5 [H/P], deferred: changing geometry may change fitted exponent toward 2 for puddles. The conditional scaling is mathematical; the empirical crossover is unverified.
+- H6 [H], deferred: post-merger relaxation can shift retention in either direction. Requires measurements of geometry and dynamics.
+
+A failed prediction challenges its own assumptions first. The theoretical framework is not validated by agreement among AI reviewers or by the existing machine regression suite. No experiment, physics implementation or research expansion is authorized here.
+
+## 10. Closure, provenance and engineering isolation
+
+The eight-round discussion between the Author, ChatGPT and Claude, followed by Grok's independent critique and the final replies, accepted the principal findings with corrections. Important corrections included the transported/unmapped discrepancy distinction, the Γ-coordinate caveat, the rainfall projection factor and minimum angle, the conditional nature of physical scaling, the loss of cross-prime row assignments, and the distinction between mathematical proof and empirical validation. The final review also retained the original hypotheses rather than rewriting them as established findings.
+
+References for established number-theory results: Franel and Landau (1924), Farey discrepancy equivalences; von Koch (1901), prime-number error estimates equivalent to RH; classical unique factorization and the von Mangoldt/Chebyshev identity. Physical context: Newtonian motion, surface tension and the Furmidge contact-angle-hysteresis retention approximation. This appendix is a consolidated record of the dialogue, not a claim of a fresh literature review or original theorem.
+
+**Final status: MATHEMATICAL PHASE CLOSED — ACCEPTED WITH CORRECTIONS IN THE CHATGPT, CLAUDE AND GROK REVIEW RECORD. PHYSICAL VERIFICATION PENDING.**
+
+No proof of RH, new gravitational law, physical connection between primes and gravity, or demonstrated dynamic unification of the three layers has been established. Known mathematics can establish valid links without novelty; an original mathematical contribution requires a genuinely new result. A physical connection to RH would require a rigorous derivation, not merely normalization to 1. Hilbert–Pólya is one possible research route, not the only one.
+
+Continue the existing Mathematical Machine engineering work only from its existing authorized checkpoint and under the existing review gates. Do not reopen the historical 24 jobs, replace any merger, force prime column counts, add projects, or alter accepted source, tests, artifacts or the original Music Project on the basis of this appendix. Any future change must be separately proposed, reviewed and explicitly authorized by the Author. The complete independent archive and regression review required by the active README remains applicable to any later repository adoption of this documentation draft.
