@@ -71,3 +71,13 @@ The command fits both rows in the one requested mode. Mode `given` is not a valu
 A source reference keeps its original document, table, and key. The same relationship is recorded once. A disagreement of origin or source run is reported. An input row with no source reference adds none.
 
 `P04.E1`, a provenance conflict, a refused document, and unsupported input each exit 2 and write an error document and a problems CSV. A float or a bool in a time field is an input error on that path.
+
+## 7. Stage 3 executable
+
+```text
+python project04_row1_boundaries/packaging/build_exe.py --label <label> --source <commit>
+```
+
+This loads PROJECT-01's accepted build tool unchanged and gives it PROJECT-04's names. The backup tool is loaded the same way. The executable is onedir. Its interface is 0.2.0 and its artifact version is 1.0.0. The build reads the selected commit's stored blobs. It does not write `dist/`. Permanent backups are not made by this stage. A records index produced from the staged release is proposed until review and is not trusted.
+
+The published README still says PROJECT-04 has not been started.

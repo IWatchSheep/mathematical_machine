@@ -55,3 +55,9 @@ The adapter fits both rows in the requested mode and accepts the supplied lattic
 Source references are copied onto the result rows that come from the input row. One shared original source is one relationship. Conflicting origin or source run is exit 2, with the problems CSV, and is not an internal error. Input errors and unsupported input also write that CSV.
 
 This stage does not push, package an executable, or start PROJECT-05. The published README is unchanged.
+
+## 7. Stage 3 packaging
+
+Stage 2 is local commit `f7bca5648c93c7929a30fc4e5258e964009ccf7d`, parent `1999262228f8e5b5d1d67933774df838a7b4763e`. It has not been pushed. `origin/main` remains `3212e1156e0534279210b105c6c0c4b949525624`.
+
+The packaging loads PROJECT-01's accepted build and backup tools as separate module objects and gives them PROJECT-04's names. The executable is onedir, interface 0.2.0, artifact 1.0.0. It is built from the commit that contains this packaging, using that commit's stored blobs, after the commit. The build does not write `dist/`. No permanent backup is made. A records index made from the staged release is proposed until review. It is not trusted. PROJECT-05 has not been started. The published README is unchanged.

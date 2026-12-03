@@ -27,3 +27,10 @@ project04_row1_boundaries/*.py text eol=lf
 project04_row1_boundaries/tests/*.py text eol=lf
 project04_row1_boundaries/container/*.py text eol=lf
 project04_row1_boundaries/container/*.json -text
+project04_row1_boundaries/packaging/*.py text eol=lf
+project04_row1_boundaries/evidence/v1.0.0/candidate/records/** -text
+project04_row1_boundaries/evidence/v1.0.0/candidate/records_index.json -text
+project04_row1_boundaries/evidence/v1.0.0/candidate/CANDIDATE.txt -text
+project04_row1_boundaries/evidence/v1.0.0/proposed/records/** -text
+project04_row1_boundaries/evidence/v1.0.0/proposed/records_index.json -text
+project04_row1_boundaries/evidence/v1.0.0/proposed/make_release_records.py text eol=lf
