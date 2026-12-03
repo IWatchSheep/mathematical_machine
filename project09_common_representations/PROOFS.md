@@ -135,6 +135,7 @@ values differ: the fixtures are already distinguished by their projections.
 These arguments do not identify a step with a column, a boundary union with
 Row 1, or a skeleton with the sounds, heights, states, or valence that were
 projected away. They do not turn a pair of unequal supplied counts into a
-bijection. A later stage can cite these chains and counts with SourceRef.
-This stage records the source table and the role. It does not open an
-upstream document.
+bijection. The production command cites these chains and counts with the SourceRef
+rows it was given. It checks the source document, the table, and the exact
+key. It does not open an upstream file, and it does not change the
+classification proved above.

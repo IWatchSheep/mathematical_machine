@@ -1,8 +1,10 @@
 # PROJECT-09 completion record
 
-**Status: STAGE 1 PREPARED FOR REVIEW.** The mathematical core implements
-`project`, `correspond`, and `losses`. It is not committed. There is no
-command, no container, and no executable. PROJECT-10 has not been started.
+**Status: STAGE 2 PREPARED FOR REVIEW.** The mathematical core is local commit
+`513ee23674194bc7170dba211edf85e7b458045e`. Its `core.py` is SHA-256
+`15475a8c08dc0762bb2720a03c82ddd6ad94a8755b6d0000ba6fdc5f4e78072d`. The three
+commands are `project`, `correspond`, and `losses`. There is no executable.
+This stage is not pushed. PROJECT-10 has not been started.
 
 ## 1. Scope of this stage
 
@@ -35,10 +37,12 @@ supplied disagreements.
 
 ## 2. What this stage does not do
 
-It does not recompute an episode, a census, a factorisation, or a fit. It
-does not open upstream documents. It records the source table and role that a
-later SourceRef check will cite. It does not implement a command or a
-container. PROJECT-01 through PROJECT-08 are not modified.
+The command does not recompute an episode, a census, a factorisation, or a
+fit. It does not replace a supplied count. It checks the source document,
+table, and exact key carried on each SourceRef, and it does not open the
+upstream file. A one-phase request is refused. The two phase counts are not
+forced to equal Row 1. PROJECT-01 through PROJECT-08 and the frozen sorter
+are not modified.
 
 ## 3. Checks named by the specification
 
@@ -49,9 +53,22 @@ container. PROJECT-01 through PROJECT-08 are not modified.
 | P09.V3 | genuine upstream counts for `n = 6` give five correspondences that hold; a changed count does not |
 | P09.V4 | M and its integer twin share the skeleton and differ in carried properties; E1 and E3 differ in valence |
 | P09.V5 | `PROOFS.md` §6, and the loss rows of both an equal pair and an unequal pair |
-| P09.E1 | an unknown reading, a different arithmetic `n`, a story-step composition other than the two phase counts, and a missing correspondence row |
+| P09.E1 | an unknown reading, a different arithmetic chain, a story-step request that does not contain phase A and phase B, a missing correspondence row, an inexact SourceRef, and the named sorter rejections |
 
-## 4. Review
+## 4. Command
 
-This record is the Stage 1 review checkpoint. A commit, Stage 2, and
-PROJECT-10 wait for a separate authorization.
+`python -m project09_common_representations.cli <project|correspond|losses> --input <file> --output <file>`
+
+The container is `project09.io` 0.2.0. Story-steps counts the phase A rows
+and the phase B rows. Correspond stores the supplied counts, including a
+disagreement. Losses uses the accepted classification. The loss journey is
+the episode's journey, on that episode's source document. `w1` and offsets
+cite one lattice. A witness carries both skeleton chains. Identical source
+relationships are kept once. A conflicting origin or source run is refused.
+A refusal writes the error document and a problems CSV.
+
+## 5. Review
+
+Stage 1 is the local commit above. This record is the Stage 2 review
+checkpoint. A push, executable packaging, and PROJECT-10 wait for a separate
+authorization.

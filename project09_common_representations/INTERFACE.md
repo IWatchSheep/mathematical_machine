@@ -1,8 +1,15 @@
 # PROJECT-09 interface
 
-Stage 1 mathematical core, version 0.1.0. There is no command, no container,
-and no executable. The three operations are `project`, `correspond`, and
-`losses`. PROJECT-10 has not been started.
+Stage 2 commands, version 0.2.0. The accepted core is commit
+`513ee23674194bc7170dba211edf85e7b458045e`.
+
+```
+python -m project09_common_representations.cli project --input <file> --output <file>
+python -m project09_common_representations.cli correspond --input <file> --output <file>
+python -m project09_common_representations.cli losses --input <file> --output <file>
+```
+
+There is no executable. PROJECT-10 has not been started.
 
 ## project
 
@@ -67,8 +74,23 @@ The operation refuses:
 
 The supplied chain and the supplied counts are left unchanged.
 
-## Later SourceRef
+## SourceRef
 
-Each projection records its source table, its role, and the source id it was
-given. Each correspondence records the upstream table of each count. This
-stage does not open an upstream document and does not check a document hash.
+Each cited row carries a source document, a source table, and a source key.
+The key has exactly the upstream columns, and its values name that row.
+The episode, its skeleton chain, and its phase rows share one source
+document. The journey in a loss request is the journey named by that episode,
+and the two rows share that document. A boundary union and its chain share
+one source document. The arithmetic rows share one source document. `w1` and
+offsets cite one lattice, the same document and the same lattice key, in
+both `project` and `losses`. A witness carries the skeleton chain of each
+fixture it compares. The same relationship is copied once. A conflicting
+origin or source run is refused. The command does not open the upstream file.
+
+## Problems
+
+A refusal is an error document plus a problems CSV. P09.E1 names a bad
+reading, a different arithmetic chain, a story-step request without both
+phases, a missing correspondence row, an inexact source identity, and the
+sorter rejections for a missing citation or a repeated request key. Other
+sorter sentences keep their own names. The frozen sorter is not modified.
