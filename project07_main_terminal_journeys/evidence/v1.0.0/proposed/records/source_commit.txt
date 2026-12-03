@@ -1,0 +1,21 @@
+source_commit: 4e40aaf4a71bd04617e6c9d91e39236156441d4b
+parent_commit: 0fd9494c189d9c581c1dac4ea9a0037f765667b4
+stage 2 accepted archive: 80d95084c938444c1769508f35f567c6738475c26a515d46938c98695a48d2b3
+built with --source 4e40aaf4a71bd04617e6c9d91e39236156441d4b
+source fingerprint: 2997017fd268e5b2bd549b3adcdf09f483e8c339379a76f3b6a5debf58b750cf (103 files)
+not pushed
+candidate only; this records index is not trusted configuration
+not copied to dist; no permanent backup
+commit_tree: 8f7ab247e5a441b877e6e0765f119b4f06637eba
+commit_subject: Add PROJECT-07 stage 3 packaging so the executable can be built from committed source.
+entry_sha256: b57eab74bf2ad4ccdcc68e910760a7fdb0b9f2aedd4e3988add685abc17bac31
+artifact_manifest_sha256: 13017c1cd993a21dc5b0211f027fa0f66def6c0da78c7924b3cd57a3e9f82028
+exe_sha256: 57f22adb19ca75615a1d17f2a1acbb470b322c20ef52da73d01987a6b02df6be
+candidate_seven_record_index_sha256: 3193b9a697cf109c1f273d3dff6d592a4982b28ee36be828edb6030bc22fbf36 (preserved separately, not replaced)
+records_index: proposed, not trusted
+copied_to_dist: no
+published: no (local commits; pushing needs the Author's separate authorization)
+permanent_backups: not made (not authorized at this checkpoint)
+full_acceptance: not declared
+executable_rebuilt: no
+personal_information: removed from the text evidence before this index was written

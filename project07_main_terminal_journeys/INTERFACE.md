@@ -3,11 +3,11 @@
 **Artifact:** `project07_main_terminal_journeys`. Stage 1 core, version 0.1.0.
 Stage 2 container `project07.io`, version 0.2.0.
 
-**Current status:** Stage 1 is local commit
-`87dc56e0a15cfdcea8c18665208652b360cf2232` and is not pushed. Stage 2, the
-`journey` command, is prepared for review and is not committed. The published
-specification still records PROJECT-07 as not started. This file does not
-change that specification. There is no executable.
+**Current status:** version 1.0.0 is technically accepted. Publication is
+pending (completion record §8). The publication set is staged and is not
+committed. `core.py` is still SHA-256
+`71ba9968f25cd06393fd7ecc6d21d758e7eb822bc87bdacaec2d99a9c46cf392`. The
+executable was not rebuilt. PROJECT-08 has not been started.
 
 ## Command
 
@@ -118,3 +118,11 @@ stores those cuts as the increasing tuple `(8, 20)`.
 Outcomes, valence, and the catalogue are not implemented. Source references
 belong to a later container. PROJECT-01 through PROJECT-06 are used and not
 modified.
+
+## 8. Technical acceptance, publication pending
+
+Completion record §8 records full technical approval of version 1.0.0.
+Publication of this record and the release evidence is pending the Author's
+authorization. The publication set is staged and is not committed. The trusted
+index bytes and the indexed limitations were not changed. The executable was
+not rebuilt. PROJECT-08 has not been started.

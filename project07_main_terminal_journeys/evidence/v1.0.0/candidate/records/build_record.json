@@ -1,0 +1,575 @@
+{
+ "artifact": {
+  "bytes": 21989900,
+  "exe_sha256": "57f22adb19ca75615a1d17f2a1acbb470b322c20ef52da73d01987a6b02df6be",
+  "files": 22,
+  "manifest_sha256": "13017c1cd993a21dc5b0211f027fa0f66def6c0da78c7924b3cd57a3e9f82028",
+  "release_folder": "build/stage/p07-rev-4e40aaf/release/project07/v1.0.0"
+ },
+ "artifact_version": "1.0.0",
+ "build_env_packages": {
+  "altgraph": "0.17.5",
+  "packaging": "26.4",
+  "pefile": "2024.8.26",
+  "pyinstaller": "6.22.3",
+  "pyinstaller-hooks-contrib": "2026.10",
+  "pywin32-ctypes": "0.2.3",
+  "setuptools": "84.2.1"
+ },
+ "build_python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+ "build_seconds": 7.5,
+ "command": "<repo>\\build\\env-pyinstaller\\Scripts\\python.exe -m PyInstaller --noconfirm --clean --onedir --console --name project07_v1.0.0 --distpath <repo>\\build\\stage\\p07-rev-4e40aaf\\pyinstaller-dist --workpath <repo>\\build\\stage\\p07-rev-4e40aaf\\work --specpath <repo>\\build\\stage\\p07-rev-4e40aaf --paths <repo>\\build\\stage\\p07-rev-4e40aaf\\src --add-data <repo>\\build\\stage\\p07-rev-4e40aaf\\src\\project07_main_terminal_journeys\\container\\project07_rules.json;project07_main_terminal_journeys/container --add-data <repo>\\build\\stage\\p07-rev-4e40aaf\\src\\project07_main_terminal_journeys\\container\\project07_reference.json;project07_main_terminal_journeys/container <repo>\\build\\stage\\p07-rev-4e40aaf\\src\\p07_exe_entry.py",
+ "component": "P07",
+ "container": {
+  "reference_sha256": "c778b5cf345e6307e920dbebdf2229347355d19e53ad4b034f31fac13758a207",
+  "rules_sha256": "5fff3f6cf896bffe75235f3b9baa35d96b19fe7e990966415aeebae68747df7b"
+ },
+ "entry_sha256": "b57eab74bf2ad4ccdcc68e910760a7fdb0b9f2aedd4e3988add685abc17bac31",
+ "interface_version": "0.2.0",
+ "label": "p07-rev-4e40aaf",
+ "mode": "onedir",
+ "p01_files_equal_accepted_commit": {
+  "commit": "d0cb00cf7a6aabc2203356dfab418de02f16ecea",
+  "differing": [],
+  "files": 7
+ },
+ "p02_container": {
+  "reference_sha256": "e3a28d38e742f86ad4899c74763f13a1cdd26348e8152b802c80b083d087ed20",
+  "rules_sha256": "80aaea1790c83e2e830a5f3533770a6f03085728fbb7d2003828c572e7c535ca"
+ },
+ "p02_core_files": {
+  "project02_uniform_fitting/__init__.py": "2a3d6bfa5a9c2c6b92fd6c1e5b71fa781904f8888fa9047cdd93b4d42303bdb9",
+  "project02_uniform_fitting/core.py": "a190935af608b0c629fc532f1c3e1ee17ee2d6eb15702d556dee1f1835669490",
+  "project02_uniform_fitting/demo.py": "c6687ec4c7372f3be082f3a26e01bff5df8eaee5a3b1ceb42200b2d9b218df3b"
+ },
+ "p02_files_equal_accepted_commit": {
+  "commit": "6ce4845ca44002ee6d00d231d13ab3ce54bca9a6",
+  "differing": [],
+  "files": 10
+ },
+ "p03_container": {
+  "reference_sha256": "bc6713492dcb7fff598fe1c85b4bf8a58005b47dd02e9cd38c9d7c5584a8c59a",
+  "rules_sha256": "42bd301b6f189b69d78e557169b47c06d747c12bf252b742c26763bc4a9cf18d"
+ },
+ "p03_core_files": {
+  "project03_subdivisions_cycles/__init__.py": "ca937d52902429ef6ee7460f79623bab8569213ae62bad000883ef9e4de98186",
+  "project03_subdivisions_cycles/core.py": "2aa598d0a50d98f7e2a2f6ef61b0ff37590472e842b4499fced850a2412ddc1e",
+  "project03_subdivisions_cycles/demo.py": "011b8db6bf11f4df1e7d82126ff44b0992cc8a9a3934b420ae3ceead32233444"
+ },
+ "p03_files_equal_accepted_commit": {
+  "commit": "7c20667b8b69d644f817a9ac45f4b2ea555969ed",
+  "differing": [],
+  "files": 11
+ },
+ "p04_container": {
+  "reference_sha256": "a6b33f9a5a018f2f6315527efe28683feb83ad48bb862b816871e4757a86cd5f",
+  "rules_sha256": "31db4d91ae4b7eb40a94139b40265e700e30171c604cd2102df9b27a884207df"
+ },
+ "p04_core_files": {
+  "project04_row1_boundaries/__init__.py": "63b6f34060a4e047f872b75d03ca36cf6e2b5b80efd780d4439ae57c07164365",
+  "project04_row1_boundaries/core.py": "05738407ab86570d3d279baaa6e1c2b6ab37b46f5c0a9e576183b2d272180392",
+  "project04_row1_boundaries/demo.py": "fdcdc4b9c69ecc0d473a116538aa2213c74725ec35bd1879657d5947efa4c2ac"
+ },
+ "p04_files_equal_accepted_commit": {
+  "commit": "5a633a5786ae18c9514d70ed0fb219e7864545e4",
+  "differing": [],
+  "files": 12
+ },
+ "p05_container": {
+  "reference_sha256": "202e300ca914a37a5e9283f77d8706405473269ef9bc4c494a2d947ea6a04e68",
+  "rules_sha256": "01d6422a9cd0d7a6dbec1ae5fe60e408336e7c943aa8fceabf4b25313a257dbf"
+ },
+ "p05_core_files": {
+  "project05_trajectories/__init__.py": "fb0f62ad7271db044735d0ac4f7622161ce07f96647e3842c2ec4f04a8a3ecab",
+  "project05_trajectories/core.py": "e3b1006e9f8a1a6666992b64d1d59a605af4beffdf634f0e5e5ec451454bb2d7",
+  "project05_trajectories/demo.py": "8fae74e2c9b8fa7d1ea3770962629a5dd49f37d4633a314026b41900be855898"
+ },
+ "p05_files_equal_accepted_commit": {
+  "commit": "87cd127ef39a3f21c4e8fa7e083dd1001bc36f82",
+  "differing": [],
+  "files": 12
+ },
+ "p06_container": {
+  "reference_sha256": "81b9ac75b8943b08366bbf9f2dd881014311e885a559cdfe27f649b9915ccecf",
+  "rules_sha256": "28fbdd72b3138cc59dc0ae6c7041eafe6442bd2db4902d41070403e1dab8364f"
+ },
+ "p06_core_files": {
+  "project06_divisibility/__init__.py": "d37f3f2432210f744e2df489c87eb18ad22862318552242c4b92b401ea5b9e43",
+  "project06_divisibility/core.py": "aebf0d1d4e95f0ff8ad26303334bfef8c95e9acef16c967bd1ebf0d15e84fa2e",
+  "project06_divisibility/demo.py": "40ae171f226fd3522ad41b9843543618ae52e18aeb10fd1f884b4924e58fb209"
+ },
+ "p06_files_equal_accepted_commit": {
+  "commit": "acc5478161fa3a494b54a1309809abfa7901840e",
+  "differing": [],
+  "files": 12
+ },
+ "p07_core_files": {
+  "project07_main_terminal_journeys/__init__.py": "1dbef55395f2f7ac7b89bc8470cc2335c2ffb3c556a8923e18a569037136068e",
+  "project07_main_terminal_journeys/core.py": "71ba9968f25cd06393fd7ecc6d21d758e7eb822bc87bdacaec2d99a9c46cf392",
+  "project07_main_terminal_journeys/demo.py": "e16e942331a6286ce351cd3074f83ecf494eba3774671b38a7b4bb44cfa0ccee"
+ },
+ "platform": "Windows-11-10.0.26300-SP0",
+ "pyinstaller": "6.22.3",
+ "pyinstaller_exit": 0,
+ "recipe_files": [
+  {
+   "path": "project07_main_terminal_journeys/packaging/build_exe.py",
+   "sha256_at_source": "4caf50549d6e88aae56eb4522321d66e22d5c953ba54fe36b53883f03a75f6c0",
+   "sha256_running": "4caf50549d6e88aae56eb4522321d66e22d5c953ba54fe36b53883f03a75f6c0"
+  },
+  {
+   "path": "project06_divisibility/packaging/build_exe.py",
+   "sha256_at_source": "592737da091b70c0b7de5eea07acc8f31dc51a42d03924a74212fe6e4ed512a0",
+   "sha256_running": "592737da091b70c0b7de5eea07acc8f31dc51a42d03924a74212fe6e4ed512a0"
+  },
+  {
+   "path": "project05_trajectories/packaging/build_exe.py",
+   "sha256_at_source": "cd84afb0496d65285bc07eb0a0e8e6a04cd9870055578d29e6a89eb62285b5c2",
+   "sha256_running": "cd84afb0496d65285bc07eb0a0e8e6a04cd9870055578d29e6a89eb62285b5c2"
+  },
+  {
+   "path": "project04_row1_boundaries/packaging/build_exe.py",
+   "sha256_at_source": "6e2a31da58071613249f79a5c6f056a5c82959de296921cf00d63d265d431f5e",
+   "sha256_running": "6e2a31da58071613249f79a5c6f056a5c82959de296921cf00d63d265d431f5e"
+  },
+  {
+   "path": "project03_subdivisions_cycles/packaging/build_exe.py",
+   "sha256_at_source": "033a83f307f7a0908b9b62072183397add4fc8ed87ff871d99d04ef18a2e95df",
+   "sha256_running": "033a83f307f7a0908b9b62072183397add4fc8ed87ff871d99d04ef18a2e95df"
+  },
+  {
+   "path": "project02_uniform_fitting/packaging/build_exe.py",
+   "sha256_at_source": "8381012c5d85c156cde540690325c044a50accbd2abecd9aa98be0f6d51c8776",
+   "sha256_running": "8381012c5d85c156cde540690325c044a50accbd2abecd9aa98be0f6d51c8776"
+  },
+  {
+   "path": "project01_ordered_units/packaging/build_exe.py",
+   "sha256_at_source": "d646089dd38c0d11e5eedd1334a396f8b5577fd143a3ab5e20698c6a71a46764",
+   "sha256_running": "d646089dd38c0d11e5eedd1334a396f8b5577fd143a3ab5e20698c6a71a46764"
+  },
+  {
+   "path": "project01_ordered_units/packaging/requirements-build.txt",
+   "sha256_at_source": "9f068d6b47bb951f412cc9c4a05280f2346492129a9e1c4d9efa3769a1da3b38",
+   "sha256_running": "9f068d6b47bb951f412cc9c4a05280f2346492129a9e1c4d9efa3769a1da3b38"
+  }
+ ],
+ "reused_procedure": "project01_ordered_units/packaging/build_exe.py (accepted, unmodified)",
+ "sorter_fingerprint": "e24a99c17a65e58476238869ec17d2314a2377044de21f616882cb5c40a15dd7",
+ "source": "4e40aaf4a71bd04617e6c9d91e39236156441d4b",
+ "source_files": [
+  {
+   "path": "machine_exchange/__init__.py",
+   "sha256": "a4ed99da480eff32b9f39a99e5496d0c68750187cdf2066f1f55693adfc9cb7b"
+  },
+  {
+   "path": "machine_exchange/codec.py",
+   "sha256": "1c31d35702b13632cb346fba0e812c057af40e45e8b9c894de9779677f510ed3"
+  },
+  {
+   "path": "machine_exchange/demo.py",
+   "sha256": "b655f5a0d7f5318ad41ff0b4ef4b86c6692a3753e0b5035e6061ddee7c90480a"
+  },
+  {
+   "path": "machine_exchange/document.py",
+   "sha256": "76737a639e892e2ef59d85f55a09748f025fe49b08d5b89d92972c59a56b5ab7"
+  },
+  {
+   "path": "machine_exchange/errors.py",
+   "sha256": "cd17b0ab34a39c5cb27015eb99d3086637b92bb82c0f395f9cdcdb85f903caa0"
+  },
+  {
+   "path": "machine_exchange/locate.py",
+   "sha256": "872fdece267296e5ca3d488fe0185fd5a0ef2af5e69315fafa56839bb425ef1e"
+  },
+  {
+   "path": "machine_exchange/schema.py",
+   "sha256": "47a3bdd35300df08e7d17a12bcfb32b9b0e4e7f3578da92446e15183ad039a13"
+  },
+  {
+   "path": "machine_runner/__init__.py",
+   "sha256": "9bd3e1cb48f96e00cb08438ddadc32eea774fa2bec5ef37cf316ba26fbe2091b"
+  },
+  {
+   "path": "machine_runner/demo.py",
+   "sha256": "dd4929bfc35c0b2e30007927d056e0101980107ef528d8e14936e2ad083e21c3"
+  },
+  {
+   "path": "machine_runner/errors.py",
+   "sha256": "7ad7d2bc6557faa36f4b30571a56e8aa32551d79a13aea2db68b36b4133e0862"
+  },
+  {
+   "path": "machine_runner/integrity.py",
+   "sha256": "f9df791c39cd2206631461773ee24e43c94eef87e731cf8b54bf7d65823affa2"
+  },
+  {
+   "path": "machine_runner/manifest.py",
+   "sha256": "32b8f0d044ef1ea5d21e209db4e617057c5c2235dfa60d218f371f419b51b1d5"
+  },
+  {
+   "path": "machine_runner/paths.py",
+   "sha256": "c95fcdfb227068664d64d34530c315e9d8e4dbfefaa9b7dba3109d958ec5b036"
+  },
+  {
+   "path": "machine_runner/rows.py",
+   "sha256": "32397c9ef50ba82ce257926b619b72e049cb926354745ca46e1917a0cd7a2e19"
+  },
+  {
+   "path": "machine_runner/runner.py",
+   "sha256": "b727a2b46c30a24a25e999245a8c12b16a7c17d16b0b00be37ec142a50ef65ff"
+  },
+  {
+   "path": "machine_sorter/__init__.py",
+   "sha256": "468b305c755e03189f1b3c235eccdde23168666bc1a82118381fbf2b19ee8749"
+  },
+  {
+   "path": "machine_sorter/bootstrap.py",
+   "sha256": "352312ee749c3f12688343992f0c60755a301dfa18d3e70fced6784cd2790dd0"
+  },
+  {
+   "path": "machine_sorter/checker.py",
+   "sha256": "fdb2cc04f7958dd3d7d4c8df3cb5ec538c6caf576bbce15f76a6c99f027328ab"
+  },
+  {
+   "path": "machine_sorter/generator.py",
+   "sha256": "3d8355cdf58c8b60e36d8214aabb7c366d3f32c5d158e79716e0c1d7503f98f0"
+  },
+  {
+   "path": "machine_sorter/meta.py",
+   "sha256": "eaab600ef263e0e91f5e23e5cfd043043349fbba7ce34ebdb9ee83cdf83723df"
+  },
+  {
+   "path": "machine_sorter/router.py",
+   "sha256": "067e3def5ec122d069d15f9f0e3a733dcbf9b312c8147970e82ed31589d69f2a"
+  },
+  {
+   "path": "machine_sorter/sorter.py",
+   "sha256": "ab0baecd90cd003d26abed97ea0302c47f6b0928b8988be842fe4e8d1218e044"
+  },
+  {
+   "path": "machine_sorter/store.py",
+   "sha256": "1b5ac25a979b5fa274e4fe95ce9968e87aed286989f26fed00b2d7ef7a1393b1"
+  },
+  {
+   "path": "machine_sorter/tagged.py",
+   "sha256": "3624f58659e25e917b4a8e469a2fc5a15edde9ac963efc91768c3fa79616d6d8"
+  },
+  {
+   "path": "machine_sorter/tagger.py",
+   "sha256": "d2412cbe214befa86b7f302d2f4dde1a80a587b0edac41d0944c065f34a66116"
+  },
+  {
+   "path": "machine_sorter/values.py",
+   "sha256": "0b78fc7f1d2f9ed622e4a30cc1ad45ad1371a6b72101e78ecae6d7494239e9f0"
+  },
+  {
+   "path": "p07_exe_entry.py",
+   "sha256": "b57eab74bf2ad4ccdcc68e910760a7fdb0b9f2aedd4e3988add685abc17bac31"
+  },
+  {
+   "path": "project01_ordered_units/__init__.py",
+   "sha256": "a6aa22374b8104b6002f31ca706ec968d8389bfa464d02040502dff3ef1d5aef"
+  },
+  {
+   "path": "project01_ordered_units/cli.py",
+   "sha256": "340f5d7a7f58c8606c5d8af555de4fe8f9dba5af22c02757ca054c64410d1e4e"
+  },
+  {
+   "path": "project01_ordered_units/container/project01_reference.json",
+   "sha256": "bbd46231421d5900c76b0fd8934c14fbdce507d943bc4f7d1385298902560d09"
+  },
+  {
+   "path": "project01_ordered_units/container/project01_rules.json",
+   "sha256": "cb315d04107c1c6de50ef9382748583b67941f785fb302c97f8b253c674a8534"
+  },
+  {
+   "path": "project01_ordered_units/core.py",
+   "sha256": "f58f86befc0fe9a6214f9bae311d798048c5b72be384846c1d5c644990ce9c85"
+  },
+  {
+   "path": "project01_ordered_units/demo.py",
+   "sha256": "dcea7844525180a165568a459f93986bee449e87a0069fe518124535b947edfe"
+  },
+  {
+   "path": "project01_ordered_units/reliability_check.py",
+   "sha256": "7069b32d9bc55b2499ce89c5f79c60ff31e30f1aff2d86c264606d76f0669680"
+  },
+  {
+   "path": "project02_uniform_fitting/__init__.py",
+   "sha256": "2a3d6bfa5a9c2c6b92fd6c1e5b71fa781904f8888fa9047cdd93b4d42303bdb9"
+  },
+  {
+   "path": "project02_uniform_fitting/cli.py",
+   "sha256": "50e6d8d7ae75d74bf5d46e36498e88a6764f62f61fddf0fcff9d51f5c5baa5af"
+  },
+  {
+   "path": "project02_uniform_fitting/container/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "project02_uniform_fitting/container/make_container.py",
+   "sha256": "60b7f72f09b224009cccd00c5927014125eb2f83b0a92f71ccecfc7b922e14bc"
+  },
+  {
+   "path": "project02_uniform_fitting/container/project02_reference.json",
+   "sha256": "e3a28d38e742f86ad4899c74763f13a1cdd26348e8152b802c80b083d087ed20"
+  },
+  {
+   "path": "project02_uniform_fitting/container/project02_rules.json",
+   "sha256": "80aaea1790c83e2e830a5f3533770a6f03085728fbb7d2003828c572e7c535ca"
+  },
+  {
+   "path": "project02_uniform_fitting/container/reference_source.py",
+   "sha256": "b8994f6815cc67672961ce5dfee016fa4c2a6df7b489476e881cd8244cc7984f"
+  },
+  {
+   "path": "project02_uniform_fitting/container/rules_source.py",
+   "sha256": "19ae10444c2056bed93305157e64136d06582ca75f3fa2ab5527d8902bfe6e55"
+  },
+  {
+   "path": "project02_uniform_fitting/core.py",
+   "sha256": "a190935af608b0c629fc532f1c3e1ee17ee2d6eb15702d556dee1f1835669490"
+  },
+  {
+   "path": "project02_uniform_fitting/demo.py",
+   "sha256": "c6687ec4c7372f3be082f3a26e01bff5df8eaee5a3b1ceb42200b2d9b218df3b"
+  },
+  {
+   "path": "project03_subdivisions_cycles/__init__.py",
+   "sha256": "ca937d52902429ef6ee7460f79623bab8569213ae62bad000883ef9e4de98186"
+  },
+  {
+   "path": "project03_subdivisions_cycles/adapter.py",
+   "sha256": "a6b059faa04ab710c8d0ebff007367332c5a829b025a48f53b90ba885b60682e"
+  },
+  {
+   "path": "project03_subdivisions_cycles/cli.py",
+   "sha256": "b59fde21d3b4d309573fce9c7408cad33ae65f0d7c04f608bef9830612fe3ef4"
+  },
+  {
+   "path": "project03_subdivisions_cycles/container/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "project03_subdivisions_cycles/container/make_container.py",
+   "sha256": "02298734c104ecdfb02f4fba27e5c20590fd1febd9068bfae0f59635b213c171"
+  },
+  {
+   "path": "project03_subdivisions_cycles/container/project03_reference.json",
+   "sha256": "bc6713492dcb7fff598fe1c85b4bf8a58005b47dd02e9cd38c9d7c5584a8c59a"
+  },
+  {
+   "path": "project03_subdivisions_cycles/container/project03_rules.json",
+   "sha256": "42bd301b6f189b69d78e557169b47c06d747c12bf252b742c26763bc4a9cf18d"
+  },
+  {
+   "path": "project03_subdivisions_cycles/container/reference_source.py",
+   "sha256": "97dd7d999a8a6cc7d9145c4e8cb2ad280b98334e9b22a82800b6a740708d88fc"
+  },
+  {
+   "path": "project03_subdivisions_cycles/container/rules_source.py",
+   "sha256": "d8d6df0e06b4c7760eb7754e96fa791026a1924c981f2e6805fddf8a5e2d3743"
+  },
+  {
+   "path": "project03_subdivisions_cycles/core.py",
+   "sha256": "2aa598d0a50d98f7e2a2f6ef61b0ff37590472e842b4499fced850a2412ddc1e"
+  },
+  {
+   "path": "project03_subdivisions_cycles/demo.py",
+   "sha256": "011b8db6bf11f4df1e7d82126ff44b0992cc8a9a3934b420ae3ceead32233444"
+  },
+  {
+   "path": "project04_row1_boundaries/__init__.py",
+   "sha256": "63b6f34060a4e047f872b75d03ca36cf6e2b5b80efd780d4439ae57c07164365"
+  },
+  {
+   "path": "project04_row1_boundaries/adapter.py",
+   "sha256": "c558b682ebd1fd1fd2e7f1a160d38c9566aba3432e3e017b4dcbd2519769f7e4"
+  },
+  {
+   "path": "project04_row1_boundaries/cli.py",
+   "sha256": "68f6c0da3aaf7059647fd90e722315be9d9830581c31d1d6829462d22680aea3"
+  },
+  {
+   "path": "project04_row1_boundaries/container/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "project04_row1_boundaries/container/make_container.py",
+   "sha256": "0f2951da9022776bcf566765d74319b38d1cda3e198edca0daf82acdc3050648"
+  },
+  {
+   "path": "project04_row1_boundaries/container/project04_reference.json",
+   "sha256": "a6b33f9a5a018f2f6315527efe28683feb83ad48bb862b816871e4757a86cd5f"
+  },
+  {
+   "path": "project04_row1_boundaries/container/project04_rules.json",
+   "sha256": "31db4d91ae4b7eb40a94139b40265e700e30171c604cd2102df9b27a884207df"
+  },
+  {
+   "path": "project04_row1_boundaries/container/reference_source.py",
+   "sha256": "6e14b999e3b7125985de3c67920e993e4d644f521dd298d5e08d5f36df5c3bfa"
+  },
+  {
+   "path": "project04_row1_boundaries/container/rules_source.py",
+   "sha256": "c5d1a4d36f2321070a3ee43bcf6479650281344da0939fc3c162f0f3b96a50c3"
+  },
+  {
+   "path": "project04_row1_boundaries/core.py",
+   "sha256": "05738407ab86570d3d279baaa6e1c2b6ab37b46f5c0a9e576183b2d272180392"
+  },
+  {
+   "path": "project04_row1_boundaries/demo.py",
+   "sha256": "fdcdc4b9c69ecc0d473a116538aa2213c74725ec35bd1879657d5947efa4c2ac"
+  },
+  {
+   "path": "project04_row1_boundaries/run_regression.py",
+   "sha256": "b0ab9c8b5bbda38d9bab13d86fe04d7f481a25593d34aa896d68e543f8c0b1fa"
+  },
+  {
+   "path": "project05_trajectories/__init__.py",
+   "sha256": "fb0f62ad7271db044735d0ac4f7622161ce07f96647e3842c2ec4f04a8a3ecab"
+  },
+  {
+   "path": "project05_trajectories/adapter.py",
+   "sha256": "201f89395df53b367dbf5fda996d0d8a818430051127ff40d9a25a28a73e5896"
+  },
+  {
+   "path": "project05_trajectories/cli.py",
+   "sha256": "df6300ee8bd94d8f3e60518cdd218a1dada78ceed21eb70f18d67425445baa07"
+  },
+  {
+   "path": "project05_trajectories/container/__init__.py",
+   "sha256": "c017120f26995ddb4ad1f1b09cc0db253e534017fecfe30074c4fe852e794db8"
+  },
+  {
+   "path": "project05_trajectories/container/make_container.py",
+   "sha256": "a77c6b71d8264d909af7f8361dcecff924e61fd811aba9b25c51b7ff3d60d0c1"
+  },
+  {
+   "path": "project05_trajectories/container/project05_reference.json",
+   "sha256": "202e300ca914a37a5e9283f77d8706405473269ef9bc4c494a2d947ea6a04e68"
+  },
+  {
+   "path": "project05_trajectories/container/project05_rules.json",
+   "sha256": "01d6422a9cd0d7a6dbec1ae5fe60e408336e7c943aa8fceabf4b25313a257dbf"
+  },
+  {
+   "path": "project05_trajectories/container/reference_source.py",
+   "sha256": "b0ade69ba8bc4d7298541111b56fe322f9489ee335e25052554e0640ded862b9"
+  },
+  {
+   "path": "project05_trajectories/container/rules_source.py",
+   "sha256": "2d67f7d14a534e5bc2830abb7e823bcdd49e8049a45c08140a2fb6161e9f76b6"
+  },
+  {
+   "path": "project05_trajectories/core.py",
+   "sha256": "e3b1006e9f8a1a6666992b64d1d59a605af4beffdf634f0e5e5ec451454bb2d7"
+  },
+  {
+   "path": "project05_trajectories/demo.py",
+   "sha256": "8fae74e2c9b8fa7d1ea3770962629a5dd49f37d4633a314026b41900be855898"
+  },
+  {
+   "path": "project05_trajectories/run_regression.py",
+   "sha256": "73d9995f516fdee2868c628b3c59e3e24f671dbdb9590bda6ce0952a951f0fe2"
+  },
+  {
+   "path": "project06_divisibility/__init__.py",
+   "sha256": "d37f3f2432210f744e2df489c87eb18ad22862318552242c4b92b401ea5b9e43"
+  },
+  {
+   "path": "project06_divisibility/adapter.py",
+   "sha256": "ecf6ae0bde2bbaaaf3ee70d81b548e850dd2cb958ecd6a0761e7c13d846d7310"
+  },
+  {
+   "path": "project06_divisibility/cli.py",
+   "sha256": "16d059241f9e777a5e766f80486b0def740f25f77741f089b0bb77d575030808"
+  },
+  {
+   "path": "project06_divisibility/container/__init__.py",
+   "sha256": "b4c642bb39524dab22f0dc64faadb5b0dd10166eb1c40089f3b3ef31dc09ba1c"
+  },
+  {
+   "path": "project06_divisibility/container/make_container.py",
+   "sha256": "a675c0f617d399d6fe08e7c4e93d7b1ffd878c5a4bbb0ea186ca56f754e7d4e5"
+  },
+  {
+   "path": "project06_divisibility/container/project06_reference.json",
+   "sha256": "81b9ac75b8943b08366bbf9f2dd881014311e885a559cdfe27f649b9915ccecf"
+  },
+  {
+   "path": "project06_divisibility/container/project06_rules.json",
+   "sha256": "28fbdd72b3138cc59dc0ae6c7041eafe6442bd2db4902d41070403e1dab8364f"
+  },
+  {
+   "path": "project06_divisibility/container/reference_source.py",
+   "sha256": "0b632212b0c33d0963b224e66c2102a447cc6e7bbaa69a590139af5e28eb8d1c"
+  },
+  {
+   "path": "project06_divisibility/container/rules_source.py",
+   "sha256": "f7dc803d9c5231ddb0ac7ea69eea146f4ff136ab811c307764159bce3dc94c74"
+  },
+  {
+   "path": "project06_divisibility/core.py",
+   "sha256": "aebf0d1d4e95f0ff8ad26303334bfef8c95e9acef16c967bd1ebf0d15e84fa2e"
+  },
+  {
+   "path": "project06_divisibility/demo.py",
+   "sha256": "40ae171f226fd3522ad41b9843543618ae52e18aeb10fd1f884b4924e58fb209"
+  },
+  {
+   "path": "project06_divisibility/run_regression.py",
+   "sha256": "25e010045920219b844b59c800824d48b345a3ed70e21a82b435d295846f4bfa"
+  },
+  {
+   "path": "project07_main_terminal_journeys/__init__.py",
+   "sha256": "1dbef55395f2f7ac7b89bc8470cc2335c2ffb3c556a8923e18a569037136068e"
+  },
+  {
+   "path": "project07_main_terminal_journeys/adapter.py",
+   "sha256": "5dc3616a673d47e34a0992757c8df919d434e39440b7c8d6c6eac31dd1262668"
+  },
+  {
+   "path": "project07_main_terminal_journeys/cli.py",
+   "sha256": "c2a7c1b74978b9bbb45739b2d2e67620fb6f56f6be27810dc6a86972f4af07e7"
+  },
+  {
+   "path": "project07_main_terminal_journeys/container/__init__.py",
+   "sha256": "164e3dff15c7b55ec3cf83daccb5eac6c11b619a0e926eb5ba3f1c334ac179de"
+  },
+  {
+   "path": "project07_main_terminal_journeys/container/make_container.py",
+   "sha256": "1e711a30df0eb67dbce283d1206b02c999ce66f891a8e91dc892740f1efc543e"
+  },
+  {
+   "path": "project07_main_terminal_journeys/container/project07_reference.json",
+   "sha256": "c778b5cf345e6307e920dbebdf2229347355d19e53ad4b034f31fac13758a207"
+  },
+  {
+   "path": "project07_main_terminal_journeys/container/project07_rules.json",
+   "sha256": "5fff3f6cf896bffe75235f3b9baa35d96b19fe7e990966415aeebae68747df7b"
+  },
+  {
+   "path": "project07_main_terminal_journeys/container/reference_source.py",
+   "sha256": "2a23bb57971fda0f79172f6eed58ecefc612f68b15710fbd8d45fff7424cea36"
+  },
+  {
+   "path": "project07_main_terminal_journeys/container/rules_source.py",
+   "sha256": "64e14e6bbcd637f3b50085b44c2450068ececa49b3fbffba2d44d32b84a2591a"
+  },
+  {
+   "path": "project07_main_terminal_journeys/core.py",
+   "sha256": "71ba9968f25cd06393fd7ecc6d21d758e7eb822bc87bdacaec2d99a9c46cf392"
+  },
+  {
+   "path": "project07_main_terminal_journeys/demo.py",
+   "sha256": "e16e942331a6286ce351cd3074f83ecf494eba3774671b38a7b4bb44cfa0ccee"
+  },
+  {
+   "path": "project07_main_terminal_journeys/run_regression.py",
+   "sha256": "e72d87633b89d0ce955bc929f806f18a0d4e2c51bd6645dcc2c8f70e2e443b15"
+  }
+ ],
+ "source_fingerprint": "2997017fd268e5b2bd549b3adcdf09f483e8c339379a76f3b6a5debf58b750cf",
+ "started": "2026-12-03T00:31:11-0800"
+}

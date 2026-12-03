@@ -1,0 +1,7 @@
+This folder is review evidence for the PROJECT-07 1.0.0 candidate executable.
+The records index is not trusted configuration.
+The executable remains at build/stage/p07-rev-4e40aaf/release/project07/v1.0.0/.
+It has not been copied to dist/ and no permanent backup has been made.
+manifest 13017c1cd993a21dc5b0211f027fa0f66def6c0da78c7924b3cd57a3e9f82028
+executable 57f22adb19ca75615a1d17f2a1acbb470b322c20ef52da73d01987a6b02df6be
+records index 3193b9a697cf109c1f273d3dff6d592a4982b28ee36be828edb6030bc22fbf36
