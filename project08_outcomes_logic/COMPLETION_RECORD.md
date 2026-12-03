@@ -1,9 +1,15 @@
 # PROJECT-08 completion record
 
-**Status (2026-12-03): FULL TECHNICAL APPROVAL. PROJECT-08 version 1.0.0 is
-technically accepted.** Publication of this record and the release evidence is
-pending the Author's authorization. §1 through §7 are unchanged. The executable
-was not rebuilt. PROJECT-09 has not been started.
+**Status (2026-12-03): PUBLISHED. PROJECT-08 version 1.0.0 is accepted and
+published for the verified Windows 11 AMD64 environment (§8, §9), commit
+`d48ddb3e790cca64badd071fc7af748dc8aae522`. The accepted executable must not
+be rebuilt. PROJECT-09 has not been started.**
+
+**Current status:** published in commit
+`d48ddb3e790cca64badd071fc7af748dc8aae522`. Local `main` and `origin/main` are
+both that commit. The executable was not rebuilt. `core.py` is unchanged:
+SHA-256 `7ec78e148ba5376374fc0260609d3f8a7b728ae56a038a233df9cc83a46c6a77`.
+PROJECT-09 has not been started.
 
 ## 1. Scope of this stage
 
@@ -305,3 +311,47 @@ this review archive, are not in that set. Root `main.py` and `%SystemDrive%/`
 stay untracked. Nothing is committed, pushed, or published until ChatGPT
 reviews this checkpoint and the Author authorizes it. PROJECT-09 has not been
 started. The executable was not rebuilt.
+
+## 9. Publication (Author authorized, 2026-12-03)
+
+This section records the publication that §8 said was still pending. §8 is
+unchanged. The historical sentences in §1 through §8, including the statements
+that publication was pending and that the local commits were not pushed,
+remain the record of those checkpoints.
+
+| Fact | Value |
+|---|---|
+| publication commit | `d48ddb3e790cca64badd071fc7af748dc8aae522` |
+| parent | `76d587a01340ebbf205c79be576cc0bb1e4f78af` |
+| files in that commit | 160, the reviewed set |
+| local `main` and `origin/main` | both that commit |
+
+The push also published three earlier local commits that were not yet on
+GitHub: `342567c8e8cc3735a269365879966ab62e46b723` (stage 1),
+`d1aca7a0e8ff25475c5bf2dccd46e9190367399b` (stage 2), and
+`76d587a01340ebbf205c79be576cc0bb1e4f78af` (stage 3 packaging). The published
+range is `aac93453424aef64c8cd1dad696f66c8f17c8704..d48ddb3e790cca64badd071fc7af748dc8aae522`.
+
+ChatGPT's publication review archive was
+`95cc780333f6dfae4080801909be2e2335a97e5428c4b2fc14c07e72f9a6c8f9`
+(37,367,917 bytes, 1,495 members, 1,493 indexed files). ChatGPT accepted the
+publication report. The committed blobs matched the approved 160-file manifest
+before the commit. `make_release_records.py` was already in the packaging
+commit and was correctly outside that 160-file set.
+
+**Independent Linux regression** of that archive: twelve suites, 990
+executions, 63 reported skip records including class-level skips, zero
+failures and errors. All twelve processes exited successfully. All 1,495
+extracted files remained byte-identical.
+
+ChatGPT then confirmed that the uploaded archive exactly matches that
+approved publication archive. The protected identities in §8 were unchanged.
+The executable was not rebuilt. Portability beyond this Windows 11 AMD64
+computer remains unverified. PROJECT-09 has not been started.
+
+After the push, `git status` listed only the untracked root `main.py` and
+`%SystemDrive%/`. No tracked file was modified. The records collections and
+both indexes were not touched.
+
+This documentation correction is not part of commit `d48ddb3`. It is not
+committed until ChatGPT reviews it and the Author authorizes the commit.

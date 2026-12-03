@@ -1,9 +1,13 @@
 # PROJECT-08 interface
 
 Stage 2 container `project08.io`, version 0.2.0. **Artifact version:** 1.0.0,
-technically accepted (completion record §8). Publication of this record and
-the release evidence is pending. The executable was not rebuilt. The trusted
-index bytes are unchanged. PROJECT-09 has not been started.
+accepted and published (completion record §8 and §9), commit
+`d48ddb3e790cca64badd071fc7af748dc8aae522`.
+
+**Current status:** published in commit
+`d48ddb3e790cca64badd071fc7af748dc8aae522`. Local `main` and `origin/main` are
+both that commit. The executable was not rebuilt. The trusted index bytes are
+unchanged. PROJECT-09 has not been started.
 
 ## outcome
 
@@ -116,7 +120,7 @@ commits are not pushed. PROJECT-09 has not been started.
 ## 8. Technical acceptance, publication pending
 
 Completion record §8 records full technical approval of version 1.0.0.
-Publication of this record and the release evidence is pending the Author's
-authorization. The trusted index bytes and the indexed limitations were not
-changed. Earlier sentences record the checkpoints at which publication was
-still pending. PROJECT-09 has not been started.
+Section 9 records publication in commit
+`d48ddb3e790cca64badd071fc7af748dc8aae522`. The trusted index bytes and the
+indexed limitations were not changed. Earlier sentences record the checkpoints
+at which publication was still pending. PROJECT-09 has not been started.
