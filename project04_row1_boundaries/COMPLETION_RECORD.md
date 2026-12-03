@@ -1,6 +1,8 @@
 # PROJECT-04 — Completion Record
 
-**Status: stage 1, the mathematical core, is implemented and awaiting review. It is not committed. Stage 2 has not been started. PROJECT-05 has not been started.**
+**Stage 1 record:** the mathematical core was implemented for review. The paragraphs below are that record.
+
+**Current status:** ChatGPT accepted stage 1, archive `7e9e2d8ddb5b86c61c3e6417bc7712e4cdfde4bdc58c43cf8cad4127bef60522`. The Author authorized a local commit only. That commit is `1999262228f8e5b5d1d67933774df838a7b4763e`, parent `3212e1156e0534279210b105c6c0c4b949525624`. `origin/main` is still `3212e1156e0534279210b105c6c0c4b949525624`. Stage 2, the container and command, is implemented for review and is not committed. PROJECT-05 has not been started. No executable has been built.
 
 The Author authorized this stage after ChatGPT accepted the PROJECT-03 publication-status documentation, archive `02887935e597fee9b57ddd6dc6baf6e6bc4e54dce6754a0be091aeefba781df4`. That documentation was then committed and pushed as `3212e1156e0534279210b105c6c0c4b949525624`, parent `7c20667b8b69d644f817a9ac45f4b2ea555969ed`. Local `main` and `origin/main` were both that documentation commit before this core was written.
 
@@ -38,3 +40,18 @@ The published README's active status is unchanged on purpose. A later documentat
 Stage 1 does not decide whether the supplied lattice is M1 or a refinement of M1. It refuses a value that is not a lattice, including a common cycle and a fitted result. The stage 2 adapter is the part that would check a merger result before calling `row1`.
 
 Native execution, an executable, and portability are not claims of this stage. PROJECT-05 has not been started.
+
+## 6. Stage 2
+
+The command is `row1`. The rule document and the architecture reference are independent transcriptions of README §G.5.4. `S.OP.CHECK` passes. The trusted digests, recorded in `cli.py`, are:
+
+- `project04_rules.json` SHA-256 `31db4d91ae4b7eb40a94139b40265e700e30171c604cd2102df9b27a884207df`
+- `project04_reference.json` SHA-256 `a6b33f9a5a018f2f6315527efe28683feb83ad48bb862b816871e4757a86cd5f`
+
+Readings where the section does not name a rule-language detail: the terminal row has an identifier; optional piece times stay optional; a lattice offset is a non-negative rational strictly less than the width; one phase-A row and one phase-B row are checked by the command; M1 or M4 is checked by the adapter; a copied group span that disagrees with the sounds is an input error; alignment indices are present only when the boundary is aligned.
+
+The adapter fits both rows in the requested mode and accepts the supplied lattice only when its width is `w/n` and its offset is the M1 offset modulo that width. `core.py` was not edited. Its SHA-256 remains `05738407ab86570d3d279baaa6e1c2b6ab37b46f5c0a9e576183b2d272180392`.
+
+Source references are copied onto the result rows that come from the input row. One shared original source is one relationship. Conflicting origin or source run is exit 2, with the problems CSV, and is not an internal error. Input errors and unsupported input also write that CSV.
+
+This stage does not push, package an executable, or start PROJECT-05. The published README is unchanged.

@@ -1,8 +1,10 @@
 # PROJECT-04 — Interface: Row 1 and boundary preservation
 
-**Interface version:** 1.0.0 (candidate). **Stage 1 of 3: the mathematical core only.** Stage 2 would add the production container and the command `row1`. Stage 3 would add the executable. Neither has been started.
+**Interface version:** 1.0.0 (candidate) for the core. The stage 2 container schema is `project04.io` 0.2.0. **Stage 1 of 3 was the mathematical core.** Stage 2 adds the production container and the command `row1`. Stage 3 would add the executable and has not been started.
 
-**Status:** implemented, not reviewed, not committed.
+**Stage 1 status, as reviewed:** implemented, then accepted and committed locally. That record is unchanged below.
+
+**Current status:** Stage 1 is local commit `1999262228f8e5b5d1d67933774df838a7b4763e`. It has not been pushed. Stage 2 is implemented for review and is not committed.
 
 **Source:** README §C (PROJECT-04), §F.3, §F.4 assumptions A1, A2, and A4, §F.5.2 M-C1 through M-C5, §F.5.3 N-4 and N-5, §G.1.3, §G.5.4, §G.7.3 S-1 and S-2, §G.8.
 
@@ -55,3 +57,17 @@ An omitted finish is the end of the last group of the unique phase-B row. Any ot
 ## 5. Not in this stage
 
 No command, container, executable, backup, or change to PROJECT-01, PROJECT-02, PROJECT-03, or the frozen infrastructure. The published README still says PROJECT-04 has not been started. This stage does not edit that sentence.
+
+## 6. Stage 2 command
+
+```text
+python -m project04_row1_boundaries.cli row1 --input <file> --output <file>
+```
+
+The container is approved at every start. The frozen sorter checks the request and the result. `core.row1` does the calculation. `core.py` is still SHA-256 `05738407ab86570d3d279baaa6e1c2b6ab37b46f5c0a9e576183b2d272180392`, from commit `1999262228f8e5b5d1d67933774df838a7b4763e`.
+
+The command fits both rows in the one requested mode. Mode `given` is not a value of that mode. The supplied lattice must be that mode's M1, or Λ(φ, w/n) for a positive integer n. A wider lattice, or a finer lattice with a different offset, is `P04.E1` and is not passed to the core. Copied group spans must equal the spans of the sounds.
+
+A source reference keeps its original document, table, and key. The same relationship is recorded once. A disagreement of origin or source run is reported. An input row with no source reference adds none.
+
+`P04.E1`, a provenance conflict, a refused document, and unsupported input each exit 2 and write an error document and a problems CSV. A float or a bool in a time field is an input error on that path.
