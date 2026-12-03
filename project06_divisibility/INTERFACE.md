@@ -1,8 +1,8 @@
 # PROJECT-06 interface — divisibility and counting identities
 
-**Interface version:** 0.2.0 for the `arithmetic` command. The stage 1 function contract below was reviewed as 0.1.0 and is unchanged.
+**Interface version:** 0.2.0 for the `arithmetic` command. **Artifact version:** 1.0.0, accepted and published (completion record §10 and §11), commit `1e9965d58d377218d33ccd6e437506be2f38d09d`. The stage 1 function contract below was reviewed as 0.1.0 and is unchanged.
 
-**Current status:** version 1.0.0 is technically accepted. Publication is pending (completion record §10). The publication set is staged and is not committed. `core.py` is still SHA-256 `aebf0d1d4e95f0ff8ad26303334bfef8c95e9acef16c967bd1ebf0d15e84fa2e`. The executable was not rebuilt. PROJECT-07 has not been started.
+**Current status:** published in commit `1e9965d58d377218d33ccd6e437506be2f38d09d`. Local `main` and `origin/main` are both that commit. `core.py` is still SHA-256 `aebf0d1d4e95f0ff8ad26303334bfef8c95e9acef16c967bd1ebf0d15e84fa2e`. The executable was not rebuilt. PROJECT-07 has not been started.
 
 **Source:** README §C PROJECT-06, §F.3 Stage E, §F.5.2 M-E1 through M-E4, §F.5.3 N-8, §G.5.6, §G.7.2 stage E, and the arguments those sections cite (03a B1–B3, 04a M11, 05 Bijections 3.1 and 4.1, 06 §5). The arguments are in `PROOFS.md`.
 
@@ -97,4 +97,4 @@ The expanded records index `c0ddfc37612f00fff4f8066ddf346dffee4ab6c09256a36fd07f
 
 ## 10. Technical acceptance, publication pending
 
-Completion record §10 records full technical approval of version 1.0.0. Publication of this record and the release evidence is pending the Author's authorization. The trusted index bytes and the indexed limitations were not changed. PROJECT-07 has not been started.
+Completion record §10 records full technical approval of version 1.0.0. Section 11 records publication in commit `1e9965d58d377218d33ccd6e437506be2f38d09d`. The trusted index bytes and the indexed limitations were not changed. Earlier sentences record the checkpoints at which publication was still pending. PROJECT-07 has not been started.

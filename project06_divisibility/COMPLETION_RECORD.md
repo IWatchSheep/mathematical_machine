@@ -1,6 +1,8 @@
 # PROJECT-06 — Completion Record
 
-**Status:** PROJECT-06 version 1.0.0 is technically accepted. Publication of this record and the release evidence is pending. The publication set is staged and is not committed. `origin/main` remains `87cd127ef39a3f21c4e8fa7e083dd1001bc36f82`. The executable was not rebuilt. `core.py` is unchanged: SHA-256 `aebf0d1d4e95f0ff8ad26303334bfef8c95e9acef16c967bd1ebf0d15e84fa2e`. PROJECT-07 has not been started.
+**Status (2026-12-02): PUBLISHED. PROJECT-06 version 1.0.0 is accepted and published for the verified Windows 11 AMD64 environment (§10, §11), commit `1e9965d58d377218d33ccd6e437506be2f38d09d`. The accepted executable must not be rebuilt. PROJECT-07 has not been started.**
+
+**Current status:** published in commit `1e9965d58d377218d33ccd6e437506be2f38d09d`. Local `main` and `origin/main` are both that commit. The executable was not rebuilt. `core.py` is unchanged: SHA-256 `aebf0d1d4e95f0ff8ad26303334bfef8c95e9acef16c967bd1ebf0d15e84fa2e`. PROJECT-07 has not been started.
 
 The Author authorized stage 1 after ChatGPT accepted the PROJECT-05 publication-status documentation, archive `500c5ac5bfa422b7bf12352cc877de94ccd6751f42f915665a53504aa42ce00a`, and authorized committing and pushing those three files. That documentation commit is `87cd127ef39a3f21c4e8fa7e083dd1001bc36f82`, parent `9ff243f9614d5affa33a11f7cde505b9ed144f02`. Stage 1 commit `2905be525d646634548c5822fc4599a6f734ff52` has that parent. `origin/main` remains the documentation commit.
 
@@ -160,3 +162,28 @@ The trusted records and the preserved candidate records were not altered for thi
 **Line endings.** The existing `.gitattributes` rules already mark both PROJECT-06 records collections, both records indexes, and `candidate/CANDIDATE.txt` as `-text`. No attribute rule was added or changed for this checkpoint. The check passed after staging: 135 files are staged and every staged blob matches its working-tree bytes. The candidate index is still `dfa6392f…7b26` and the trusted index is still `c0ddfc37…ef5a`.
 
 **Staged, not committed.** The publication set is the README status lines, this completion record, the interface status, and `evidence/v1.0.0/` except `proposed/make_release_records.py`, which is already in the packaging commit. The attribute rules are already in the packaging commit and are not part of this change. Review-only files, including the handoff, the scope manifest, and this review archive, are not in that set. Root `main.py` and `%SystemDrive%/` stay untracked. Nothing is committed, pushed, or published until ChatGPT reviews this checkpoint and the Author authorizes it. PROJECT-07 has not been started. The executable was not rebuilt.
+
+## 11. Publication (Author authorized, 2026-12-02)
+
+This section records the publication that §10 said was still pending. §10 is unchanged. The historical sentences in §1 through §10, including the statements that publication was pending and that the local commits were not pushed, remain the record of those checkpoints.
+
+| Fact | Value |
+|---|---|
+| publication commit | `1e9965d58d377218d33ccd6e437506be2f38d09d` |
+| parent | `fa94a5418017929da25592f48622049d5f672ebf` |
+| files in that commit | 135, the reviewed set |
+| local `main` and `origin/main` | both that commit |
+
+The push also published three earlier local commits that were not yet on GitHub: `2905be525d646634548c5822fc4599a6f734ff52` (stage 1), `db6560d9fb80fbbb6b8b715ee9652bb547a6eb5a` (stage 2), and `fa94a5418017929da25592f48622049d5f672ebf` (stage 3 packaging). The published range is `87cd127ef39a3f21c4e8fa7e083dd1001bc36f82..1e9965d58d377218d33ccd6e437506be2f38d09d`.
+
+ChatGPT's publication review archive was `0871b0d78587ce7499406fe8e43763afbf94002f1b9c36763710c18df5fabcb1` (21,395,447 bytes, 1144 members, 1142 indexed files). ChatGPT accepted the publication report. The committed blobs matched the approved 135-file manifest before the commit. `make_release_records.py` was already in the packaging commit and was correctly outside that 135-file set.
+
+**Independent Linux regression** of that archive: ten suites, 848 executions, 51 reported skip records including class-level skips, zero failures and errors. All ten processes exited successfully. All 1144 extracted files remained byte-identical.
+
+ChatGPT then approved the published repository snapshot at commit `1e9965d58d377218d33ccd6e437506be2f38d09d`. All 135 publication-file sizes, SHA-256 hashes, and Git blob identifiers matched. All 157 PROJECT-06 files were byte-identical to the accepted publication archive. The repository comparison was 925 byte-identical files, 215 line-ending-only differences, zero unexpected content changes, and zero unexpected published files.
+
+The protected identities in §10 were unchanged. The executable was not rebuilt. Portability beyond this Windows 11 AMD64 computer remains unverified. PROJECT-07 has not been started.
+
+After the push, `git status` listed only the untracked root `main.py` and `%SystemDrive%/`. No tracked file was modified. The records collections and both indexes were not touched.
+
+This documentation correction is not part of commit `1e9965d`. It is not committed until ChatGPT reviews it and the Author authorizes the commit.
