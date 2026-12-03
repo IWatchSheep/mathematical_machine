@@ -49,3 +49,10 @@ project06_divisibility/*.py text eol=lf
 project06_divisibility/tests/*.py text eol=lf
 project06_divisibility/container/*.py text eol=lf
 project06_divisibility/container/*.json -text
+project06_divisibility/packaging/*.py text eol=lf
+project06_divisibility/evidence/v1.0.0/candidate/records/** -text
+project06_divisibility/evidence/v1.0.0/candidate/records_index.json -text
+project06_divisibility/evidence/v1.0.0/candidate/CANDIDATE.txt -text
+project06_divisibility/evidence/v1.0.0/proposed/records/** -text
+project06_divisibility/evidence/v1.0.0/proposed/records_index.json -text
+project06_divisibility/evidence/v1.0.0/proposed/make_release_records.py text eol=lf
