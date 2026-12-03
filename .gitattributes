@@ -78,3 +78,5 @@ project08_outcomes_logic/evidence/v1.0.0/candidate/CANDIDATE.txt -text
 project08_outcomes_logic/evidence/v1.0.0/proposed/records/** -text
 project08_outcomes_logic/evidence/v1.0.0/proposed/records_index.json -text
 project08_outcomes_logic/evidence/v1.0.0/proposed/make_release_records.py text eol=lf
+project09_common_representations/*.py text eol=lf
+project09_common_representations/tests/*.py text eol=lf
