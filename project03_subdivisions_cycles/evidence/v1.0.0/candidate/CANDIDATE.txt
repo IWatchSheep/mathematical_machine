@@ -1,0 +1,7 @@
+This folder is review evidence for the PROJECT-03 1.0.0 candidate executable.
+The records index is not trusted configuration.
+The executable remains at build/stage/p03-rev-fb3c0f5/release/project03/v1.0.0/.
+It has not been copied to dist/ and no permanent backup has been made.
+manifest 12eaf1e40232ede3fde049d21cb0274d72a0c847526501666c455a9908cba370
+executable 797c57d10a5a3321912615a4e3dd4d20d903aaf4c26942a80f769a749ee3ce9c
+records index 90a5eaee7d0ca1f40351498fa0b001251e4dd71807a036f173e196162bdd9a8a

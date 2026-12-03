@@ -1,0 +1,8 @@
+fb3c0f5f7390c0636bb38df12268c6ec831336e0
+parent 17d4418d0f5fd9f94fb847b4003fa72e4425d102
+stage 2 accepted archive 3b8163f650a214214c2e8102fca469c2bb19f7ce52f3b971d816f7fcedf25a05
+built with --source fb3c0f5f7390c0636bb38df12268c6ec831336e0
+source fingerprint cffc4d8190983a67b15d2f383a24bd4a9d568269dedad5c8e74b58293002d4c2
+not pushed
+candidate only; this records index is not trusted configuration
+not copied to dist; no permanent backup

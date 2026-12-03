@@ -1,0 +1,307 @@
+{
+ "label": "p03-rev-fb3c0f5",
+ "mode": "onedir",
+ "component": "P03",
+ "interface_version": "0.2.0",
+ "artifact_version": "1.0.0",
+ "started": "2026-12-02T11:35:54-0800",
+ "recipe_files": [
+  {
+   "path": "project03_subdivisions_cycles/packaging/build_exe.py",
+   "sha256_at_source": "033a83f307f7a0908b9b62072183397add4fc8ed87ff871d99d04ef18a2e95df",
+   "sha256_running": "033a83f307f7a0908b9b62072183397add4fc8ed87ff871d99d04ef18a2e95df"
+  },
+  {
+   "path": "project02_uniform_fitting/packaging/build_exe.py",
+   "sha256_at_source": "8381012c5d85c156cde540690325c044a50accbd2abecd9aa98be0f6d51c8776",
+   "sha256_running": "8381012c5d85c156cde540690325c044a50accbd2abecd9aa98be0f6d51c8776"
+  },
+  {
+   "path": "project01_ordered_units/packaging/build_exe.py",
+   "sha256_at_source": "d646089dd38c0d11e5eedd1334a396f8b5577fd143a3ab5e20698c6a71a46764",
+   "sha256_running": "d646089dd38c0d11e5eedd1334a396f8b5577fd143a3ab5e20698c6a71a46764"
+  },
+  {
+   "path": "project01_ordered_units/packaging/requirements-build.txt",
+   "sha256_at_source": "9f068d6b47bb951f412cc9c4a05280f2346492129a9e1c4d9efa3769a1da3b38",
+   "sha256_running": "9f068d6b47bb951f412cc9c4a05280f2346492129a9e1c4d9efa3769a1da3b38"
+  }
+ ],
+ "reused_procedure": "project01_ordered_units/packaging/build_exe.py (accepted, unmodified)",
+ "source": "fb3c0f5f7390c0636bb38df12268c6ec831336e0",
+ "source_files": [
+  {
+   "path": "machine_exchange/__init__.py",
+   "sha256": "a4ed99da480eff32b9f39a99e5496d0c68750187cdf2066f1f55693adfc9cb7b"
+  },
+  {
+   "path": "machine_exchange/codec.py",
+   "sha256": "1c31d35702b13632cb346fba0e812c057af40e45e8b9c894de9779677f510ed3"
+  },
+  {
+   "path": "machine_exchange/demo.py",
+   "sha256": "b655f5a0d7f5318ad41ff0b4ef4b86c6692a3753e0b5035e6061ddee7c90480a"
+  },
+  {
+   "path": "machine_exchange/document.py",
+   "sha256": "76737a639e892e2ef59d85f55a09748f025fe49b08d5b89d92972c59a56b5ab7"
+  },
+  {
+   "path": "machine_exchange/errors.py",
+   "sha256": "cd17b0ab34a39c5cb27015eb99d3086637b92bb82c0f395f9cdcdb85f903caa0"
+  },
+  {
+   "path": "machine_exchange/locate.py",
+   "sha256": "872fdece267296e5ca3d488fe0185fd5a0ef2af5e69315fafa56839bb425ef1e"
+  },
+  {
+   "path": "machine_exchange/schema.py",
+   "sha256": "47a3bdd35300df08e7d17a12bcfb32b9b0e4e7f3578da92446e15183ad039a13"
+  },
+  {
+   "path": "machine_runner/__init__.py",
+   "sha256": "9bd3e1cb48f96e00cb08438ddadc32eea774fa2bec5ef37cf316ba26fbe2091b"
+  },
+  {
+   "path": "machine_runner/demo.py",
+   "sha256": "dd4929bfc35c0b2e30007927d056e0101980107ef528d8e14936e2ad083e21c3"
+  },
+  {
+   "path": "machine_runner/errors.py",
+   "sha256": "7ad7d2bc6557faa36f4b30571a56e8aa32551d79a13aea2db68b36b4133e0862"
+  },
+  {
+   "path": "machine_runner/integrity.py",
+   "sha256": "f9df791c39cd2206631461773ee24e43c94eef87e731cf8b54bf7d65823affa2"
+  },
+  {
+   "path": "machine_runner/manifest.py",
+   "sha256": "32b8f0d044ef1ea5d21e209db4e617057c5c2235dfa60d218f371f419b51b1d5"
+  },
+  {
+   "path": "machine_runner/paths.py",
+   "sha256": "c95fcdfb227068664d64d34530c315e9d8e4dbfefaa9b7dba3109d958ec5b036"
+  },
+  {
+   "path": "machine_runner/rows.py",
+   "sha256": "32397c9ef50ba82ce257926b619b72e049cb926354745ca46e1917a0cd7a2e19"
+  },
+  {
+   "path": "machine_runner/runner.py",
+   "sha256": "b727a2b46c30a24a25e999245a8c12b16a7c17d16b0b00be37ec142a50ef65ff"
+  },
+  {
+   "path": "machine_sorter/__init__.py",
+   "sha256": "468b305c755e03189f1b3c235eccdde23168666bc1a82118381fbf2b19ee8749"
+  },
+  {
+   "path": "machine_sorter/bootstrap.py",
+   "sha256": "352312ee749c3f12688343992f0c60755a301dfa18d3e70fced6784cd2790dd0"
+  },
+  {
+   "path": "machine_sorter/checker.py",
+   "sha256": "fdb2cc04f7958dd3d7d4c8df3cb5ec538c6caf576bbce15f76a6c99f027328ab"
+  },
+  {
+   "path": "machine_sorter/generator.py",
+   "sha256": "3d8355cdf58c8b60e36d8214aabb7c366d3f32c5d158e79716e0c1d7503f98f0"
+  },
+  {
+   "path": "machine_sorter/meta.py",
+   "sha256": "eaab600ef263e0e91f5e23e5cfd043043349fbba7ce34ebdb9ee83cdf83723df"
+  },
+  {
+   "path": "machine_sorter/router.py",
+   "sha256": "067e3def5ec122d069d15f9f0e3a733dcbf9b312c8147970e82ed31589d69f2a"
+  },
+  {
+   "path": "machine_sorter/sorter.py",
+   "sha256": "ab0baecd90cd003d26abed97ea0302c47f6b0928b8988be842fe4e8d1218e044"
+  },
+  {
+   "path": "machine_sorter/store.py",
+   "sha256": "1b5ac25a979b5fa274e4fe95ce9968e87aed286989f26fed00b2d7ef7a1393b1"
+  },
+  {
+   "path": "machine_sorter/tagged.py",
+   "sha256": "3624f58659e25e917b4a8e469a2fc5a15edde9ac963efc91768c3fa79616d6d8"
+  },
+  {
+   "path": "machine_sorter/tagger.py",
+   "sha256": "d2412cbe214befa86b7f302d2f4dde1a80a587b0edac41d0944c065f34a66116"
+  },
+  {
+   "path": "machine_sorter/values.py",
+   "sha256": "0b78fc7f1d2f9ed622e4a30cc1ad45ad1371a6b72101e78ecae6d7494239e9f0"
+  },
+  {
+   "path": "p03_exe_entry.py",
+   "sha256": "470f3e4b92d30f3e1d6217c086d574a61b29a9df33fcbc4bf15e094a0f21f26f"
+  },
+  {
+   "path": "project01_ordered_units/__init__.py",
+   "sha256": "a6aa22374b8104b6002f31ca706ec968d8389bfa464d02040502dff3ef1d5aef"
+  },
+  {
+   "path": "project01_ordered_units/cli.py",
+   "sha256": "340f5d7a7f58c8606c5d8af555de4fe8f9dba5af22c02757ca054c64410d1e4e"
+  },
+  {
+   "path": "project01_ordered_units/container/project01_reference.json",
+   "sha256": "bbd46231421d5900c76b0fd8934c14fbdce507d943bc4f7d1385298902560d09"
+  },
+  {
+   "path": "project01_ordered_units/container/project01_rules.json",
+   "sha256": "cb315d04107c1c6de50ef9382748583b67941f785fb302c97f8b253c674a8534"
+  },
+  {
+   "path": "project01_ordered_units/core.py",
+   "sha256": "f58f86befc0fe9a6214f9bae311d798048c5b72be384846c1d5c644990ce9c85"
+  },
+  {
+   "path": "project01_ordered_units/demo.py",
+   "sha256": "dcea7844525180a165568a459f93986bee449e87a0069fe518124535b947edfe"
+  },
+  {
+   "path": "project01_ordered_units/reliability_check.py",
+   "sha256": "7069b32d9bc55b2499ce89c5f79c60ff31e30f1aff2d86c264606d76f0669680"
+  },
+  {
+   "path": "project02_uniform_fitting/__init__.py",
+   "sha256": "2a3d6bfa5a9c2c6b92fd6c1e5b71fa781904f8888fa9047cdd93b4d42303bdb9"
+  },
+  {
+   "path": "project02_uniform_fitting/cli.py",
+   "sha256": "50e6d8d7ae75d74bf5d46e36498e88a6764f62f61fddf0fcff9d51f5c5baa5af"
+  },
+  {
+   "path": "project02_uniform_fitting/container/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "project02_uniform_fitting/container/make_container.py",
+   "sha256": "60b7f72f09b224009cccd00c5927014125eb2f83b0a92f71ccecfc7b922e14bc"
+  },
+  {
+   "path": "project02_uniform_fitting/container/project02_reference.json",
+   "sha256": "e3a28d38e742f86ad4899c74763f13a1cdd26348e8152b802c80b083d087ed20"
+  },
+  {
+   "path": "project02_uniform_fitting/container/project02_rules.json",
+   "sha256": "80aaea1790c83e2e830a5f3533770a6f03085728fbb7d2003828c572e7c535ca"
+  },
+  {
+   "path": "project02_uniform_fitting/container/reference_source.py",
+   "sha256": "b8994f6815cc67672961ce5dfee016fa4c2a6df7b489476e881cd8244cc7984f"
+  },
+  {
+   "path": "project02_uniform_fitting/container/rules_source.py",
+   "sha256": "19ae10444c2056bed93305157e64136d06582ca75f3fa2ab5527d8902bfe6e55"
+  },
+  {
+   "path": "project02_uniform_fitting/core.py",
+   "sha256": "a190935af608b0c629fc532f1c3e1ee17ee2d6eb15702d556dee1f1835669490"
+  },
+  {
+   "path": "project02_uniform_fitting/demo.py",
+   "sha256": "c6687ec4c7372f3be082f3a26e01bff5df8eaee5a3b1ceb42200b2d9b218df3b"
+  },
+  {
+   "path": "project03_subdivisions_cycles/__init__.py",
+   "sha256": "ca937d52902429ef6ee7460f79623bab8569213ae62bad000883ef9e4de98186"
+  },
+  {
+   "path": "project03_subdivisions_cycles/adapter.py",
+   "sha256": "a6b059faa04ab710c8d0ebff007367332c5a829b025a48f53b90ba885b60682e"
+  },
+  {
+   "path": "project03_subdivisions_cycles/cli.py",
+   "sha256": "b59fde21d3b4d309573fce9c7408cad33ae65f0d7c04f608bef9830612fe3ef4"
+  },
+  {
+   "path": "project03_subdivisions_cycles/container/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "project03_subdivisions_cycles/container/make_container.py",
+   "sha256": "02298734c104ecdfb02f4fba27e5c20590fd1febd9068bfae0f59635b213c171"
+  },
+  {
+   "path": "project03_subdivisions_cycles/container/project03_reference.json",
+   "sha256": "bc6713492dcb7fff598fe1c85b4bf8a58005b47dd02e9cd38c9d7c5584a8c59a"
+  },
+  {
+   "path": "project03_subdivisions_cycles/container/project03_rules.json",
+   "sha256": "42bd301b6f189b69d78e557169b47c06d747c12bf252b742c26763bc4a9cf18d"
+  },
+  {
+   "path": "project03_subdivisions_cycles/container/reference_source.py",
+   "sha256": "97dd7d999a8a6cc7d9145c4e8cb2ad280b98334e9b22a82800b6a740708d88fc"
+  },
+  {
+   "path": "project03_subdivisions_cycles/container/rules_source.py",
+   "sha256": "d8d6df0e06b4c7760eb7754e96fa791026a1924c981f2e6805fddf8a5e2d3743"
+  },
+  {
+   "path": "project03_subdivisions_cycles/core.py",
+   "sha256": "2aa598d0a50d98f7e2a2f6ef61b0ff37590472e842b4499fced850a2412ddc1e"
+  },
+  {
+   "path": "project03_subdivisions_cycles/demo.py",
+   "sha256": "011b8db6bf11f4df1e7d82126ff44b0992cc8a9a3934b420ae3ceead32233444"
+  }
+ ],
+ "source_fingerprint": "cffc4d8190983a67b15d2f383a24bd4a9d568269dedad5c8e74b58293002d4c2",
+ "entry_sha256": "470f3e4b92d30f3e1d6217c086d574a61b29a9df33fcbc4bf15e094a0f21f26f",
+ "sorter_fingerprint": "e24a99c17a65e58476238869ec17d2314a2377044de21f616882cb5c40a15dd7",
+ "p03_core_files": {
+  "project03_subdivisions_cycles/__init__.py": "ca937d52902429ef6ee7460f79623bab8569213ae62bad000883ef9e4de98186",
+  "project03_subdivisions_cycles/core.py": "2aa598d0a50d98f7e2a2f6ef61b0ff37590472e842b4499fced850a2412ddc1e",
+  "project03_subdivisions_cycles/demo.py": "011b8db6bf11f4df1e7d82126ff44b0992cc8a9a3934b420ae3ceead32233444"
+ },
+ "p02_core_files": {
+  "project02_uniform_fitting/__init__.py": "2a3d6bfa5a9c2c6b92fd6c1e5b71fa781904f8888fa9047cdd93b4d42303bdb9",
+  "project02_uniform_fitting/core.py": "a190935af608b0c629fc532f1c3e1ee17ee2d6eb15702d556dee1f1835669490",
+  "project02_uniform_fitting/demo.py": "c6687ec4c7372f3be082f3a26e01bff5df8eaee5a3b1ceb42200b2d9b218df3b"
+ },
+ "p01_files_equal_accepted_commit": {
+  "commit": "d0cb00cf7a6aabc2203356dfab418de02f16ecea",
+  "files": 7,
+  "differing": []
+ },
+ "p02_files_equal_published_commit": {
+  "commit": "6ce4845ca44002ee6d00d231d13ab3ce54bca9a6",
+  "files": 10,
+  "differing": []
+ },
+ "p02_container": {
+  "rules_sha256": "80aaea1790c83e2e830a5f3533770a6f03085728fbb7d2003828c572e7c535ca",
+  "reference_sha256": "e3a28d38e742f86ad4899c74763f13a1cdd26348e8152b802c80b083d087ed20"
+ },
+ "container": {
+  "rules_sha256": "42bd301b6f189b69d78e557169b47c06d747c12bf252b742c26763bc4a9cf18d",
+  "reference_sha256": "bc6713492dcb7fff598fe1c85b4bf8a58005b47dd02e9cd38c9d7c5584a8c59a"
+ },
+ "build_env_packages": {
+  "altgraph": "0.17.5",
+  "packaging": "26.4",
+  "pefile": "2024.8.26",
+  "pyinstaller": "6.22.3",
+  "pyinstaller-hooks-contrib": "2026.10",
+  "pywin32-ctypes": "0.2.3",
+  "setuptools": "84.2.1"
+ },
+ "build_python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+ "pyinstaller": "6.22.3",
+ "command": "<repo>\\build\\env-pyinstaller\\Scripts\\python.exe -m PyInstaller --noconfirm --clean --onedir --console --name project03_v1.0.0 --distpath <repo>\\build\\stage\\p03-rev-fb3c0f5\\pyinstaller-dist --workpath <repo>\\build\\stage\\p03-rev-fb3c0f5\\work --specpath <repo>\\build\\stage\\p03-rev-fb3c0f5 --paths <repo>\\build\\stage\\p03-rev-fb3c0f5\\src --add-data <repo>\\build\\stage\\p03-rev-fb3c0f5\\src\\project03_subdivisions_cycles\\container\\project03_rules.json;project03_subdivisions_cycles/container --add-data <repo>\\build\\stage\\p03-rev-fb3c0f5\\src\\project03_subdivisions_cycles\\container\\project03_reference.json;project03_subdivisions_cycles/container <repo>\\build\\stage\\p03-rev-fb3c0f5\\src\\p03_exe_entry.py",
+ "build_seconds": 10.2,
+ "pyinstaller_exit": 0,
+ "artifact": {
+  "files": 22,
+  "bytes": 21916256,
+  "manifest_sha256": "12eaf1e40232ede3fde049d21cb0274d72a0c847526501666c455a9908cba370",
+  "exe_sha256": "797c57d10a5a3321912615a4e3dd4d20d903aaf4c26942a80f769a749ee3ce9c",
+  "release_folder": "build/stage/p03-rev-fb3c0f5/release/project03/v1.0.0"
+ },
+ "platform": "Windows-11-10.0.26300-SP0"
+}

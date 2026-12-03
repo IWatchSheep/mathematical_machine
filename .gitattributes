@@ -19,3 +19,7 @@ project03_subdivisions_cycles/tests/*.py text eol=lf
 project03_subdivisions_cycles/container/*.py text eol=lf
 project03_subdivisions_cycles/container/*.json -text
 project03_subdivisions_cycles/packaging/*.py text eol=lf
+project03_subdivisions_cycles/evidence/v1.0.0/candidate/records/** -text
+project03_subdivisions_cycles/evidence/v1.0.0/candidate/records_index.json -text
+project03_subdivisions_cycles/evidence/v1.0.0/proposed/records/** -text
+project03_subdivisions_cycles/evidence/v1.0.0/proposed/records_index.json -text

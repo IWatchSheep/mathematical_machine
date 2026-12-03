@@ -1,0 +1,5 @@
+check,executed_by,environment,subject,result,evidence
+"build refusal checks: frozen sorter, accepted PROJECT-03 and PROJECT-02 cores, PROJECT-01 files equal d0cb00c, PROJECT-02 files equal 6ce4845, both containers, pinned environment, recipe equals the commit",Grok,"Windows 11, build env CPython 3.15.2, PyInstaller 6.22.3",p03-rev-fb3c0f5,passed (the recorded build ran; this evidence does not rebuild it),build_record.json
+INFRA-02 verify_artifact of the staged release after the detailed native tests,Grok,Windows 11,build/stage/p03-rev-fb3c0f5/release/project03/v1.0.0,"22 files, 21916256 bytes, 0 findings, executable unchanged",logs/artifact_verify.csv
+"source launcher and native executable: merge examples, shared-source provenance, problems CSV, tampering, and the packaging reuse tests",Grok,"Windows 11 native, CPython 3.15.2",build/stage/p03-rev-fb3c0f5/release/project03/v1.0.0,OK; run 23,logs/run_native_staged.txt
+downloaded wheel hashes against requirements-build.txt,Grok,"Windows 11, pip download --require-hashes",seven pinned wheels,all seven matched; this is not a byte audit of every installed file,logs/wheel_download.txt

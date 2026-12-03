@@ -1,0 +1,28 @@
+test_a_shared_source_is_kept_once (project03_subdivisions_cycles.tests.test_executable.NativeOnedir.test_a_shared_source_is_kept_once) ... ok
+test_equal_names_are_rejected_with_a_problems_csv (project03_subdivisions_cycles.tests.test_executable.NativeOnedir.test_equal_names_are_rejected_with_a_problems_csv) ... ok
+test_the_master_example_runs (project03_subdivisions_cycles.tests.test_executable.NativeOnedir.test_the_master_example_runs) ... ok
+test_altered_manifest (project03_subdivisions_cycles.tests.test_executable.NativeOnedirTampering.test_altered_manifest) ... ok
+test_intact_artifact_runs (project03_subdivisions_cycles.tests.test_executable.NativeOnedirTampering.test_intact_artifact_runs) ... ok
+test_missing_file (project03_subdivisions_cycles.tests.test_executable.NativeOnedirTampering.test_missing_file) ... ok
+test_modified_file (project03_subdivisions_cycles.tests.test_executable.NativeOnedirTampering.test_modified_file) ... ok
+test_unexpected_file (project03_subdivisions_cycles.tests.test_executable.NativeOnedirTampering.test_unexpected_file) ... ok
+test_a_shared_source_is_kept_once (project03_subdivisions_cycles.tests.test_executable.SourceLauncher.test_a_shared_source_is_kept_once) ... ok
+test_equal_names_are_rejected_with_a_problems_csv (project03_subdivisions_cycles.tests.test_executable.SourceLauncher.test_equal_names_are_rejected_with_a_problems_csv) ... ok
+test_the_master_example_runs (project03_subdivisions_cycles.tests.test_executable.SourceLauncher.test_the_master_example_runs) ... ok
+test_altered_manifest (project03_subdivisions_cycles.tests.test_executable.SourceLauncherTampering.test_altered_manifest) ... ok
+test_intact_artifact_runs (project03_subdivisions_cycles.tests.test_executable.SourceLauncherTampering.test_intact_artifact_runs) ... ok
+test_missing_file (project03_subdivisions_cycles.tests.test_executable.SourceLauncherTampering.test_missing_file) ... ok
+test_modified_file (project03_subdivisions_cycles.tests.test_executable.SourceLauncherTampering.test_modified_file) ... ok
+test_unexpected_file (project03_subdivisions_cycles.tests.test_executable.SourceLauncherTampering.test_unexpected_file) ... ok
+test_the_package_reports_artifact_version_source (project03_subdivisions_cycles.tests.test_executable.SourceProvenance.test_the_package_reports_artifact_version_source) ... ok
+test_project01_modules_keep_project01_names (project03_subdivisions_cycles.tests.test_packaging.Reuse.test_project01_modules_keep_project01_names) ... ok
+test_project03_names (project03_subdivisions_cycles.tests.test_packaging.Reuse.test_project03_names) ... ok
+test_stage1_core_pins (project03_subdivisions_cycles.tests.test_packaging.Reuse.test_stage1_core_pins) ... ok
+test_the_reused_files_are_project01s_accepted_bytes (project03_subdivisions_cycles.tests.test_packaging.Reuse.test_the_reused_files_are_project01s_accepted_bytes) ... ok
+test_a_project01_index_is_refused (project03_subdivisions_cycles.tests.test_packaging.ReusedBackup.test_a_project01_index_is_refused) ... ok
+test_backup_into_project03_folders (project03_subdivisions_cycles.tests.test_packaging.ReusedBackup.test_backup_into_project03_folders) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 4.909s
+
+OK

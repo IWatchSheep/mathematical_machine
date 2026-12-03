@@ -1,0 +1,9 @@
+The candidate artifact has 22 files. It was built once from commit fb3c0f5 and was not rebuilt for this evidence. Its executable and manifest fingerprints are the ones recorded at that build. It has not been copied to dist/.
+
+The seven pinned wheel hashes were checked by downloading those wheels. That check does not re-hash every file installed in the build environment.
+
+Native execution was performed on this Windows computer. It has not been repeated by ChatGPT.
+
+The seven-record candidate index 90a5eaee7d0ca1f40351498fa0b001251e4dd71807a036f173e196162bdd9a8a remains beside this expanded collection and is not replaced. The records-index SHA-256 produced from these expanded records is proposed. It is not a trusted fingerprint.
+
+Permanent backups were not made. PROJECT-03 stage 3 is not fully accepted. PROJECT-04 has not been started.

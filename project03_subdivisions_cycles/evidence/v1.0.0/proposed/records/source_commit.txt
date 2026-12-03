@@ -1,0 +1,19 @@
+component: P03 (PROJECT-03 Common subdivisions and cycles)
+interface_version: 0.2.0
+artifact_version: 1.0.0
+source_commit: fb3c0f5f7390c0636bb38df12268c6ec831336e0
+parent_commit: 17d4418d0f5fd9f94fb847b4003fa72e4425d102
+commit_tree: b3d3fc0ab5d8eeb5fa863d3352c3fbe3db2251e3
+commit_subject: Add PROJECT-03 stage 3 packaging so the executable can be built from committed source.
+approved_packaging_review_archive_sha256: 2fe83415dd55d9bff9ed7e97dcc53d2ceb826bdca05a523c8eedd1d9a2f108d1
+source_snapshot_fingerprint: cffc4d8190983a67b15d2f383a24bd4a9d568269dedad5c8e74b58293002d4c2 (55 files, committed blobs, entry included)
+entry_sha256: 470f3e4b92d30f3e1d6217c086d574a61b29a9df33fcbc4bf15e094a0f21f26f
+artifact_manifest_sha256: 12eaf1e40232ede3fde049d21cb0274d72a0c847526501666c455a9908cba370
+exe_sha256: 797c57d10a5a3321912615a4e3dd4d20d903aaf4c26942a80f769a749ee3ce9c
+candidate_seven_record_index_sha256: 90a5eaee7d0ca1f40351498fa0b001251e4dd71807a036f173e196162bdd9a8a (preserved separately, not replaced)
+records_index: proposed, not trusted
+copied_to_dist: no
+published: no (local commits; pushing needs the Author's separate authorization)
+permanent_backups: not made (not authorized at this checkpoint)
+full_acceptance: not declared
+executable_rebuilt: no

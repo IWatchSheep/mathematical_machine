@@ -42,7 +42,7 @@ The onedir executable is built by loading PROJECT-01's accepted `build_exe.py` a
 
 The interface version stays `0.2.0`. The artifact version of the executable is `1.0.0`. `packaging/exe_entry.py` calls `cli.main` with that artifact version. A source run keeps artifact version `source`.
 
-The candidate is staged under `build/stage/<label>/release/project03/v1.0.0/`. It is not copied into `dist/`, and it is not a trusted release. No permanent backup is made at this checkpoint.
+The executable for this checkpoint was built once, at `build/stage/p03-rev-fb3c0f5/release/project03/v1.0.0/`, and copied without a rebuild to `dist/project03/v1.0.0/`. The expanded records index `97f8f76dea7926e5ae3630fab2e65e78b4da31499a8652c16173c20110c2f8ff` is designated trusted. The seven-record candidate index `90a5eaee7d0ca1f40351498fa0b001251e4dd71807a036f173e196162bdd9a8a` is preserved separately. The backups, the external restoration, and the limits of that checkpoint are in COMPLETION_RECORD.md §10. Section 11 records full technical acceptance. Publication is pending, and PROJECT-04 has not been started.
 
 ```
 python project03_subdivisions_cycles/packaging/build_exe.py --label <new label> --source <git revision>

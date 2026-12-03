@@ -1,0 +1,13 @@
+test_a_shared_source_is_kept_once (project03_subdivisions_cycles.tests.test_executable.NativeOnedir.test_a_shared_source_is_kept_once) ... ok
+test_equal_names_are_rejected_with_a_problems_csv (project03_subdivisions_cycles.tests.test_executable.NativeOnedir.test_equal_names_are_rejected_with_a_problems_csv) ... ok
+test_the_master_example_runs (project03_subdivisions_cycles.tests.test_executable.NativeOnedir.test_the_master_example_runs) ... ok
+test_altered_manifest (project03_subdivisions_cycles.tests.test_executable.NativeOnedirTampering.test_altered_manifest) ... ok
+test_intact_artifact_runs (project03_subdivisions_cycles.tests.test_executable.NativeOnedirTampering.test_intact_artifact_runs) ... ok
+test_missing_file (project03_subdivisions_cycles.tests.test_executable.NativeOnedirTampering.test_missing_file) ... ok
+test_modified_file (project03_subdivisions_cycles.tests.test_executable.NativeOnedirTampering.test_modified_file) ... ok
+test_unexpected_file (project03_subdivisions_cycles.tests.test_executable.NativeOnedirTampering.test_unexpected_file) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.740s
+
+OK
