@@ -1,8 +1,8 @@
 # PROJECT-06 interface — divisibility and counting identities
 
-**Interface version:** 0.1.0 for the stage 1 functions.
+**Interface version:** 0.2.0 for the `arithmetic` command. The stage 1 function contract below was reviewed as 0.1.0 and is unchanged.
 
-**Current status:** stage 1 mathematical core, prepared for review. Not committed. The executable has not been built. PROJECT-07 has not been started.
+**Current status:** stage 1 is local commit `2905be525d646634548c5822fc4599a6f734ff52` and is not pushed. Stage 2, the container and command, is prepared for review and is not committed. `core.py` is SHA-256 `aebf0d1d4e95f0ff8ad26303334bfef8c95e9acef16c967bd1ebf0d15e84fa2e`. The executable has not been built. PROJECT-07 has not been started.
 
 **Source:** README §C PROJECT-06, §F.3 Stage E, §F.5.2 M-E1 through M-E4, §F.5.3 N-8, §G.5.6, §G.7.2 stage E, and the arguments those sections cite (03a B1–B3, 04a M11, 05 Bijections 3.1 and 4.1, 06 §5). The arguments are in `PROOFS.md`.
 
@@ -68,3 +68,21 @@ No JSON command, no `SourceRef`, no executable, and no edit to PROJECT-01 throug
 The proved identities are in `PROOFS.md` and apply to every positive integer. The enumeration tests stop at `240`. The census comparison stops at `12`. Those bounds are the ranges that were run, not limits of the theorems.
 
 The zeta identities are reference material. This core does not compute a density or a zeta value, and it makes no claim about the Riemann hypothesis. `N_1` and `ℓ` are not identified with each other.
+
+## Stage 2 command
+
+```text
+python -m project06_divisibility.cli arithmetic --input <file> --output <file>
+```
+
+The container `project06.io` 0.2.0 is approved at every start. The frozen sorter checks the request and the result. `core.py` does every calculation. It is the accepted file, SHA-256 `aebf0d1d4e95f0ff8ad26303334bfef8c95e9acef16c967bd1ebf0d15e84fa2e`, from local commit `2905be525d646634548c5822fc4599a6f734ff52`.
+
+`arithmetic` takes one or more integers and, optionally, pairs of their ids. The result has the integers, the divisors, the prime powers, the class row, the factor pairs, the coprime pairs, the square factors, the affine structures, and one pair check per requested pair. The unit has an empty prime-power field. A request with no pairs has an empty pair-check field.
+
+The spec columns `J` and `B` are the fields `j` and `b`, because a field name starts with a lowercase letter. `cycle_count_supplied` is the same-row controller for the (C:) clause. It is true only when exactly one supplied integer has the product and the role `cycle-count`. The fields `product_integer_id` and `is_coprime_pair_of_product` are present exactly then. Zero matches and two matches leave both fields absent. The command does not choose between two cycle-count integers.
+
+A SourceRef on a request integer is copied onto every result row derived from that integer. A pair check receives the sources of its two endpoints and, when exactly one cycle-count integer is selected, that integer's sources. Zero matches and two matches leave those cycle-count sources off the pair check. The same relationship is kept once. Conflicting origin or source run is a provenance error. The source document, table, key, and role are not rewritten. PROJECT-04's consolidation functions decide identity and conflict.
+
+A value at or below zero, and a repeated `integer_id`, are sorter rejections. The sorter sentence is kept and named P06.E1. A Boolean, a float, and a repeated `pair_id` are refused without that name.
+
+No executable is built in this stage. The published README still says PROJECT-06 has not been started. This stage does not edit it.

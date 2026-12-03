@@ -1,8 +1,8 @@
 # PROJECT-06 — Completion Record
 
-**Status: stage 1 mathematical core, prepared for review. Not committed.**
+**Status: stage 1 is committed locally. Stage 2, the container and command, is prepared for review and is not committed. It is not pushed. PROJECT-07 has not been started.**
 
-The Author authorized this stage after ChatGPT accepted the PROJECT-05 publication-status documentation, archive `500c5ac5bfa422b7bf12352cc877de94ccd6751f42f915665a53504aa42ce00a`, and authorized committing and pushing those three files. That documentation commit is `87cd127ef39a3f21c4e8fa7e083dd1001bc36f82`, parent `9ff243f9614d5affa33a11f7cde505b9ed144f02`. Local `main` and `origin/main` are both that commit. This core is not part of it.
+The Author authorized stage 1 after ChatGPT accepted the PROJECT-05 publication-status documentation, archive `500c5ac5bfa422b7bf12352cc877de94ccd6751f42f915665a53504aa42ce00a`, and authorized committing and pushing those three files. That documentation commit is `87cd127ef39a3f21c4e8fa7e083dd1001bc36f82`, parent `9ff243f9614d5affa33a11f7cde505b9ed144f02`. Stage 1 commit `2905be525d646634548c5822fc4599a6f734ff52` has that parent. `origin/main` remains the documentation commit.
 
 ## 1. Project and source
 
@@ -43,4 +43,14 @@ Zeta identities are recorded as reference and are not computed. No claim is made
 
 ## 6. Review
 
-This record stops at the stage 1 mathematical review. Nothing here is committed until ChatGPT reviews it and the Author authorizes the commit. Stage 2 has not been started. PROJECT-07 has not been started.
+This section is the stage 1 review checkpoint. ChatGPT accepted it, and the Author authorized the local commit recorded in §7.
+
+## 7. Stage 2 — container and command
+
+ChatGPT accepted the stage 1 archive `1bdcd7459c3e486ee0fcfd0b6d2ab42755a91b1758ec8e39fb194a93e2ec390c`. The Author authorized the local stage 1 commit and this stage. The commit is `2905be525d646634548c5822fc4599a6f734ff52`, parent `87cd127ef39a3f21c4e8fa7e083dd1001bc36f82`. It is the nine accepted files. `core.py` is unchanged: SHA-256 `aebf0d1d4e95f0ff8ad26303334bfef8c95e9acef16c967bd1ebf0d15e84fa2e`. The commit is not pushed.
+
+The command is `arithmetic`. The container is `project06.io` 0.2.0. It carries every §G.5.6 object. `product_integer_id` and `is_coprime_pair_of_product` are present only when `cycle_count_supplied` is true, and that is true only when exactly one cycle-count integer has the product. Two such integers are not resolved by choosing one. A nonpositive value and a duplicate integer id are sorter rejections named P06.E1; the sorter sentence is kept. A Boolean, a float, and a duplicate pair id are not given that name.
+
+A SourceRef on a request integer is copied with PROJECT-04's consolidation functions. A PROJECT-03 source and a PROJECT-04 source keep their document, table, key, and role. A pair check carries the sources of its endpoints and of the one selected product integer. An unselected cycle-count integer keeps its source on its own rows and does not place that source on the pair check. The same relationship is kept once. Conflicting origin or source run remains a provenance error.
+
+No executable is built. PROJECT-01 through PROJECT-05, the trusted records, the permanent backups, and the frozen sorter are unchanged. This stage is not committed until ChatGPT reviews it and the Author authorizes the commit. PROJECT-07 has not been started.
