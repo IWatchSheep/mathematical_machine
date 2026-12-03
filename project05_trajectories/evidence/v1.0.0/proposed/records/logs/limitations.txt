@@ -1,0 +1,11 @@
+The candidate artifact has 22 files. It was built once from commit 18f59f5acefa0ce55f957d47b9464931762fa37e and was not rebuilt for this evidence. Its executable and manifest fingerprints are the ones recorded at that build. It has not been copied to dist/.
+
+The seven pinned wheel hashes were checked by downloading those wheels. That check does not re-hash every file installed in the build environment.
+
+Native execution was performed on this Windows computer. It has not been repeated by an independent reviewer.
+
+Text evidence was searched for the account name and the home directory. Matches were replaced before either records index was written.
+
+The seven-record candidate index dcbd246846967397313a02bc5d23a4de9c4a746dbaae73cb16a1ff9b0d9a68fd remains beside this expanded collection and is not replaced. The records-index SHA-256 produced from these expanded records is proposed. It is not a trusted fingerprint.
+
+Permanent backups were not made. PROJECT-05 stage 3 is not fully accepted. PROJECT-06 has not been started.

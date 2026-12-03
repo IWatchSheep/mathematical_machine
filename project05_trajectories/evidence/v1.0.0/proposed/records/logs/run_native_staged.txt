@@ -1,0 +1,52 @@
+.\.venv\Scripts\python.exe : test_a_sum_mismatch_names_p05_e1 
+(project05_trajectories.tests.test_executable.NativeOnedir.test_a_sum_mismatch_names_p05_e1) ... ok
+At <temp>\ps-script-ae53b22e-a284-4dd3-8129-aec152c2bdfd.ps1:715 char:1
++ .\.venv\Scripts\python.exe -m unittest project05_trajectories.tests.t ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_a_sum_mism..._p05_e1) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_a_zero_factor_names_p05_e1 
+(project05_trajectories.tests.test_executable.NativeOnedir.test_a_zero_factor_names_p05_e1) ... ok
+test_an_empty_composition_names_p05_e1_and_keeps_the_sorter_sentence (project05_trajectories.tests.test_executable.Nati
+veOnedir.test_an_empty_composition_names_p05_e1_and_keeps_the_sorter_sentence) ... ok
+test_census_of_six (project05_trajectories.tests.test_executable.NativeOnedir.test_census_of_six) ... ok
+test_refine_reports_the_staircase_change 
+(project05_trajectories.tests.test_executable.NativeOnedir.test_refine_reports_the_staircase_change) ... ok
+test_terminal_span_is_copied (project05_trajectories.tests.test_executable.NativeOnedir.test_terminal_span_is_copied) 
+... ok
+test_the_master_trajectory_runs 
+(project05_trajectories.tests.test_executable.NativeOnedir.test_the_master_trajectory_runs) ... ok
+test_altered_manifest (project05_trajectories.tests.test_executable.NativeOnedirTampering.test_altered_manifest) ... ok
+test_intact_artifact_runs 
+(project05_trajectories.tests.test_executable.NativeOnedirTampering.test_intact_artifact_runs) ... ok
+test_missing_file (project05_trajectories.tests.test_executable.NativeOnedirTampering.test_missing_file) ... ok
+test_modified_file (project05_trajectories.tests.test_executable.NativeOnedirTampering.test_modified_file) ... ok
+test_unexpected_file (project05_trajectories.tests.test_executable.NativeOnedirTampering.test_unexpected_file) ... ok
+test_a_sum_mismatch_names_p05_e1 
+(project05_trajectories.tests.test_executable.SourceLauncher.test_a_sum_mismatch_names_p05_e1) ... ok
+test_a_zero_factor_names_p05_e1 
+(project05_trajectories.tests.test_executable.SourceLauncher.test_a_zero_factor_names_p05_e1) ... ok
+test_an_empty_composition_names_p05_e1_and_keeps_the_sorter_sentence (project05_trajectories.tests.test_executable.Sour
+ceLauncher.test_an_empty_composition_names_p05_e1_and_keeps_the_sorter_sentence) ... ok
+test_census_of_six (project05_trajectories.tests.test_executable.SourceLauncher.test_census_of_six) ... ok
+test_refine_reports_the_staircase_change 
+(project05_trajectories.tests.test_executable.SourceLauncher.test_refine_reports_the_staircase_change) ... ok
+test_terminal_span_is_copied 
+(project05_trajectories.tests.test_executable.SourceLauncher.test_terminal_span_is_copied) ... ok
+test_the_master_trajectory_runs 
+(project05_trajectories.tests.test_executable.SourceLauncher.test_the_master_trajectory_runs) ... ok
+test_altered_manifest (project05_trajectories.tests.test_executable.SourceLauncherTampering.test_altered_manifest) ... 
+ok
+test_intact_artifact_runs 
+(project05_trajectories.tests.test_executable.SourceLauncherTampering.test_intact_artifact_runs) ... ok
+test_missing_file (project05_trajectories.tests.test_executable.SourceLauncherTampering.test_missing_file) ... ok
+test_modified_file (project05_trajectories.tests.test_executable.SourceLauncherTampering.test_modified_file) ... ok
+test_unexpected_file (project05_trajectories.tests.test_executable.SourceLauncherTampering.test_unexpected_file) ... ok
+test_the_package_reports_artifact_version_source 
+(project05_trajectories.tests.test_executable.SourceProvenance.test_the_package_reports_artifact_version_source) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 7.576s
+
+OK

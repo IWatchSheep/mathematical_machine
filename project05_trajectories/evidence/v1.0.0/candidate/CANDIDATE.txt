@@ -1,0 +1,7 @@
+This folder is review evidence for the PROJECT-05 1.0.0 candidate executable.
+The records index is not trusted configuration.
+The executable remains at build/stage/p05-rev-18f59f5/release/project05/v1.0.0/.
+It has not been copied to dist/ and no permanent backup has been made.
+manifest eb71a1d9ac48b5cabde5112b453144d4da07bd5f0c1e4cbc7a5c8d9431818826
+executable 0e6050dd125a1aee2d9110d9932dd4739f35113388343b61abf5b612fac3ea8d
+records index dcbd246846967397313a02bc5d23a4de9c4a746dbaae73cb16a1ff9b0d9a68fd

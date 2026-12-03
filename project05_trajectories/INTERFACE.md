@@ -4,7 +4,7 @@
 
 **Stage 1 status, as reviewed:** accepted and committed locally as `219db56f704c3e545bf452923a1869a50ad6c4e6`. That commit has not been pushed.
 
-**Current status:** stage 2, the production container and the commands, is prepared for review and is not committed. `core.py` is still SHA-256 `e3b1006e9f8a1a6666992b64d1d59a605af4beffdf634f0e5e5ec451454bb2d7`. The published README still says PROJECT-05 has not been started. This stage does not edit it.
+**Current status:** version 1.0.0 is technically accepted. Publication is pending (completion record §9). The publication set is staged and is not committed. `core.py` is still SHA-256 `e3b1006e9f8a1a6666992b64d1d59a605af4beffdf634f0e5e5ec451454bb2d7`. The executable was not rebuilt. PROJECT-06 has not been started.
 
 **Source:** README §C PROJECT-05, §F.3 Stage D, §F.5.2 M-D1 through M-D7, §F.5.3 N-8, §G.5.5, and the propositions those sections cite (02 Props. 13–16, 02a K6a, 06 Props. 5.1–5.4). The arguments are in `PROOFS.md`.
 
@@ -80,3 +80,13 @@ The container `project05.io` 0.2.0 is approved at every start. The frozen sorter
 A `SourceRef` on a request curve is copied onto every result row derived from that curve. Role `terminal_span` is kept when `n1` comes from a valid PROJECT-04 terminal. The source document, table, key, origin, and source run are not rewritten to this request. The same relationship is kept once. A conflicting origin or source run is a provenance error. A row with no `SourceRef` adds none. `refine` carries the request curve's sources onto both curves and onto the refinement row. `census` has no source row and invents none.
 
 A composition that does not sum to `n1` is `P05.E1` from the core. An empty composition, a part at or below zero, and a factor at or below zero are rejected by the sorter before the core runs. The adapter keeps that sorter sentence and adds `P05.E1`. A nonpositive `n1`, a nonpositive census `n`, a repeated curve id, a float, and a Boolean are input errors and are not named `P05.E1`. Each of these exits 2 and writes an error document and a problems CSV. A generated identifier longer than 64 characters is `P05.E1`, not an internal error.
+
+## Stage 3 executable
+
+The candidate is an onedir executable, interface 0.2.0, artifact 1.0.0, built from packaging commit `18f59f5acefa0ce55f957d47b9464931762fa37e`. Its executable is SHA-256 `0e6050dd125a1aee2d9110d9932dd4739f35113388343b61abf5b612fac3ea8d`. Its manifest is SHA-256 `eb71a1d9ac48b5cabde5112b453144d4da07bd5f0c1e4cbc7a5c8d9431818826`. It accepts `trajectory`, `refine`, and `census` with `--input` and `--output`. It has not been copied to `dist/`. The proposed records index `73f5d14137d49aebafdad4686adf41a8b38af3363f8df9f7f02079125cc2c5f0` is not trusted.
+
+The expanded records index `73f5d14137d49aebafdad4686adf41a8b38af3363f8df9f7f02079125cc2c5f0` is designated trusted configuration. Its bytes were not changed. The seven-record candidate index `dcbd246846967397313a02bc5d23a4de9c4a746dbaae73cb16a1ff9b0d9a68fd` is preserved separately. The same executable is at `dist/project05/v1.0.0/`. It was not rebuilt. Permanent local and external backups were made with the accepted backup tool and were verified. Completion record §8 records that checkpoint. The sentences above describe the evidence before this authorization. PROJECT-06 has not been started.
+
+## 9. Technical acceptance, publication pending
+
+Completion record §9 records full technical approval of version 1.0.0. Publication of this record and the release evidence is pending the Author's authorization. The trusted index bytes and the indexed limitations were not changed. PROJECT-06 has not been started.

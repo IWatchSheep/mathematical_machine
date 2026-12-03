@@ -1,0 +1,17 @@
+test_a_sum_mismatch_names_p05_e1 (project05_trajectories.tests.test_executable.NativeOnedir.test_a_sum_mismatch_names_p05_e1) ... ok
+test_a_zero_factor_names_p05_e1 (project05_trajectories.tests.test_executable.NativeOnedir.test_a_zero_factor_names_p05_e1) ... ok
+test_an_empty_composition_names_p05_e1_and_keeps_the_sorter_sentence (project05_trajectories.tests.test_executable.NativeOnedir.test_an_empty_composition_names_p05_e1_and_keeps_the_sorter_sentence) ... ok
+test_census_of_six (project05_trajectories.tests.test_executable.NativeOnedir.test_census_of_six) ... ok
+test_refine_reports_the_staircase_change (project05_trajectories.tests.test_executable.NativeOnedir.test_refine_reports_the_staircase_change) ... ok
+test_terminal_span_is_copied (project05_trajectories.tests.test_executable.NativeOnedir.test_terminal_span_is_copied) ... ok
+test_the_master_trajectory_runs (project05_trajectories.tests.test_executable.NativeOnedir.test_the_master_trajectory_runs) ... ok
+test_altered_manifest (project05_trajectories.tests.test_executable.NativeOnedirTampering.test_altered_manifest) ... ok
+test_intact_artifact_runs (project05_trajectories.tests.test_executable.NativeOnedirTampering.test_intact_artifact_runs) ... ok
+test_missing_file (project05_trajectories.tests.test_executable.NativeOnedirTampering.test_missing_file) ... ok
+test_modified_file (project05_trajectories.tests.test_executable.NativeOnedirTampering.test_modified_file) ... ok
+test_unexpected_file (project05_trajectories.tests.test_executable.NativeOnedirTampering.test_unexpected_file) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 5.168s
+
+OK
