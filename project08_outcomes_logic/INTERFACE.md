@@ -61,8 +61,43 @@ item that satisfies the premise and misses the conclusion.
 - a catalogue item that carries both names of a complement pair, or neither
 - a non-positive integer, or a boolean, used as `c*` or as a part
 
+## Commands
+
+```text
+python -m project08_outcomes_logic.cli outcome --input <file> --output <file>
+python -m project08_outcomes_logic.cli catalogue --input <file> --output <file>
+```
+
+The container is `project08.io` 0.2.0. `episode`, `curve` and `shape` are
+present exactly when the journey's `episode_status` is `produced`. The
+valuation is always present. Its `episode_ref` is the episode when an episode
+is present.
+
+A produced episode is accepted only when the curve and the episode share one
+`terminal_curve` source: one source document and the exact Curve key. Identical
+copies of that relationship are kept once. A second distinct identity is
+`P08.E1`. The shape's `terminal_shape` source uses that same document and the
+exact polygon key `(curve_id, representation)`. An unrelated key field is
+`P08.E1`. The supplied polygon class is the class of that curve. Equal parts
+and equal knot columns do not establish that identity. A disagreement is
+`P08.E1`, reported in the error document and the problems CSV. The command
+does not write a replacement shape, curve, or valence.
+
+`shape` and `training_match` are omitted unless an episode was produced and,
+for the match, `c*` was supplied. The command does not fill them in.
+
+A SourceRef is copied onto the result row derived from its request row. The
+source document, table, key and role stay as they were. The same relationship
+is kept once. A conflicting origin or source run is refused.
+
+These sorter rejections are named `P08.E1` and keep the sorter's sentence: a
+shape whose curve is absent, an episode whose journey is absent, and a
+repeated catalogue item, complement, or implication. The frozen sorter is not
+modified. A Boolean or a float keeps the sorter's own sentence.
+
 ## Limits
 
-Stage 1 does not copy SourceRef rows, does not open the sorter, and does not
-change PROJECT-01 through PROJECT-07. The README still lists PROJECT-08 as
-planned. This package is prepared for review and is not committed.
+The command does not open an upstream document. It checks the SourceRef
+identity carried in this request. There is no executable. The published README
+still lists PROJECT-08 as planned. Stage 1 is committed. Stage 2 is prepared
+for review and is not committed.

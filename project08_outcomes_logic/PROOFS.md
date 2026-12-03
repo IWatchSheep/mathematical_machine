@@ -136,3 +136,18 @@ combinations, the incomplete path, the two affine non-matches, fixture C,
 one bound duration, complement failures, one foreign curve, and the named
 input errors. Each of those is one finite case. Section 3 is the reason the
 duration condition is the exact condition for the equivalence.
+
+## 9. What the container checks
+
+The command's SourceRef check is not a proof of section 3. It is a check
+that the supplied curve, the supplied polygon, the valuation, and the episode
+name one terminal curve. That identity is one source document and the exact
+Curve key, whose only field is `curve_id`. A second distinct document or key
+is refused. The shape source uses that same document and the exact Shape key
+`(curve_id, polygon)`. An additional key field is a different key and is
+refused. Identical copies of one relationship remain one relationship. Equal
+composition parts, and equal knot columns built from those parts, do not
+establish that agreement. A supplied polygon class that is not the class of
+that curve is refused.
+The result does not contain a class calculated in its place. The finite
+command tests check particular documents. They do not replace section 3.
