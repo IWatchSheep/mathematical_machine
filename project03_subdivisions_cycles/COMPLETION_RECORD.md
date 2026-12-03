@@ -1,6 +1,6 @@
 # PROJECT-03 — Completion Record
 
-**Status: PROJECT-03 version 1.0.0 is technically accepted (ChatGPT, 2026-12-02, archive `ea7cc9a21003eb4b7e8ee84f75b10e41af28692adb8ee340c06e05034169c04e`). Publication of this record and the release evidence is pending the Author's authorization. The local commits are not pushed. The executable was not rebuilt. PROJECT-04 has not been started.**
+**Status (2026-12-02): PUBLISHED. PROJECT-03 version 1.0.0 is accepted and published for the verified Windows 11 AMD64 environment (§11, §12), commit `7c20667b8b69d644f817a9ac45f4b2ea555969ed`. The accepted executable must not be rebuilt. PROJECT-04 has not been started.**
 
 The Author authorized the mathematical core after ChatGPT accepted the documentation checkpoint (archive `94c4ee1c9ed1e1ae970b24fa3cb36258f28a12a2fb7e74fb9d315eede4fbd317`). Stage 2 was later accepted and committed. This record now also covers that container and the stage 3 candidate. PROJECT-04 has not been started.
 
@@ -179,3 +179,31 @@ The trusted records and the preserved candidate records were not altered for thi
 **Line endings.** `.gitattributes` now marks both PROJECT-03 records collections and both records indexes `-text`, so Git does not convert their line endings. The rules are limited to `evidence/v1.0.0/candidate/records/**`, `candidate/records_index.json`, `evidence/v1.0.0/proposed/records/**`, and `proposed/records_index.json`. The check passed after staging: 105 files are staged, 85 of them are those two collections and their indexes, and every staged blob matches its working-tree bytes. The candidate index is still `90a5eaee…9a8a` and the trusted index is still `97f8f76d…f8ff`.
 
 **Staged, not committed.** The publication set is the README status lines, this completion record, the interface status line, the `.gitattributes` rules, and `evidence/v1.0.0/`. Review-only files, including the handoff and this review archive, are not in that set. Root `main.py` and `%SystemDrive%/` stay untracked. Nothing is committed, pushed, or published until ChatGPT reviews this checkpoint and the Author authorizes it. PROJECT-04 has not been started.
+
+## 12. Publication (Author authorized, 2026-12-02)
+
+This section records the publication that §11 said was still pending. §11 is unchanged. The historical sentences in §1 through §11, including the statements that publication was pending and that the local commits were not pushed, remain the record of those checkpoints.
+
+| Fact | Value |
+|---|---|
+| publication commit | `7c20667b8b69d644f817a9ac45f4b2ea555969ed` |
+| parent | `fb3c0f5f7390c0636bb38df12268c6ec831336e0` |
+| files in that commit | 105, the reviewed set |
+| local `main` and `origin/main` | both that commit |
+
+The push also published three earlier local commits that were not yet on GitHub: `d76b9d2e69b0552e2f33a80777ffe0d6aae7675b` (stage 1), `17d4418d0f5fd9f94fb847b4003fa72e4425d102` (stage 2), and `fb3c0f5f7390c0636bb38df12268c6ec831336e0` (stage 3). The published range is `5bf54626dbfc9e1fb97020c75bb004d5e7beb782..7c20667b8b69d644f817a9ac45f4b2ea555969ed`.
+
+ChatGPT's publication review archive was `f6ad5905173f54006a56084721b6214c1cb3e23512d0f23e62f48389668d80d7` (6,966,705 bytes, 712 members). ChatGPT accepted the publication report, and the uploaded archive retained that fingerprint. The committed blobs matched the approved 105-file manifest before the commit.
+
+The protected identities in §11 were rechecked after the push and were unchanged. The executable was not rebuilt. Portability beyond this Windows 11 AMD64 computer remains unverified. PROJECT-04 has not been started.
+
+**Four working-tree status lines.** After the push, `git status` listed four files as modified. Their raw working-copy bytes are identical to the blobs in `7c20667`. `git hash-object`, with and without filters, equals each committed blob. `git diff` showed no content change. `core.autocrlf` is true on this checkout. These paths are outside the `text eol=lf` rules and outside the `-text` records rules, so Git warns that LF would be replaced by CRLF the next time Git rewrites them. `git update-index --refresh` reported that each file needs update and did not change the index blobs. A following `git status` no longer lists them. No file was rewritten, and no repository-wide line-ending conversion was performed. The records collections and both indexes were not touched.
+
+| File | Bytes | SHA-256 |
+|---|---|---|
+| `evidence/v1.0.0/final/regression/post_restore.json` | 6,831 | `913dd56d736f0452f5ee841e084222f7635be3a193fd8f1e72c0c53e5b52a495` |
+| `evidence/v1.0.0/final/regression/publication_checkpoint.json` | 6,831 | `d2be5516ef08870862a265b3ea889f8446dd5062ec15ee60778824f94314cd8e` |
+| `evidence/v1.0.0/final/restore_test.py` | 5,545 | `6376fbec6a2314004ad9ae6af363b2352326243491fb97828864052ea7335c69` |
+| `evidence/v1.0.0/final/run_regression.py` | 3,347 | `662f913b68810243a5e7a8e0c7a9921420ca63280d5c3b44651fbd358e51f414` |
+
+This documentation correction is not part of commit `7c20667`. It is not committed until ChatGPT reviews it and the Author authorizes the commit.
