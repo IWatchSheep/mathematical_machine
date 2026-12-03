@@ -34,3 +34,7 @@ project04_row1_boundaries/evidence/v1.0.0/candidate/CANDIDATE.txt -text
 project04_row1_boundaries/evidence/v1.0.0/proposed/records/** -text
 project04_row1_boundaries/evidence/v1.0.0/proposed/records_index.json -text
 project04_row1_boundaries/evidence/v1.0.0/proposed/make_release_records.py text eol=lf
+project05_trajectories/*.py text eol=lf
+project05_trajectories/tests/*.py text eol=lf
+project05_trajectories/container/*.py text eol=lf
+project05_trajectories/container/*.json -text

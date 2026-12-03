@@ -1,6 +1,10 @@
-# PROJECT-05 interface — stage 1 mathematical core
+# PROJECT-05 interface — trajectories
 
-**Interface version:** 0.1.0. This is the mathematical core only. There is no artifact, container, or command executable.
+**Interface version:** 0.2.0 for the three commands. The stage 1 function contract below was reviewed as 0.1.0 and is unchanged.
+
+**Stage 1 status, as reviewed:** accepted and committed locally as `219db56f704c3e545bf452923a1869a50ad6c4e6`. That commit has not been pushed.
+
+**Current status:** stage 2, the production container and the commands, is prepared for review and is not committed. `core.py` is still SHA-256 `e3b1006e9f8a1a6666992b64d1d59a605af4beffdf634f0e5e5ec451454bb2d7`. The published README still says PROJECT-05 has not been started. This stage does not edit it.
 
 **Source:** README §C PROJECT-05, §F.3 Stage D, §F.5.2 M-D1 through M-D7, §F.5.3 N-8, §G.5.5, and the propositions those sections cite (02 Props. 13–16, 02a K6a, 06 Props. 5.1–5.4). The arguments are in `PROOFS.md`.
 
@@ -49,10 +53,30 @@ A float, Boolean, decimal, string, or `Fraction` used as a column count or facto
 
 `P05.E1` is a `ValueError`: an empty composition, a part below 1, a sum different from `n1`, `n` or `factor` below 1, a container that is not a list or tuple, an empty curve id, or fewer than two supplied heights.
 
-## Not in this stage
+## Not in stage 1
 
-No JSON command, no `SourceRef`, no executable, and no edit to PROJECT-01 through PROJECT-04. The published README still says PROJECT-05 has not been started. This core does not edit it.
+No JSON command, no `SourceRef`, no executable, and no edit to PROJECT-01 through PROJECT-04. The published README still says PROJECT-05 has not been started. The stage 1 core does not edit it.
 
 ## Limits
 
 Supplied heights are classified as given. The core does not fill a gap or fit a composition to them. Two samples are affine because they have no second difference; that does not prove an unsampled curve was straight. No pitch or emotion is inferred. The census is an exact enumeration.
+
+## Stage 2 commands
+
+```text
+python -m project05_trajectories.cli trajectory --input <file> --output <file>
+python -m project05_trajectories.cli refine --input <file> --output <file>
+python -m project05_trajectories.cli census --input <file> --output <file>
+```
+
+The container `project05.io` 0.2.0 is approved at every start. The frozen sorter checks the request and the result. `core.py` does every calculation. It is the accepted file, SHA-256 `e3b1006e9f8a1a6666992b64d1d59a605af4beffdf634f0e5e5ec451454bb2d7`, from local commit `219db56f704c3e545bf452923a1869a50ad6c4e6`.
+
+`trajectory` takes one or more curves. The result has the curves, the knots, both sample sequences, both second-difference sequences, and both shapes. A one-column curve has an empty second-difference field. Heights stay exact rationals in `[0, 1]`. A second difference is a rational and may be negative.
+
+`refine` takes one curve and a positive integer factor. The result has the original curve and the refined curve, their knots, samples, and shapes, and one refinement row. The refined curve id is the original id, `.f`, and the factor. An id that is not a legal identifier is `P05.E1`. The polygon comparison is reported from the calculation. The staircase comparison is reported from the calculation and may be false. The result has no second-difference field.
+
+`census` takes a positive integer `n` and returns four polygon rows, including a zero count. The classes are affine, convex, concave, and mixed. `n` above 20 is an engineering size limit: the count is still defined, and the command reports unsupported input. It does not change the core.
+
+A `SourceRef` on a request curve is copied onto every result row derived from that curve. Role `terminal_span` is kept when `n1` comes from a valid PROJECT-04 terminal. The source document, table, key, origin, and source run are not rewritten to this request. The same relationship is kept once. A conflicting origin or source run is a provenance error. A row with no `SourceRef` adds none. `refine` carries the request curve's sources onto both curves and onto the refinement row. `census` has no source row and invents none.
+
+A composition that does not sum to `n1` is `P05.E1` from the core. An empty composition, a part at or below zero, and a factor at or below zero are rejected by the sorter before the core runs. The adapter keeps that sorter sentence and adds `P05.E1`. A nonpositive `n1`, a nonpositive census `n`, a repeated curve id, a float, and a Boolean are input errors and are not named `P05.E1`. Each of these exits 2 and writes an error document and a problems CSV. A generated identifier longer than 64 characters is `P05.E1`, not an internal error.
