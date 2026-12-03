@@ -1,11 +1,13 @@
 # PROJECT-07 interface
 
 **Artifact:** `project07_main_terminal_journeys`. Stage 1 core, version 0.1.0.
-Stage 2 container `project07.io`, version 0.2.0.
+Stage 2 container `project07.io`, version 0.2.0. **Artifact version:** 1.0.0,
+accepted and published (completion record §8 and §9), commit
+`5fc4ce7e67d99dd4fa45fe330d5939ef1a9cd02a`.
 
-**Current status:** version 1.0.0 is technically accepted. Publication is
-pending (completion record §8). The publication set is staged and is not
-committed. `core.py` is still SHA-256
+**Current status:** published in commit
+`5fc4ce7e67d99dd4fa45fe330d5939ef1a9cd02a`. Local `main` and `origin/main` are
+both that commit. `core.py` is still SHA-256
 `71ba9968f25cd06393fd7ecc6d21d758e7eb822bc87bdacaec2d99a9c46cf392`. The
 executable was not rebuilt. PROJECT-08 has not been started.
 
@@ -122,7 +124,7 @@ modified.
 ## 8. Technical acceptance, publication pending
 
 Completion record §8 records full technical approval of version 1.0.0.
-Publication of this record and the release evidence is pending the Author's
-authorization. The publication set is staged and is not committed. The trusted
-index bytes and the indexed limitations were not changed. The executable was
-not rebuilt. PROJECT-08 has not been started.
+Section 9 records publication in commit
+`5fc4ce7e67d99dd4fa45fe330d5939ef1a9cd02a`. The trusted index bytes and the
+indexed limitations were not changed. Earlier sentences record the checkpoints
+at which publication was still pending. PROJECT-08 has not been started.
