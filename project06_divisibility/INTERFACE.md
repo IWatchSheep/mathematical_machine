@@ -1,0 +1,70 @@
+# PROJECT-06 interface — divisibility and counting identities
+
+**Interface version:** 0.1.0 for the stage 1 functions.
+
+**Current status:** stage 1 mathematical core, prepared for review. Not committed. The executable has not been built. PROJECT-07 has not been started.
+
+**Source:** README §C PROJECT-06, §F.3 Stage E, §F.5.2 M-E1 through M-E4, §F.5.3 N-8, §G.5.6, §G.7.2 stage E, and the arguments those sections cite (03a B1–B3, 04a M11, 05 Bijections 3.1 and 4.1, 06 §5). The arguments are in `PROOFS.md`.
+
+## Functions
+
+```python
+from project06_divisibility import arithmetic, counting, verify_affine_census
+
+counting(12)
+arithmetic(
+    (
+        ("n1", 6, "terminal-count"),
+        ("ell", 12, "cycle-count"),
+        ("m", 4, "row-units"),
+        ("n", 3, "row-units"),
+    ),
+    pairs=(("row-pair", "m", "n"),),
+)
+verify_affine_census(6)
+```
+
+| Spec command | Function | Result |
+|---|---|---|
+| `arithmetic` on one integer | `counting(value)` | divisors, prime powers, class, factor pairs, coprime pairs, square factors, the square-factor terms, and affine structures |
+| `arithmetic` | `arithmetic(integers, pairs=())` | the same rows for every supplied integer, then one pair check per requested pair |
+| P06.V6 | `verify_affine_census(value)` | `tau`, PROJECT-05's affine census count, and whether they are equal |
+
+`counting(value).affine_structures` is the same ordered list as `factor_pairs`: `(J, c)` with `J` running through the divisors.
+
+## Objects
+
+- `Integer`: `integer_id`, positive `value`, and `role`. The roles are `terminal-count`, `cycle-count`, `row-units`, and `other`. Every integer is analysed in full. The role keeps `N_1`, `ℓ`, and the row-unit widths apart.
+- `Divisor`: `d`, increasing.
+- `PrimePower`: prime `p` and `exponent`. `N = 1` has none. `omega` is the number of these rows, and `B = 2^omega`.
+- `ClassRow`: `classification` is `unit`, `prime`, or `composite`; `tau`; `omega`; `B`; `squarefree`.
+- `FactorPair` and `AffineStructure`: `(a, b)` and `(J, c)` with the product equal to the value.
+- `CoprimePair`: a factor pair whose gcd is `1`.
+- `SquareFactor`: `(d, u, v)` from `d = gcd(a, b)`, in the same order as the factor pairs. `d^2 · u · v` equals the value and `gcd(u, v) = 1`.
+- `SquareTerm`: one summand `B(N / d^2)` for each `d` with `d^2` dividing `N`. Their `B` values add to `tau`.
+- `PairCheck`: `coprime`, `product`, and, only when exactly one supplied integer has that product and the role `cycle-count`, `product_integer_id` and `is_coprime_pair_of_product`. Otherwise those two fields are `None`.
+
+## Rules the core checks
+
+- The prime factorization and PROJECT-01's trial divisors are the same list.
+- `tau` equals PROJECT-01's equal-partition count, the number of factor pairs, the number of affine structures, and the number of square factors.
+- The number of coprime pairs equals `2^omega`.
+- `squarefree` is true exactly when `B = tau`.
+- The square-factor terms add to `tau`.
+- When the cycle-count integer of the product is unique, `(m, n)` is one of its coprime pairs exactly when `gcd(m, n) = 1`.
+
+`verify_affine_census` is exhaustive for the integer it is given. PROJECT-05 classifies every composition. The tests call it for `1` through `12`.
+
+## Errors
+
+`InputError` is P06.E1, a `ValueError`. It is raised for a value that is not a positive `int`, including a Boolean, a float, a `Fraction`, and a string; for an empty integer list; for a duplicate `integer_id` or `pair_id`; for an empty id; for a role outside the four names; and for a pair that names an id that was not supplied.
+
+## Not in stage 1
+
+No JSON command, no `SourceRef`, no executable, and no edit to PROJECT-01 through PROJECT-05. The published README still says PROJECT-06 has not been started. This core does not edit it.
+
+## Limits
+
+The proved identities are in `PROOFS.md` and apply to every positive integer. The enumeration tests stop at `240`. The census comparison stops at `12`. Those bounds are the ranges that were run, not limits of the theorems.
+
+The zeta identities are reference material. This core does not compute a density or a zeta value, and it makes no claim about the Riemann hypothesis. `N_1` and `ℓ` are not identified with each other.
