@@ -1,10 +1,10 @@
 # PROJECT-05 interface — trajectories
 
-**Interface version:** 0.2.0 for the three commands. The stage 1 function contract below was reviewed as 0.1.0 and is unchanged.
+**Interface version:** 0.2.0 for the three commands. **Artifact version:** 1.0.0, accepted and published (completion record §9 and §10), commit `9ff243f9614d5affa33a11f7cde505b9ed144f02`. The stage 1 function contract below was reviewed as 0.1.0 and is unchanged.
 
 **Stage 1 status, as reviewed:** accepted and committed locally as `219db56f704c3e545bf452923a1869a50ad6c4e6`. That commit has not been pushed.
 
-**Current status:** version 1.0.0 is technically accepted. Publication is pending (completion record §9). The publication set is staged and is not committed. `core.py` is still SHA-256 `e3b1006e9f8a1a6666992b64d1d59a605af4beffdf634f0e5e5ec451454bb2d7`. The executable was not rebuilt. PROJECT-06 has not been started.
+**Current status:** published in commit `9ff243f9614d5affa33a11f7cde505b9ed144f02`. Local `main` and `origin/main` are both that commit. `core.py` is still SHA-256 `e3b1006e9f8a1a6666992b64d1d59a605af4beffdf634f0e5e5ec451454bb2d7`. The executable was not rebuilt. PROJECT-06 has not been started.
 
 **Source:** README §C PROJECT-05, §F.3 Stage D, §F.5.2 M-D1 through M-D7, §F.5.3 N-8, §G.5.5, and the propositions those sections cite (02 Props. 13–16, 02a K6a, 06 Props. 5.1–5.4). The arguments are in `PROOFS.md`.
 
@@ -89,4 +89,4 @@ The expanded records index `73f5d14137d49aebafdad4686adf41a8b38af3363f8df9f7f020
 
 ## 9. Technical acceptance, publication pending
 
-Completion record §9 records full technical approval of version 1.0.0. Publication of this record and the release evidence is pending the Author's authorization. The trusted index bytes and the indexed limitations were not changed. PROJECT-06 has not been started.
+Completion record §9 records full technical approval of version 1.0.0. Section 10 records publication in commit `9ff243f9614d5affa33a11f7cde505b9ed144f02`. The trusted index bytes and the indexed limitations were not changed. Earlier sentences record the checkpoints at which publication was still pending. PROJECT-06 has not been started.
