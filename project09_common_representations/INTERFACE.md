@@ -18,6 +18,11 @@ designated trusted. The seven-record candidate index is preserved separately.
 Both permanent backups verified, and the external backup was restored with
 `dist/` unavailable. PROJECT-10 has not been started.
 
+**Current status:** accepted and published (completion record §8 and §9),
+commit `8971a7d33c1a05a1b6215637c89717300e45e4e7`. Local `main` and
+`origin/main` are both that commit. The executable was not rebuilt. The
+trusted index bytes are unchanged. PROJECT-10 has not been started.
+
 ## project
 
 `project` reads fixture rows that upstream components have already computed.
@@ -105,7 +110,7 @@ sorter sentences keep their own names. The frozen sorter is not modified.
 ## 8. Technical acceptance, publication pending
 
 Completion record §8 records full technical approval of version 1.0.0.
-Publication of this record and the release evidence is pending the Author's
-authorization. The trusted index bytes and the indexed limitations were not
-changed. Earlier sentences record the checkpoints at which publication was
-still pending. PROJECT-10 has not been started.
+Section 9 records publication in commit
+`8971a7d33c1a05a1b6215637c89717300e45e4e7`. The trusted index bytes and the
+indexed limitations were not changed. Earlier sentences record the checkpoints
+at which publication was still pending. PROJECT-10 has not been started.
