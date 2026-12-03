@@ -1,0 +1,71 @@
+221 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.10
+221 INFO: Python: 3.15.2
+246 INFO: Platform: Windows-11-10.0.26300-SP0
+246 INFO: Python environment: <repo>\build\env-pyinstaller
+247 INFO: wrote <repo>\build\stage\p08-rev-76d587a\project08_v1.0.0.spec
+250 INFO: Removing temporary files and cleaning cache in <home>\AppData\Local\pyinstaller
+261 INFO: Module search paths (PYTHONPATH):
+['<repo>\\build\\stage\\p08-rev-76d587a\\src',
+ '<repo>\\build\\stage\\p08-rev-76d587a\\src',
+ 'C:\\Program Files\\Python315\\python315.zip',
+ 'C:\\Program Files\\Python315\\DLLs',
+ 'C:\\Program Files\\Python315\\Lib',
+ 'C:\\Program Files\\Python315',
+ '<repo>\\build\\env-pyinstaller',
+ '<repo>\\build\\env-pyinstaller\\Lib\\site-packages',
+ '<repo>\\build\\stage\\p08-rev-76d587a\\src']
+615 INFO: Appending 'datas' from .spec
+616 INFO: checking Analysis
+616 INFO: Building Analysis because Analysis-00.toc is non existent
+616 INFO: Looking for Python shared library...
+616 INFO: Using Python shared library: C:\Program Files\Python315\python315.dll
+616 INFO: Running Analysis Analysis-00.toc
+616 INFO: Target bytecode optimization level: 0
+616 INFO: Initializing module dependency graph...
+618 INFO: Initializing module graph hook caches...
+633 INFO: Analyzing modules for base_library.zip ...
+2014 INFO: Processing standard module hook 'hook-encodings.py' from '<repo>\\build\\env-pyinstaller\\Lib\\site-packages\\PyInstaller\\hooks'
+2680 INFO: Processing standard module hook 'hook-math.py' from '<repo>\\build\\env-pyinstaller\\Lib\\site-packages\\PyInstaller\\hooks'
+4943 INFO: Processing standard module hook 'hook-difflib.py' from '<repo>\\build\\env-pyinstaller\\Lib\\site-packages\\PyInstaller\\hooks'
+4957 INFO: Processing standard module hook 'hook-heapq.py' from '<repo>\\build\\env-pyinstaller\\Lib\\site-packages\\PyInstaller\\hooks'
+5101 INFO: Processing standard module hook 'hook-pickle.py' from '<repo>\\build\\env-pyinstaller\\Lib\\site-packages\\PyInstaller\\hooks'
+6089 INFO: Caching module dependency graph...
+6114 INFO: Analyzing <repo>\build\stage\p08-rev-76d587a\src\p08_exe_entry.py
+6617 INFO: Processing standard module hook 'hook-platform.py' from '<repo>\\build\\env-pyinstaller\\Lib\\site-packages\\PyInstaller\\hooks'
+6663 INFO: Processing standard module hook 'hook-sysconfig.py' from '<repo>\\build\\env-pyinstaller\\Lib\\site-packages\\PyInstaller\\hooks'
+6669 INFO: Processing standard module hook 'hook-_ctypes.py' from '<repo>\\build\\env-pyinstaller\\Lib\\site-packages\\PyInstaller\\hooks'
+6835 INFO: Processing module hooks (post-graph stage)...
+6852 INFO: Performing binary vs. data reclassification (3 entries)
+6853 INFO: Looking for ctypes DLLs
+6865 INFO: Analyzing run-time hooks ...
+6866 INFO: Including run-time hook 'pyi_rth_inspect.py' from '<repo>\\build\\env-pyinstaller\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+6871 INFO: Creating base_library.zip...
+6888 INFO: Looking for dynamic libraries
+7205 INFO: Extra DLL search directories (AddDllDirectory): []
+7205 INFO: Extra DLL search directories (PATH): []
+7369 INFO: Warnings written to <repo>\build\stage\p08-rev-76d587a\work\project08_v1.0.0\warn-project08_v1.0.0.txt
+7384 INFO: Graph cross-reference written to <repo>\build\stage\p08-rev-76d587a\work\project08_v1.0.0\xref-project08_v1.0.0.html
+7400 INFO: checking PYZ
+7400 INFO: Building PYZ because PYZ-00.toc is non existent
+7400 INFO: Building PYZ (ZlibArchive) <repo>\build\stage\p08-rev-76d587a\work\project08_v1.0.0\PYZ-00.pyz
+7518 INFO: Building PYZ (ZlibArchive) <repo>\build\stage\p08-rev-76d587a\work\project08_v1.0.0\PYZ-00.pyz completed successfully.
+7523 INFO: checking PKG
+7523 INFO: Building PKG because PKG-00.toc is non existent
+7523 INFO: Building PKG (CArchive) project08_v1.0.0.pkg
+7542 INFO: Building PKG (CArchive) project08_v1.0.0.pkg completed successfully.
+7543 INFO: Bootloader <repo>\build\env-pyinstaller\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+7543 INFO: checking EXE
+7543 INFO: Building EXE because EXE-00.toc is non existent
+7543 INFO: Building EXE from EXE-00.toc
+7543 INFO: Copying bootloader EXE to <repo>\build\stage\p08-rev-76d587a\work\project08_v1.0.0\project08_v1.0.0.exe
+7550 INFO: Copying icon to EXE
+7593 INFO: Copying 0 resources to EXE
+7593 INFO: Embedding manifest in EXE
+7629 INFO: Appending PKG archive to EXE
+7694 INFO: Fixing EXE headers
+7881 INFO: Building EXE from EXE-00.toc completed successfully.
+7883 INFO: checking COLLECT
+7883 INFO: Building COLLECT because COLLECT-00.toc is non existent
+7884 INFO: Building COLLECT COLLECT-00.toc
+8015 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+8016 INFO: Build complete! The results are available in: <repo>\build\stage\p08-rev-76d587a\pyinstaller-dist

@@ -1,0 +1,7 @@
+This folder is review evidence for the PROJECT-08 1.0.0 candidate executable.
+The records index is not trusted configuration.
+The executable remains at build/stage/p08-rev-76d587a/release/project08/v1.0.0/.
+It has not been copied to dist/ and no permanent backup has been made.
+manifest f1b8cc29c57ec75fea67ede13f4cb70d0ec412a1a3610f7ae48975fb28c36ce7
+executable 9c899560734a267ae5611c41613067a284d33413e5dfc8e8552ec74b7ce49399
+records index abbd1441ba6c2fe67bdf29b146abd81d3dd874834ff9cb673dc50798cb699141

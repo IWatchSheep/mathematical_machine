@@ -1,0 +1,26 @@
+check,result
+"build from the packaging commit, pinned PyInstaller 6.22.3, CPython 3.15.2, refusals passed",passed
+INFRA-02 verify_artifact of the staged release,"22 files, 0 findings"
+source launcher and native executable tests,OK; run 29
+accepted PROJECT-01 executable,d1e197682d49b27edb53131d48538bb0b266344ca98134233482d6fef07f476e unchanged
+accepted PROJECT-01 manifest,e0436267d18a65c08d91924d8b5219e74323520669220dbc4e0eb15023bb5427 unchanged
+accepted PROJECT-02 executable,fa9799fab0038078d956b339a003b61ec7e480b39422e6c47b758ca681ba1010 unchanged
+accepted PROJECT-02 manifest,52ee92bad2c9fb9de5f4661db65ff9344632713fb53a0b09cf0af8424969b9e4 unchanged
+accepted PROJECT-02 records index,e1da95da7bfcfdf86c5696be3ed6f7e2a6f029beb7f72da0bf260bcbbebb5992 unchanged
+accepted PROJECT-03 executable,797c57d10a5a3321912615a4e3dd4d20d903aaf4c26942a80f769a749ee3ce9c unchanged
+accepted PROJECT-03 manifest,12eaf1e40232ede3fde049d21cb0274d72a0c847526501666c455a9908cba370 unchanged
+accepted PROJECT-03 records indexes,candidate and proposed indexes unchanged
+accepted PROJECT-04 executable,dd82653ef54efc746e4348ad213141c658bd7d4ebe21b6eaeb5a28ec21356b9a unchanged
+accepted PROJECT-04 manifest,8ba70042a5af29a33b00ad13ceac350f3f3b47197cbc2dea569561af80f75891 unchanged
+accepted PROJECT-04 records indexes,candidate index and trusted proposed index unchanged
+accepted PROJECT-05 executable,0e6050dd125a1aee2d9110d9932dd4739f35113388343b61abf5b612fac3ea8d unchanged
+accepted PROJECT-05 manifest,eb71a1d9ac48b5cabde5112b453144d4da07bd5f0c1e4cbc7a5c8d9431818826 unchanged
+accepted PROJECT-05 records indexes,candidate index and trusted proposed index unchanged
+accepted PROJECT-06 executable,10f3725089b598fa23dd9d23d4ae750adc33684e8b797a1a4b9a5a7b2149cc87 unchanged
+accepted PROJECT-06 manifest,06f105df19a8a221fad4aa10b5caea5bf3184827e8267ef1519b3eaec857c189 unchanged
+accepted PROJECT-06 records indexes,candidate index and trusted proposed index unchanged
+accepted PROJECT-07 executable,57f22adb19ca75615a1d17f2a1acbb470b322c20ef52da73d01987a6b02df6be unchanged
+accepted PROJECT-07 manifest,13017c1cd993a21dc5b0211f027fa0f66def6c0da78c7924b3cd57a3e9f82028 unchanged
+accepted PROJECT-07 records indexes,candidate index and trusted proposed index unchanged
+copy into dist and permanent backup,not done
+records index,not trusted

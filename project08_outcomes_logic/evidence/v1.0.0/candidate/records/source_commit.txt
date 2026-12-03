@@ -1,0 +1,8 @@
+source_commit: 76d587a01340ebbf205c79be576cc0bb1e4f78af
+parent_commit: d1aca7a0e8ff25475c5bf2dccd46e9190367399b
+stage 2 accepted archive: b575e63abc8119176e7b2fbc1ff57841652c1e1a11db45d7099a34a5077fc1a7
+built with --source 76d587a01340ebbf205c79be576cc0bb1e4f78af
+source fingerprint: 56dcbe4d39d17ce2763542b3b7959cc277ff06700fa73000befc7e2d71c3dfe3 (114 files)
+not pushed
+candidate only; this records index is not trusted configuration
+not copied to dist; no permanent backup

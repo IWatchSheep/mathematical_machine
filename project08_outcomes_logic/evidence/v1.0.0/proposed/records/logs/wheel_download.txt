@@ -1,0 +1,22 @@
+Collecting pyinstaller==6.22.3 (from -r <repo>\project01_ordered_units\packaging\requirements-build.txt (line 8))
+  Using cached pyinstaller-6.22.3-py3-none-win_amd64.whl (1.5 MB)
+Collecting altgraph==0.17.5 (from -r <repo>\project01_ordered_units\packaging\requirements-build.txt (line 9))
+  Using cached altgraph-0.17.5-py2.py3-none-any.whl (21 kB)
+Collecting packaging==26.4 (from -r <repo>\project01_ordered_units\packaging\requirements-build.txt (line 10))
+  Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Collecting pefile==2024.8.26 (from -r <repo>\project01_ordered_units\packaging\requirements-build.txt (line 11))
+  Using cached pefile-2024.8.26-py3-none-any.whl (74 kB)
+Collecting pyinstaller-hooks-contrib==2026.10 (from -r <repo>\project01_ordered_units\packaging\requirements-build.txt (line 12))
+  Using cached pyinstaller_hooks_contrib-2026.10-py3-none-any.whl (463 kB)
+Collecting pywin32-ctypes==0.2.3 (from -r <repo>\project01_ordered_units\packaging\requirements-build.txt (line 13))
+  Using cached pywin32_ctypes-0.2.3-py3-none-any.whl (30 kB)
+Collecting setuptools==84.2.1 (from -r <repo>\project01_ordered_units\packaging\requirements-build.txt (line 14))
+  Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+Saved <temp>\p08wheels-f9x3hn4_\pyinstaller-6.22.3-py3-none-win_amd64.whl
+Saved <temp>\p08wheels-f9x3hn4_\altgraph-0.17.5-py2.py3-none-any.whl
+Saved <temp>\p08wheels-f9x3hn4_\packaging-26.4-py3-none-any.whl
+Saved <temp>\p08wheels-f9x3hn4_\pefile-2024.8.26-py3-none-any.whl
+Saved <temp>\p08wheels-f9x3hn4_\pyinstaller_hooks_contrib-2026.10-py3-none-any.whl
+Saved <temp>\p08wheels-f9x3hn4_\pywin32_ctypes-0.2.3-py3-none-any.whl
+Saved <temp>\p08wheels-f9x3hn4_\setuptools-84.2.1-py3-none-any.whl
+Successfully downloaded pyinstaller altgraph packaging pefile pyinstaller-hooks-contrib pywin32-ctypes setuptools

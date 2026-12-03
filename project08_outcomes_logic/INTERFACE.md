@@ -1,7 +1,9 @@
 # PROJECT-08 interface
 
-Stage 1 is a Python function for one PROJECT-07 journey and a Python function
-for one catalogue. There is no command, no container, and no executable.
+Stage 2 container `project08.io`, version 0.2.0. **Artifact version:** 1.0.0,
+technically accepted (completion record §8). Publication of this record and
+the release evidence is pending. The executable was not rebuilt. The trusted
+index bytes are unchanged. PROJECT-09 has not been started.
 
 ## outcome
 
@@ -98,6 +100,23 @@ modified. A Boolean or a float keeps the sorter's own sentence.
 ## Limits
 
 The command does not open an upstream document. It checks the SourceRef
-identity carried in this request. There is no executable. The published README
-still lists PROJECT-08 as planned. Stage 1 is committed. Stage 2 is prepared
-for review and is not committed.
+identity carried in this request.
+
+## Executable
+
+The onedir executable is `project08_v1.0.0`. Its commands are `outcome` and
+`catalogue`. Interface version 0.2.0. Artifact version 1.0.0. It was built
+once from commit `76d587a01340ebbf205c79be576cc0bb1e4f78af` and copied to
+`dist/project08/v1.0.0/` without a rebuild. The expanded records index is
+designated trusted. The seven-record candidate index is preserved separately.
+Native acceptance of the restored external backup included the three corrected
+source-identity refusals. No permanent backup was overwritten. The local
+commits are not pushed. PROJECT-09 has not been started.
+
+## 8. Technical acceptance, publication pending
+
+Completion record §8 records full technical approval of version 1.0.0.
+Publication of this record and the release evidence is pending the Author's
+authorization. The trusted index bytes and the indexed limitations were not
+changed. Earlier sentences record the checkpoints at which publication was
+still pending. PROJECT-09 has not been started.

@@ -1,0 +1,19 @@
+test_a_bool_is_not_labeled_p08_e1 (project08_outcomes_logic.tests.test_executable.NativeOnedir.test_a_bool_is_not_labeled_p08_e1) ... ok
+test_a_conflicting_source_run_is_refused (project08_outcomes_logic.tests.test_executable.NativeOnedir.test_a_conflicting_source_run_is_refused) ... ok
+test_a_disagreeing_shape_is_not_replaced (project08_outcomes_logic.tests.test_executable.NativeOnedir.test_a_disagreeing_shape_is_not_replaced) ... ok
+test_a_second_upstream_curve_is_refused (project08_outcomes_logic.tests.test_executable.NativeOnedir.test_a_second_upstream_curve_is_refused) ... ok
+test_an_unrelated_shape_key_field_is_refused (project08_outcomes_logic.tests.test_executable.NativeOnedir.test_an_unrelated_shape_key_field_is_refused) ... ok
+test_identical_relationships_are_kept_once (project08_outcomes_logic.tests.test_executable.NativeOnedir.test_identical_relationships_are_kept_once) ... ok
+test_the_catalogue_runs (project08_outcomes_logic.tests.test_executable.NativeOnedir.test_the_catalogue_runs) ... ok
+test_the_master_outcome_runs (project08_outcomes_logic.tests.test_executable.NativeOnedir.test_the_master_outcome_runs) ... ok
+test_the_shape_source_must_use_the_curve_document (project08_outcomes_logic.tests.test_executable.NativeOnedir.test_the_shape_source_must_use_the_curve_document) ... ok
+test_altered_manifest (project08_outcomes_logic.tests.test_executable.NativeOnedirTampering.test_altered_manifest) ... ok
+test_intact_artifact_runs (project08_outcomes_logic.tests.test_executable.NativeOnedirTampering.test_intact_artifact_runs) ... ok
+test_missing_file (project08_outcomes_logic.tests.test_executable.NativeOnedirTampering.test_missing_file) ... ok
+test_modified_file (project08_outcomes_logic.tests.test_executable.NativeOnedirTampering.test_modified_file) ... ok
+test_unexpected_file (project08_outcomes_logic.tests.test_executable.NativeOnedirTampering.test_unexpected_file) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 7.733s
+
+OK

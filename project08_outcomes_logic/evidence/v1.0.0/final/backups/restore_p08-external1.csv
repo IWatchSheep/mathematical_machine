@@ -1,0 +1,10 @@
+step,check,result,detail
+1,permanent backup verified before the restore,pass,"22 artifact files, findings 0"
+2,restored copy verified,pass,"22 artifact files, findings 0"
+3,dist/ renamed away during the tests,pass,the original executable is not reachable
+4,14 native acceptance tests on the restored executable,pass,exit 0; Ran 14 tests in 7.733s; 14 ok; three source-identity cases True
+5,restored copy verified again after the tests,pass,"22 artifact files, findings 0"
+6,dist/ put back and verified,pass,findings []
+7,permanent backup verified again after the restore test,pass,"22 artifact files, findings 0"
+8,original trusted records index unchanged,pass,trusted index bytes
+9,original candidate records index unchanged,pass,seven-record candidate index bytes

@@ -1,0 +1,2 @@
+when,location,files,bytes,manifest_sha256,exe_sha256,findings
+after detailed native tests,staged release,22,21983783,f1b8cc29c57ec75fea67ede13f4cb70d0ec412a1a3610f7ae48975fb28c36ce7,9c899560734a267ae5611c41613067a284d33413e5dfc8e8552ec74b7ce49399,0
