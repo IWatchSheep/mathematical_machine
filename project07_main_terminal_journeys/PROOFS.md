@@ -141,8 +141,34 @@ Paths that do not meet at an edge cannot be concatenated inside this graph.
 The sequence `(A, M)` has no edge `A → M`, so it is P07.E1 rather than a
 journey of either non-existence status.
 
-## What this stage does not claim
+## What Stage 1 does not claim
 
 It does not claim an outcome, a valence, or a catalogue. Those are later work.
-It does not claim that a container or a command-line journey exists. The
-function above is the Stage 1 operation.
+The function above is the Stage 1 operation.
+
+## Stage 2
+
+The command reads the supplied path indices before it reads the states. Those
+indices must be exactly `0, 1, ..., n - 1`. A missing index, including a final
+index that is not `n - 1`, and a sequence that does not start at zero are both
+input errors. The command stops and does not give the core a renumbered path.
+A path whose indices are those values in another row order is sorted by index.
+That sort does not change the sequence the indices name.
+
+The command reads the supplied curve and knots before it calls the core. The
+knots of a composition are the PROJECT-05 knots of that same composition. The
+supplied rows are accepted only when they are exactly those knots. Otherwise
+the command stops. It does not pass a corrected composition to the core, and
+it does not write the computed knots in place of the supplied ones.
+
+A source on a PROJECT-04 group span is copied onto the phase row of each step
+that names that span. The same source, and a source on the step group that
+names the span, is copied onto the produced episode and its skeleton chain.
+Those rows record `n2` and `n3`, and both lengths are read from the phase
+ranges. When no episode is produced, the episode and the chain are absent, and
+the phase sources stay on the phase rows. A source on the terminal, the curve,
+or a knot is copied onto the episode, the skeleton, and the terminal step that
+the row determines. The copy uses the accepted consolidation: the same
+relationship is one row, and a second copy with a different origin or source
+run is refused. A request row with no source contributes none. The source
+document, table, key, and role are the ones that were supplied.

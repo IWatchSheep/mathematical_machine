@@ -1,11 +1,13 @@
 # PROJECT-07 completion record
 
-**Status (2026-12-02): STAGE 1 PREPARED FOR REVIEW.** The mathematical core is
-not committed. Stage 2 has not been started. PROJECT-08 has not been started.
+**Status (2026-12-02): STAGE 2 PREPARED FOR REVIEW.** Stage 1 is local commit
+`87dc56e0a15cfdcea8c18665208652b360cf2232`. That commit is not pushed. The
+journey command is not committed. No executable has been built. PROJECT-08 has
+not been started.
 
 The published specification still records PROJECT-07 as not started. This
-record does not edit that specification. The documentation commit
-`acc5478161fa3a494b54a1309809abfa7901840e` remains the current published commit.
+record does not edit that specification. `origin/main` remains
+`acc5478161fa3a494b54a1309809abfa7901840e`.
 
 ## 1. Scope of this stage
 
@@ -44,5 +46,35 @@ files. No container, command, or executable is part of this stage.
 
 ## 4. Review
 
-This core is at the Stage 1 mathematical review checkpoint. The review archive
-is not permission to commit it, to begin Stage 2, or to begin PROJECT-08.
+This section records the Stage 1 checkpoint. ChatGPT accepted archive
+`280da039960c26c716c3e7f98fbec1124bb95d3a5a77763ad01671ad0a38e0f2`. The Author
+then authorized the local Stage 1 commit and Stage 2 through this review.
+
+## 5. Stage 2 command
+
+`python -m project07_main_terminal_journeys.cli journey --input <file> --output <file>`
+
+Container `project07.io` 0.2.0. The rules are SHA-256
+`5fff3f6cf896bffe75235f3b9baa35d96b19fe7e990966415aeebae68747df7b`. The reference
+is SHA-256 `c778b5cf345e6307e920dbebdf2229347355d19e53ad4b034f31fac13758a207`.
+`core.py` is unchanged: SHA-256
+`71ba9968f25cd06393fd7ecc6d21d758e7eb822bc87bdacaec2d99a9c46cf392`.
+
+The command checks a supplied curve's knots against that composition before it
+calls the core. A disagreement is an input error. The knots are not replaced.
+The supplied path indices must be `0, 1, ..., n - 1` before the states are
+read. A gap or a nonzero start is an input error named P07.E1. A valid path
+may arrive unsorted.
+
+PROJECT-04 and PROJECT-05 source identities are copied onto the derived rows
+with PROJECT-04's consolidation. A StepGroup or GroupSpan that determines a
+phase is also copied onto the produced episode and its skeleton chain. When no
+episode is produced, those sources stay on the phase. A missing source adds
+none. The same relationship is kept once. Conflicting origin or source run is
+refused.
+
+An unknown state, a step group with no span, and a repeated group span are
+sorter rejections named P07.E1. The frozen sorter was not modified.
+
+The command tests are in `tests/test_cli.py`. Together with the 24 core checks,
+the package has 47 tests.

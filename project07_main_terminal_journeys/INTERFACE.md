@@ -1,13 +1,47 @@
-# PROJECT-07 interface — Stage 1
+# PROJECT-07 interface
 
-**Artifact:** `project07_main_terminal_journeys`, mathematical core, version 0.1.0.
+**Artifact:** `project07_main_terminal_journeys`. Stage 1 core, version 0.1.0.
+Stage 2 container `project07.io`, version 0.2.0.
 
-**Current status:** Stage 1 is prepared for mathematical review. It is not
-committed. The published specification still records PROJECT-07 as not started.
-This file is the Stage 1 contract. It does not change that specification.
+**Current status:** Stage 1 is local commit
+`87dc56e0a15cfdcea8c18665208652b360cf2232` and is not pushed. Stage 2, the
+`journey` command, is prepared for review and is not committed. The published
+specification still records PROJECT-07 as not started. This file does not
+change that specification. There is no executable.
 
-Stage 1 is one function, `journey`. There is no container, command-line
-program, executable, or records index.
+## Command
+
+```text
+python -m project07_main_terminal_journeys.cli journey --input <file> --output <file>
+```
+
+The request is `JourneyRequest`. The result is `JourneyResult`. The frozen
+sorter checks both. The accepted core classifies the path.
+
+- `states`, `edges`, `goals`, and `path` are the supplied graph and path. The path
+  indices must be exactly `0, 1, ..., n - 1`. A gap or a nonzero start is
+  P07.E1. A valid path may arrive unsorted; the command orders it by index.
+- `step_groups` names each step's group. The phase is not in that row.
+- `group_spans` and `terminal` are PROJECT-04 rows. `terminal` may be absent.
+- `curve` and `knots` are PROJECT-05 rows. Both may be absent. When a curve is
+  supplied, its knots must be the knots of that composition. A disagreement is
+  P07.E1, and the command does not substitute the computed knots.
+- `prefix` is present only for `not-first-arrival`.
+- `terminal_steps`, `episode`, and `chains` are present only when the episode
+  status is `produced`.
+- `first_arrival_index` is present unless the status is `not-arrived`.
+- A SourceRef on a request row is copied onto the derived rows. The source
+  document, table, key, and role stay as supplied. A StepGroup or GroupSpan
+  that determines a phase is also copied onto the produced episode and its
+  skeleton chain. When no episode is produced, those sources stay on the phase.
+
+An unknown state, a step group with no span, and a repeated group span are
+sorter rejections named P07.E1. The sorter's sentence is kept.
+
+## Core
+
+Stage 1 is the function `journey`. The command checks the path indices and the
+knots, then calls it.
 
 ## Request
 
