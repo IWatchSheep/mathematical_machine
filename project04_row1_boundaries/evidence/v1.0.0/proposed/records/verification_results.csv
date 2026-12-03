@@ -1,0 +1,6 @@
+check,executed_by,environment,subject,result,evidence
+build refusal checks and pinned environment; recipe equals the commit,Grok,"Windows 11, build env CPython 3.15.2, PyInstaller 6.22.3",p04-rev-52acc2f,passed (the recorded build ran; this evidence does not rebuild it),build_record.json
+INFRA-02 verify_artifact of the staged release after the detailed native tests,Grok,Windows 11,build/stage/p04-rev-52acc2f/release/project04/v1.0.0,"22 files, 21945536 bytes, 0 findings, executable unchanged",logs/artifact_verify.csv
+source launcher and native executable tests,Grok,"Windows 11 native, CPython 3.15.2",build/stage/p04-rev-52acc2f/release/project04/v1.0.0,OK; run 19,logs/run_native_staged.txt
+downloaded wheel hashes against requirements-build.txt,Grok,"Windows 11, pip download --require-hashes",seven pinned wheels,all seven matched; this is not a byte audit of every installed file,logs/wheel_download.txt
+recoverable git bundle of the packaging commit,Grok,"Windows 11, git bundle and git fsck --full",52acc2f6f1c589eedd648eac1570104044a9ba1c,"clone HEAD matches, fsck exit 0, 67 source files match",logs/project04_source.bundle

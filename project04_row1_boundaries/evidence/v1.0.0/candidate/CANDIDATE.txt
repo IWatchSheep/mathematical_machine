@@ -1,0 +1,7 @@
+This folder is review evidence for the PROJECT-04 1.0.0 candidate executable.
+The records index is not trusted configuration.
+The executable remains at build/stage/p04-rev-52acc2f/release/project04/v1.0.0/.
+It has not been copied to dist/ and no permanent backup has been made.
+manifest 8ba70042a5af29a33b00ad13ceac350f3f3b47197cbc2dea569561af80f75891
+executable dd82653ef54efc746e4348ad213141c658bd7d4ebe21b6eaeb5a28ec21356b9a
+records index a25da3663581da9a265574c76e98b8baafa07885f71ec2cb16c9930d7b96f894

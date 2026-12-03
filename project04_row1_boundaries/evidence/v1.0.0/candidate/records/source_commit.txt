@@ -1,0 +1,8 @@
+source_commit: 52acc2f6f1c589eedd648eac1570104044a9ba1c
+parent_commit: f7bca5648c93c7929a30fc4e5258e964009ccf7d
+stage 2 accepted archive: 840e3d2430cc0571e458625207186edb3dd6853850f12d7d59fef4f983c5ebf7
+built with --source 52acc2f6f1c589eedd648eac1570104044a9ba1c
+source fingerprint: 3a7a79864aba205039e0c64f8c1444a781f63a4959ed912123800b9078873863 (67 files)
+not pushed
+candidate only; this records index is not trusted configuration
+not copied to dist; no permanent backup

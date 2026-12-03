@@ -1,0 +1,24 @@
+test_a_point_off_the_lattice_is_rejected_with_a_problems_csv (project04_row1_boundaries.tests.test_executable.NativeOnedir.test_a_point_off_the_lattice_is_rejected_with_a_problems_csv) ... ok
+test_a_shared_source_is_kept_once (project04_row1_boundaries.tests.test_executable.NativeOnedir.test_a_shared_source_is_kept_once) ... ok
+test_m_prime_under_s_refuses_the_coarse_lattice (project04_row1_boundaries.tests.test_executable.NativeOnedir.test_m_prime_under_s_refuses_the_coarse_lattice) ... ok
+test_the_master_example_runs (project04_row1_boundaries.tests.test_executable.NativeOnedir.test_the_master_example_runs) ... ok
+test_altered_manifest (project04_row1_boundaries.tests.test_executable.NativeOnedirTampering.test_altered_manifest) ... ok
+test_intact_artifact_runs (project04_row1_boundaries.tests.test_executable.NativeOnedirTampering.test_intact_artifact_runs) ... ok
+test_missing_file (project04_row1_boundaries.tests.test_executable.NativeOnedirTampering.test_missing_file) ... ok
+test_modified_file (project04_row1_boundaries.tests.test_executable.NativeOnedirTampering.test_modified_file) ... ok
+test_unexpected_file (project04_row1_boundaries.tests.test_executable.NativeOnedirTampering.test_unexpected_file) ... ok
+test_a_point_off_the_lattice_is_rejected_with_a_problems_csv (project04_row1_boundaries.tests.test_executable.SourceLauncher.test_a_point_off_the_lattice_is_rejected_with_a_problems_csv) ... ok
+test_a_shared_source_is_kept_once (project04_row1_boundaries.tests.test_executable.SourceLauncher.test_a_shared_source_is_kept_once) ... ok
+test_m_prime_under_s_refuses_the_coarse_lattice (project04_row1_boundaries.tests.test_executable.SourceLauncher.test_m_prime_under_s_refuses_the_coarse_lattice) ... ok
+test_the_master_example_runs (project04_row1_boundaries.tests.test_executable.SourceLauncher.test_the_master_example_runs) ... ok
+test_altered_manifest (project04_row1_boundaries.tests.test_executable.SourceLauncherTampering.test_altered_manifest) ... ok
+test_intact_artifact_runs (project04_row1_boundaries.tests.test_executable.SourceLauncherTampering.test_intact_artifact_runs) ... ok
+test_missing_file (project04_row1_boundaries.tests.test_executable.SourceLauncherTampering.test_missing_file) ... ok
+test_modified_file (project04_row1_boundaries.tests.test_executable.SourceLauncherTampering.test_modified_file) ... ok
+test_unexpected_file (project04_row1_boundaries.tests.test_executable.SourceLauncherTampering.test_unexpected_file) ... ok
+test_the_package_reports_artifact_version_source (project04_row1_boundaries.tests.test_executable.SourceProvenance.test_the_package_reports_artifact_version_source) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 6.047s
+
+OK
