@@ -89,3 +89,5 @@ project09_common_representations/evidence/v1.0.0/candidate/CANDIDATE.txt -text
 project09_common_representations/evidence/v1.0.0/proposed/records/** -text
 project09_common_representations/evidence/v1.0.0/proposed/records_index.json -text
 project09_common_representations/evidence/v1.0.0/proposed/make_release_records.py text eol=lf
+project10_integrated_coordinator/*.py text eol=lf
+project10_integrated_coordinator/tests/*.py text eol=lf
