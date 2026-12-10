@@ -1,6 +1,6 @@
 # PROJECT-02 — Completion Record
 
-**Status (2026-12-10): PROJECT-02 version 1.0.1 is accepted (§16). Its authoritative source commit and its release evidence are published (§17). The executable binary is not a Git object and was not uploaded as a GitHub Release asset. Version 1.0.0 remains the previously published executable release and must not be rebuilt.**
+**Status (2026-12-10): PROJECT-02 version 1.0.1 is accepted (§16). Its authoritative source commit and its release evidence are published (§17, §18), publication commit `76cbd2403515c9ce94029c450afe4d5c9ac08032`. The executable binary is not a Git object and was not uploaded as a GitHub Release asset. Version 1.0.0 remains the previously published executable release and must not be rebuilt.**
 
 **Status (2026-12-02): PUBLISHED. PROJECT-02 version 1.0.0 is accepted and published for the verified Windows 11 AMD64 environment (§14, §15), commit `6ce4845ca44002ee6d00d231d13ab3ce54bca9a6`. The accepted executable must not be rebuilt.**
 
@@ -451,3 +451,21 @@ Verified Git blob sizes in that commit: `project09_common_representations/contai
 The historical nine-release checker is not part of this commit and was not modified. Its first trusted-index row remains the version 1.0.0 index `e1da95da7bfcfdf86c5696be3ed6f7e2a6f029beb7f72da0bf260bcbbebb5992`. Version 1.0.1 is not in that checker's release list.
 
 Git author and committer remain the identity already on `main`: `IWatchSheep <171172067+IWatchSheep@users.noreply.github.com>`.
+
+## 18. Confirmed publication identity (2026-12-10)
+
+This section names the publication commit that §17 said would be recorded after `git ls-remote` confirmed `refs/heads/main`. §14, §15, §16 and the publication text in §17 are unchanged. The publication commit was not rewritten.
+
+| Fact | Value |
+|---|---|
+| publication commit | `76cbd2403515c9ce94029c450afe4d5c9ac08032` |
+| parent | `56ad7727cdc823569f4faa22ebec89e809caa5a4` |
+| files in that commit | 60: this completion record and the 59 accepted evidence files |
+| remote | `https://github.com/IWatchSheep/mathematical_machine.git` |
+| branch | `main` |
+| confirmed by | `git ls-remote` of `refs/heads/main` returned that commit |
+| fast-forward | `77ddbcea9394914a9e86550c365bd88385c2ba6b` to `76cbd2403515c9ce94029c450afe4d5c9ac08032` |
+
+That confirmation was made before this follow-up commit. This follow-up records the hash. It does not change the 59 evidence files or the records index `5e9be1559d9d407a18e0bdfb89eaa5421325cb5a7104b688fcb822f112512730`. The executable was not uploaded as a GitHub Release asset and was not rebuilt. Version 1.0.0 remains `fa9799fab0038078d956b339a003b61ec7e480b39422e6c47b758ca681ba1010`.
+
+The source commit `56ad7727cdc823569f4faa22ebec89e809caa5a4` remains unchanged. Its 21 unfinished candidate source paths stay development source. Their executable releases are not accepted.
