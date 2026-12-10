@@ -1,0 +1,19 @@
+component: P02 (PROJECT-02 Independent uniform column fitting)
+interface_version: 1.0.0
+artifact_version: 1.0.1
+source_commit: 56ad7727cdc823569f4faa22ebec89e809caa5a4
+parent_commit: 77ddbcea9394914a9e86550c365bd88385c2ba6b
+commit_tree: f8c8d10db5cd2ffb17b5d2b5f89ab5b1c8cda5ad
+commit_subject: Add the reviewed candidate sources and checkpoint A runner so PROJECT-02 1.0.1 can be built from one local commit.
+accepted_review_archive_sha256: 233631269960e69ad2154fbc3b0d6354059ced15b636eefbb5b1f4d2cca46d24
+source_snapshot_fingerprint: 6194035170b3b6f43018b120c4ffe9ecdfd08e88bad0384cc9cfaeb4ce89f3d1 (45 files, the staged snapshot of committed blobs, entry included)
+entry_sha256: bf01d820328c50f1c244659f73c1f6cfe5619eff6a2079d16b3f41954a4fa1e1
+artifact_manifest_sha256: 06d9d30c7890cb90688ec85f9cc736a7f065a13c55eb760d194610e77081cfee
+exe_sha256: ff2dad5453efeace9f892b69449f778fb27eae3ff9cb0381631d2f71f62333f1
+exe_bytes: 2505076
+records_index: proposed, not trusted, pending independent acceptance
+published: no
+dist_promotion: no
+permanent_backups: this sealed collection is the input to the two designated permanent copies
+full_acceptance: not declared
+accepted_1_0_0_exe_sha256: fa9799fab0038078d956b339a003b61ec7e480b39422e6c47b758ca681ba1010

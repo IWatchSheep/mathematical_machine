@@ -1,0 +1,37 @@
+test_checkpoint_a_names_load_without_running 
+(tools.tests.test_run_all_checks.CheckpointNames.test_checkpoint_a_names_load_without_running) ... ok
+
+test_a_failed_suite_fails_the_run (tools.tests.test_run_all_checks.Execution.test_a_failed_suite_fails_the_run) ... ok
+test_a_mentioned_name_is_not_a_successful_outcome 
+(tools.tests.test_run_all_checks.Execution.test_a_mentioned_name_is_not_a_successful_outcome) ... ok
+test_a_missing_suite_fails_and_starts_no_command 
+(tools.tests.test_run_all_checks.Execution.test_a_missing_suite_fails_and_starts_no_command) ... ok
+test_a_set_environment_is_not_native_success 
+(tools.tests.test_run_all_checks.Execution.test_a_set_environment_is_not_native_success) ... ok
+test_a_skipped_mandatory_test_is_rejected 
+(tools.tests.test_run_all_checks.Execution.test_a_skipped_mandatory_test_is_rejected) ... ok
+test_a_suite_that_omits_a_checkpoint_test_fails 
+(tools.tests.test_run_all_checks.Execution.test_a_suite_that_omits_a_checkpoint_test_fails) ... ok
+test_an_empty_suite_is_rejected (tools.tests.test_run_all_checks.Execution.test_an_empty_suite_is_rejected) ... ok
+test_execute_flag_returns_nonzero_when_the_report_fails 
+(tools.tests.test_run_all_checks.Execution.test_execute_flag_returns_nonzero_when_the_report_fails) ... ok
+test_native_mode_fails_when_a_required_executable_verification_is_skipped 
+(tools.tests.test_run_all_checks.Execution.test_native_mode_fails_when_a_required_executable_verification_is_skipped) 
+... ok
+test_native_mode_requires_successful_outcomes 
+(tools.tests.test_run_all_checks.Execution.test_native_mode_requires_successful_outcomes) ... ok
+test_source_mode_records_executable_skips_without_calling_them_native_passes (tools.tests.test_run_all_checks.Execution
+.test_source_mode_records_executable_skips_without_calling_them_native_passes) ... ok
+test_an_authorized_checkpoint_without_required_tests_is_refused 
+(tools.tests.test_run_all_checks.Plan.test_an_authorized_checkpoint_without_required_tests_is_refused) ... ok
+test_environment_fingerprint_excludes_the_interpreter_path 
+(tools.tests.test_run_all_checks.Plan.test_environment_fingerprint_excludes_the_interpreter_path) ... ok
+test_the_default_prints_a_plan_and_does_not_execute 
+(tools.tests.test_run_all_checks.Plan.test_the_default_prints_a_plan_and_does_not_execute) ... ok
+test_through_b_is_refused_until_authorization_is_extended_in_order 
+(tools.tests.test_run_all_checks.Plan.test_through_b_is_refused_until_authorization_is_extended_in_order) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.458s
+
+OK

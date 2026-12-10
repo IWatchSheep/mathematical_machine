@@ -1,0 +1,49 @@
+{
+ "artifact": {
+  "files": 22,
+  "manifest_sha256": "06d9d30c7890cb90688ec85f9cc736a7f065a13c55eb760d194610e77081cfee",
+  "release_folder": "build/stage/p02-101-56ad7727/release/project02/v1.0.1"
+ },
+ "artifact_version": "1.0.1",
+ "build_python": "3.15.2 (tags/v3.15.2:5e58eaa, Oct 25 2026, 17:27:03) [MSC v.1951 64 bit (AMD64)]",
+ "build_seconds": 15.2,
+ "candidate_present": true,
+ "command": "<repo>\\build\\env-pyinstaller\\Scripts\\python.exe -m PyInstaller --noconfirm --clean --onedir --console --name project02_v1.0.1 --distpath <repo>\\build\\stage\\p02-101-56ad7727\\pyinstaller-dist --workpath <repo>\\build\\stage\\p02-101-56ad7727\\work --specpath <repo>\\build\\stage\\p02-101-56ad7727 --paths <repo>\\build\\stage\\p02-101-56ad7727\\src --add-data <repo>\\build\\stage\\p02-101-56ad7727\\src\\project02_uniform_fitting\\container\\project02_rules.json;project02_uniform_fitting/container --add-data <repo>\\build\\stage\\p02-101-56ad7727\\src\\project02_uniform_fitting\\container\\project02_reference.json;project02_uniform_fitting/container <repo>\\build\\stage\\p02-101-56ad7727\\src\\p02_exe_entry_1_0_1.py",
+ "component": "P02",
+ "development_only": false,
+ "entry": "p02_exe_entry_1_0_1.py",
+ "files": 45,
+ "interface_version": "1.0.0",
+ "label": "p02-101-56ad7727",
+ "mode": "onedir",
+ "platform": "Windows-10-10.0.19045-SP0",
+ "pyinstaller": "6.22.3",
+ "pyinstaller_exit": 0,
+ "recipe_files": [
+  {
+   "path": "project02_uniform_fitting/packaging/build_exe_1_0_1.py",
+   "sha256_at_source": "22056547ba0d8a54368a701c2947b3a4c4a278516d3cd64d7dcbda0c963b7447",
+   "sha256_running": "22056547ba0d8a54368a701c2947b3a4c4a278516d3cd64d7dcbda0c963b7447"
+  },
+  {
+   "path": "tools/candidate_packaging.py",
+   "sha256_at_source": "07101400ce7f275dc2d0a91d85e379c13812c1be09dfc742167e65cc5fedfe4c",
+   "sha256_running": "07101400ce7f275dc2d0a91d85e379c13812c1be09dfc742167e65cc5fedfe4c"
+  },
+  {
+   "path": "project01_ordered_units/packaging/build_exe.py",
+   "sha256_at_source": "d646089dd38c0d11e5eedd1334a396f8b5577fd143a3ab5e20698c6a71a46764",
+   "sha256_running": "d646089dd38c0d11e5eedd1334a396f8b5577fd143a3ab5e20698c6a71a46764"
+  },
+  {
+   "path": "project01_ordered_units/packaging/requirements-build.txt",
+   "sha256_at_source": "9f068d6b47bb951f412cc9c4a05280f2346492129a9e1c4d9efa3769a1da3b38",
+   "sha256_running": "9f068d6b47bb951f412cc9c4a05280f2346492129a9e1c4d9efa3769a1da3b38"
+  }
+ ],
+ "reused_procedure": "project01_ordered_units/packaging/build_exe.py (accepted, unmodified)",
+ "sorter_fingerprint": "e24a99c17a65e58476238869ec17d2314a2377044de21f616882cb5c40a15dd7",
+ "source_commit": "56ad7727cdc823569f4faa22ebec89e809caa5a4; source fingerprint 6194035170b3b6f43018b120c4ffe9ecdfd08e88bad0384cc9cfaeb4ce89f3d1",
+ "source_fingerprint": "6194035170b3b6f43018b120c4ffe9ecdfd08e88bad0384cc9cfaeb4ce89f3d1",
+ "source_revision": "56ad7727cdc823569f4faa22ebec89e809caa5a4"
+}

@@ -1,0 +1,2 @@
+when,location,files,bytes,manifest_sha256,exe_sha256,findings
+before permanent backup,staged release,22,21931045,06d9d30c7890cb90688ec85f9cc736a7f065a13c55eb760d194610e77081cfee,ff2dad5453efeace9f892b69449f778fb27eae3ff9cb0381631d2f71f62333f1,0

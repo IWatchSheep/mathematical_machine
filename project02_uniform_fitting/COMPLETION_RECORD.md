@@ -1,5 +1,7 @@
 # PROJECT-02 — Completion Record
 
+**Status (2026-12-10): PROJECT-02 version 1.0.1 is accepted (§16). Its authoritative source commit and its release evidence are published (§17). The executable binary is not a Git object and was not uploaded as a GitHub Release asset. Version 1.0.0 remains the previously published executable release and must not be rebuilt.**
+
 **Status (2026-12-02): PUBLISHED. PROJECT-02 version 1.0.0 is accepted and published for the verified Windows 11 AMD64 environment (§14, §15), commit `6ce4845ca44002ee6d00d231d13ab3ce54bca9a6`. The accepted executable must not be rebuilt.**
 
 Stage 1 (the mathematical core) is accepted (§6) and committed (`c646f1f`). Stage 2 (the production container and the CLI, §7) is accepted (§8). Authorized by the Author on 2026-11-28, after PROJECT-01 1.1.0's full acceptance. Implemented by Claude (Opus 5.5); reviewed by ChatGPT. Sections 9 through 11 record the executable work as it stood while it was in progress.
@@ -400,3 +402,52 @@ The push also published three earlier local commits that were not yet on GitHub:
 ChatGPT's publication review archive was `789ff4abb532581b56e582a973fee2a6342c470bd16f8e2108ed54c4c52dc04f` (8,474,548 bytes). The later retrospective audit, `88a62cf41af5219960619c8915d64f977e350b3e4908b260d506a7e469a81ee1` (4,315,431 bytes), was accepted and did not change the mathematics.
 
 The protected identities in §14 were rechecked after the push and were unchanged. The executable was not rebuilt. Portability beyond this Windows 11 AMD64 computer remains unverified. PROJECT-03 had not been started at publication.
+
+## 16. Version 1.0.1 acceptance and local promotion (Author authorized, 2026-12-10)
+
+Authorization `AUTHOR-P10-P02-RELEASE-PROMOTION-2026-12-10-01`. §14 and §15 are unchanged. Version 1.0.0 remains the published release. Version 1.0.1 is accepted and locally promoted into `dist/`. It is not published. No publication commit is recorded.
+
+**Independent acceptance.** ChatGPT accepted the permanent-backup and runtime-restoration evidence within the reviewed scope. Review archive `a7afb2df8f5fbc9b89db557656514eff1a6f380d3bc1cae4c140f73d086b7135` (248,463 bytes; 78 unique members; 77/77 outer checksums; ZIP integrity passed; 58/58 records-index fingerprints and sizes matched; complete records-index path coverage; 45 preserved source snapshot files). Nine backup and restoration verification reports recorded successful verification and zero findings. Eleven recorded restored native tests passed without skips. Backup inventory arithmetic reconciled exactly. The before and after candidate identity records matched. ChatGPT inspected the submitted records, the source snapshot and the manifests. ChatGPT did not execute the Windows executable and did not inspect the physical backup devices. The build review archive `233631269960e69ad2154fbc3b0d6354059ced15b636eefbb5b1f4d2cca46d24` (32,684 bytes) remains preserved. The executable was not rebuilt for this promotion.
+
+**Accepted identities**
+
+| Identity | Kind | Value |
+|---|---|---|
+| artifact version | version | `1.0.1` |
+| interface version | version | `1.0.0` |
+| source commit | Git commit | `56ad7727cdc823569f4faa22ebec89e809caa5a4` |
+| committed-source snapshot (45 files) | SHA-256 | `6194035170b3b6f43018b120c4ffe9ecdfd08e88bad0384cc9cfaeb4ce89f3d1` |
+| executable | SHA-256 | `ff2dad5453efeace9f892b69449f778fb27eae3ff9cb0381631d2f71f62333f1` |
+| artifact manifest | SHA-256 | `06d9d30c7890cb90688ec85f9cc736a7f065a13c55eb760d194610e77081cfee` |
+| records index (58 records), designated trusted for artifact 1.0.1 | SHA-256 | `5e9be1559d9d407a18e0bdfb89eaa5421325cb5a7104b688fcb822f112512730` |
+| trusted release records index for artifact 1.0.1 | SHA-256 | `5e9be1559d9d407a18e0bdfb89eaa5421325cb5a7104b688fcb822f112512730` |
+| frozen sorter | SHA-256 | `e24a99c17a65e58476238869ec17d2314a2377044de21f616882cb5c40a15dd7` |
+| protected mathematical core | SHA-256 | `2a92e8f711db5582c6f596a935b8fcb920864ed1fef6973e355caa59767f386f` |
+
+The records-index bytes are the bytes ChatGPT accepted. They were not regenerated, and the indexed records were not modified. Inside those sealed bytes, `source_commit.txt` still says the index was proposed and that distribution promotion had not happened. That sentence describes the collection when it was sealed. This section designates those unchanged bytes as the trusted records index for version 1.0.1. The file is `evidence/v1.0.1/final/records_index.json`, with the indexed records beside it. The version 1.0.0 index `e1da95da7bfcfdf86c5696be3ed6f7e2a6f029beb7f72da0bf260bcbbebb5992` remains the first trusted-index row in this record. The existing nine-release checker reads that first row for every version named in this file, so it still selects the 1.0.0 index. Version 1.0.1 was not added to that checker's release list.
+
+**Local promotion.** The accepted staged release was copied to `dist/project02/v1.0.1/` and verified against manifest `06d9d30c7890cb90688ec85f9cc736a7f065a13c55eb760d194610e77081cfee` (22 artifact files, 0 findings). `dist/project02/v1.0.0/` was not overwritten. The nine previously accepted executables were hashed again and were unchanged. Both permanent copies of version 1.0.1 and of version 1.0.0 were verified again, each with 0 findings. Those backups were not replaced. Private paths are not recorded here.
+
+**Publication.** Not done. Version 1.0.1 is accepted and present in `dist/`. It is not published. PROJECT-04, PROJECT-07, PROJECT-08, PROJECT-09 and PROJECT-10 are not accepted by this record. Checkpoint A was not generated.
+
+## 17. Publication of version 1.0.1 source and evidence (Author authorized, 2026-12-10)
+
+Authorization `AUTHOR-P10-P02-PUBLICATION-AND-CHECKPOINT-A-2026-12-10-01`. Choice A. §14 and §15 are unchanged. §16 remains the acceptance and local promotion. Its statement that publication was not done describes the state before this section. This section records the publication.
+
+**Source commit.** `56ad7727cdc823569f4faa22ebec89e809caa5a4` is published unchanged. Its parent on `main` was `77ddbcea9394914a9e86550c365bd88385c2ba6b`. It was not rewritten. It is the only commit between that parent and this publication commit. It adds 30 paths and modifies none.
+
+Nine of those paths are the PROJECT-02 1.0.1 release source and the checkpoint runner: `project02_uniform_fitting/cli_1_0_1.py`, `project02_uniform_fitting/packaging/exe_entry_1_0_1.py`, `project02_uniform_fitting/packaging/build_exe_1_0_1.py`, `project02_uniform_fitting/tests/test_candidate_executable.py`, `run_all_checks.py`, `tools/candidate_packaging.py`, `tools/candidate_executable_tests.py`, `tools/tests/test_candidate_packaging.py` and `tools/tests/test_run_all_checks.py`.
+
+Twenty-one paths are unfinished candidate sources for PROJECT-04, PROJECT-07, PROJECT-08, PROJECT-09 and PROJECT-10. They are published as development source. Their executable releases are not accepted. This publication does not accept PROJECT-04, PROJECT-07, PROJECT-08, PROJECT-09 or PROJECT-10.
+
+Verified Git blob sizes in that commit: `project09_common_representations/container/project09_rules_0.3.0.json` is 59,789 bytes and is the largest of the 30 blobs. `tools/candidate_packaging.py` is 31,311 bytes. An earlier summary that called 31,311 the largest blob was wrong.
+
+**This commit.** It publishes this completion record and the 59 accepted evidence files at `evidence/v1.0.1/final/`. The records-index bytes `5e9be1559d9d407a18e0bdfb89eaa5421325cb5a7104b688fcb822f112512730` were not regenerated. The indexed records were not modified. `source_commit.txt` inside those bytes still says the index was proposed and that publication had not happened. That sentence describes the sealed collection. This section publishes those unchanged bytes.
+
+**Executable binary.** The version 1.0.1 executable is not in Git. It was not uploaded as a GitHub Release asset. Its accepted SHA-256 remains `ff2dad5453efeace9f892b69449f778fb27eae3ff9cb0381631d2f71f62333f1`. It remains the local file in `dist/project02/v1.0.1/`. Version 1.0.0 remains `fa9799fab0038078d956b339a003b61ec7e480b39422e6c47b758ca681ba1010` and was not replaced.
+
+**Destination.** `https://github.com/IWatchSheep/mathematical_machine.git`, branch `main`, fast-forward from `77ddbcea9394914a9e86550c365bd88385c2ba6b`. The publication commit is the child of `56ad7727cdc823569f4faa22ebec89e809caa5a4` that contains this section. Its hash is recorded after `git ls-remote` confirms `refs/heads/main`, because writing the hash into this commit would change it.
+
+The historical nine-release checker is not part of this commit and was not modified. Its first trusted-index row remains the version 1.0.0 index `e1da95da7bfcfdf86c5696be3ed6f7e2a6f029beb7f72da0bf260bcbbebb5992`. Version 1.0.1 is not in that checker's release list.
+
+Git author and committer remain the identity already on `main`: `IWatchSheep <171172067+IWatchSheep@users.noreply.github.com>`.

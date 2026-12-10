@@ -1,0 +1,6 @@
+check,executed_by,environment,subject,result,evidence
+committed-source build refusals and PyInstaller 6.22.3,Grok,"Windows 10, CPython 3.15.2",p02-101-56ad7727,PyInstaller exit 0; build 15.2s,build_record.json
+INFRA-02 verify_artifact of the staged release before backup,Grok,Windows 10,staged project02/v1.0.1,"22 files, 21931045 bytes, 0 findings",logs/artifact_verify.csv
+candidate native tests on the staged release,Grok,"Windows 10 native, CPython 3.15.2",staged project02/v1.0.1,OK; Ran 11 tests in 8.774s; exit 0; no skips,logs/run_native_staged.txt
+checkpoint A runner focused tests,Grok,"Windows 10, CPython 3.15.2",run_all_checks.py,OK; Ran 16 tests in 0.458s; exit 0,logs/run_runner_focused.txt
+accepted PROJECT-02 1.0.0 executable after the 1.0.1 build,Grok,Windows 10,dist/project02/v1.0.0,fa9799fab0038078d956b339a003b61ec7e480b39422e6c47b758ca681ba1010,source_commit.txt
