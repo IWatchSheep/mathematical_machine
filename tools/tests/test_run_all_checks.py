@@ -5,6 +5,7 @@ import io
 import json
 import os
 import pathlib
+import re
 import sys
 import tempfile
 import unittest
@@ -24,22 +25,35 @@ def _root_with_suites():
     return directory
 
 
-SKELETON = "project02_uniform_fitting.tests.test_core.MasterExample.test_m_a4_skeletons ... ok"
+def _header(test_id):
+    method = test_id.rsplit(".", 1)[-1]
+    return f"{method} ({test_id})"
+
+
+def _genuine(test_id, status="ok"):
+    """One verbose unittest result: ``method (identifier) ... status``."""
+    if status == "skipped":
+        return f"{_header(test_id)} ... skipped 'held'"
+    return f"{_header(test_id)} ... {status}"
+
+
+SKELETON_ID = "project02_uniform_fitting.tests.test_core.MasterExample.test_m_a4_skeletons"
+SKELETON = _genuine(SKELETON_ID)
 
 
 def _output(command, methods=True, native=False):
     suite = command[command.index("-s") + 1]
     lines = []
     if suite == "project02_uniform_fitting/tests" and methods:
-        lines.extend(f"{test_id} ... ok" for test_id in run_all_checks.CHECKPOINT_TESTS["A"])
+        lines.extend(_genuine(test_id) for test_id in run_all_checks.CHECKPOINT_TESTS["A"])
         if native:
-            lines.extend(f"{test_id} ... ok" for test_id in run_all_checks.NATIVE_REQUIRED["A"][1]["tests"])
+            lines.extend(_genuine(test_id) for test_id in run_all_checks.NATIVE_REQUIRED["A"][1]["tests"])
         else:
             lines.append("skipped 'P02_CANDIDATE_EXE is not set: the candidate executable is not built'")
         lines.append("skipped 'P02_EXE_ARTIFACT is not set: no built executable to test'")
     if suite == "project01_ordered_units/tests":
         if native:
-            lines.extend(f"{test_id} ... ok" for test_id in run_all_checks.NATIVE_REQUIRED["A"][0]["tests"])
+            lines.extend(_genuine(test_id) for test_id in run_all_checks.NATIVE_REQUIRED["A"][0]["tests"])
         else:
             lines.append("skipped 'P01_EXE_ARTIFACT is not set: no built executable to test'")
     lines.extend(("Ran 3 tests in 0.001s", "OK (skipped=1)"))
@@ -233,6 +247,250 @@ class CheckpointNames(unittest.TestCase):
             for name in item["tests"]:
                 suite = loader.loadTestsFromName(name)
                 self.assertEqual(suite.countTestCases(), 1, name)
+
+
+CE31 = "project02_uniform_fitting.tests.test_core.HandExamples.test_ce31_g_and_s_differ"
+CE31_CAPTURE = (
+    "test_ce31_g_and_s_differ "
+    "(project02_uniform_fitting.tests.test_core.HandExamples.test_ce31_g_and_s_differ)\n"
+    "02 CE 3.1: spans [0, 4], [4, 8], one sound [0, 3/2]: g^G = 4, g^S = 1/2. ... ok\n"
+)
+P01_QUESTION = (
+    "project01_ordered_units.tests.test_runner_store.NativeOnedir."
+    "test_the_answer_of_another_question_is_refused"
+)
+P01_QUESTION_CAPTURE = (
+    "test_the_answer_of_another_question_is_refused "
+    "(project01_ordered_units.tests.test_runner_store.NativeOnedir."
+    "test_the_answer_of_another_question_is_refused)\n"
+    "X-CNT's result with X-CNT-1's invocation: same program and command, another question. ... ok\n"
+)
+P01_LIBRARY = (
+    "project01_ordered_units.tests.test_runner_store.NativeOnedirTampering."
+    "test_modified_library_with_the_exe_unchanged"
+)
+P01_LIBRARY_CAPTURE = (
+    "test_modified_library_with_the_exe_unchanged "
+    "(project01_ordered_units.tests.test_runner_store.NativeOnedirTampering."
+    "test_modified_library_with_the_exe_unchanged)\n"
+    "E-E.2: in a folder build a bundled library can change while the .exe stays the same. ... ok\n"
+)
+
+
+def _original_outcome_for(output, test_id):
+    """The matcher published in commit 56ad7727, kept here so the defect stays visible."""
+    rows = []
+    for raw in output.splitlines():
+        line = raw.strip()
+        match = re.search(r" \.\.\. (ok|FAIL|ERROR|skipped)\b", line)
+        if match:
+            rows.append((line, match.group(1)))
+    outcomes = [outcome for line, outcome in rows if test_id in line]
+    if "ok" in outcomes and "skipped" not in outcomes:
+        return "ok"
+    if "skipped" in outcomes:
+        return "skipped"
+    if outcomes:
+        return outcomes[-1]
+    return "absent"
+
+
+def _multiline(test_id, docstring, status):
+    method = test_id.rsplit(".", 1)[-1]
+    return f"{method} ({test_id})\n{docstring} ... {status}\n"
+
+
+class OutcomeMatcher(unittest.TestCase):
+    def test_single_line_success_is_unchanged(self):
+        text = SKELETON + "\n"
+        self.assertEqual(_original_outcome_for(text, SKELETON_ID), "ok")
+        self.assertEqual(run_all_checks._outcome_for(text, SKELETON_ID), "ok")
+
+    def test_captured_docstring_lines_were_invisible_to_the_original_matcher(self):
+        captured = ((CE31, CE31_CAPTURE), (P01_QUESTION, P01_QUESTION_CAPTURE), (P01_LIBRARY, P01_LIBRARY_CAPTURE))
+        for test_id, text in captured:
+            with self.subTest(test_id=test_id):
+                self.assertEqual(_original_outcome_for(text, test_id), "absent")
+                self.assertEqual(run_all_checks._outcome_for(text, test_id), "ok")
+
+    def test_multiline_failure_and_error_are_not_passes(self):
+        for status in ("FAIL", "ERROR"):
+            text = _multiline(CE31, "02 CE 3.1: spans [0, 4], [4, 8], one sound [0, 3/2]: g^G = 4, g^S = 1/2.", status)
+            self.assertEqual(_original_outcome_for(text, CE31), "absent")
+            self.assertEqual(run_all_checks._outcome_for(text, CE31), status)
+
+    def test_multiline_skip_stays_a_skip(self):
+        text = _multiline(CE31, "02 CE 3.1: spans [0, 4], [4, 8], one sound [0, 3/2]: g^G = 4, g^S = 1/2.",
+                          "skipped 'held'")
+        self.assertEqual(_original_outcome_for(text, CE31), "absent")
+        self.assertEqual(run_all_checks._outcome_for(text, CE31), "skipped")
+
+    def test_a_missing_identifier_stays_absent(self):
+        self.assertEqual(_original_outcome_for(CE31_CAPTURE, SKELETON_ID), "absent")
+        self.assertEqual(run_all_checks._outcome_for(CE31_CAPTURE, SKELETON_ID), "absent")
+
+    def test_truncated_output_is_not_a_pass(self):
+        text = CE31_CAPTURE.splitlines()[0] + "\n"
+        self.assertEqual(_original_outcome_for(text, CE31), "absent")
+        self.assertEqual(run_all_checks._outcome_for(text, CE31), "absent")
+
+    def test_a_later_success_does_not_complete_a_truncated_result(self):
+        text = CE31_CAPTURE.splitlines()[0] + "\n" + SKELETON + "\n"
+        skeleton = SKELETON_ID
+        self.assertEqual(run_all_checks._outcome_for(text, CE31), "absent")
+        self.assertEqual(run_all_checks._outcome_for(text, skeleton), "ok")
+
+    def test_conflicting_statuses_are_not_a_pass(self):
+        text = SKELETON + "\n" + SKELETON.replace(" ... ok", " ... FAIL") + "\n"
+        test_id = SKELETON_ID
+        self.assertEqual(_original_outcome_for(text, test_id), "ok")
+        self.assertEqual(run_all_checks._outcome_for(text, test_id), "conflict")
+
+    def test_a_longer_identifier_is_not_this_identifier(self):
+        test_id = SKELETON_ID
+        text = test_id + "_extra ... ok\n"
+        self.assertEqual(_original_outcome_for(text, test_id), "ok")
+        self.assertEqual(run_all_checks._outcome_for(text, test_id), "absent")
+        text = "prefix_" + test_id + " ... ok\n"
+        self.assertEqual(_original_outcome_for(text, test_id), "ok")
+        self.assertEqual(run_all_checks._outcome_for(text, test_id), "absent")
+
+    def test_multiline_results_still_enforce_mathematical_and_native_outcomes(self):
+        def run_command(command):
+            suite = command[command.index("-s") + 1]
+            lines = []
+            if suite == "project02_uniform_fitting/tests":
+                for test_id in run_all_checks.CHECKPOINT_TESTS["A"]:
+                    if test_id == CE31:
+                        lines.append(CE31_CAPTURE.rstrip("\n"))
+                    else:
+                        lines.append(_genuine(test_id))
+                lines.append("skipped 'P02_EXE_ARTIFACT is not set: no built executable to test'")
+            if suite == "project01_ordered_units/tests":
+                for test_id in run_all_checks.NATIVE_REQUIRED["A"][0]["tests"]:
+                    if test_id == P01_QUESTION:
+                        lines.append(P01_QUESTION_CAPTURE.rstrip("\n"))
+                    elif test_id == P01_LIBRARY:
+                        lines.append(P01_LIBRARY_CAPTURE.rstrip("\n"))
+                    else:
+                        lines.append(_genuine(test_id))
+            if suite == "tools/tests":
+                pass
+            native = [item for item in run_all_checks.NATIVE_REQUIRED["A"] if item["env"] == "P02_CANDIDATE_EXE"][0]
+            if suite == "project02_uniform_fitting/tests":
+                lines.extend(_genuine(test_id) for test_id in native["tests"])
+            lines.extend(("Ran 3 tests in 0.001s", "OK"))
+            return SimpleNamespace(returncode=0, stdout="\n".join(lines) + "\n", stderr="")
+
+        report = run_all_checks.execute("A", "native", run_command, root=_root_with_suites())
+        self.assertTrue(report["ok"], (report["failures"], report["required_executable_skips"]))
+        self.assertEqual(report["source_verification"], "passed")
+        self.assertEqual(report["native_verification"], "passed")
+        failed = _multiline(
+            P01_QUESTION,
+            "X-CNT's result with X-CNT-1's invocation: same program and command, another question.",
+            "FAIL")
+
+        def fail_native(command):
+            completed = run_command(command)
+            if command[command.index("-s") + 1] == "project01_ordered_units/tests":
+                completed.stdout = completed.stdout.replace(P01_QUESTION_CAPTURE, failed)
+            return completed
+
+        rejected = run_all_checks.execute("A", "native", fail_native, root=_root_with_suites())
+        self.assertFalse(rejected["ok"])
+        self.assertEqual(rejected["native_verification"], "failed")
+        self.assertTrue(any(item["test"] == P01_QUESTION and item["outcome"] == "FAIL"
+                            for item in rejected["required_executable_skips"]))
+
+
+class StructuralResults(unittest.TestCase):
+    """A status counts only on a unittest result for that exact identifier."""
+
+    def test_a_diagnostic_followed_by_unrelated_success_is_absent(self):
+        text = f"diagnostic: examined {CE31}\nunrelated recorder finished ... ok\n"
+        self.assertEqual(run_all_checks._outcome_for(text, CE31), "absent")
+
+    def test_a_diagnostic_with_success_on_the_same_line_is_absent(self):
+        text = f"diagnostic: examined {CE31} ... ok\n"
+        self.assertEqual(run_all_checks._outcome_for(text, CE31), "absent")
+
+    def test_success_with_trailing_text_is_absent(self):
+        cases = {
+            "unrelated trailing text": f"diagnostic: examined {CE31}\nunrelated recorder finished ... ok and then more\n",
+            "header trailing text": _genuine(CE31) + " extra\n",
+            "docstring trailing text": _header(CE31) + "\n02 CE 3.1: g and s differ. ... ok extra\n",
+        }
+        for name, text in cases.items():
+            with self.subTest(name=name):
+                self.assertEqual(run_all_checks._outcome_for(text, CE31), "absent")
+
+    def test_invalid_failure_and_skipped_results_are_absent(self):
+        cases = {
+            "diagnostic then failure": f"diagnostic: examined {CE31}\nunrelated recorder finished ... FAIL\n",
+            "diagnostic then skipped": f"diagnostic: examined {CE31}\nunrelated recorder finished ... skipped 'held'\n",
+            "same line failure": f"diagnostic: examined {CE31} ... FAIL\n",
+            "same line skipped": f"diagnostic: examined {CE31} ... skipped 'held'\n",
+            "failure with trailing text": _genuine(CE31, "FAIL") + " extra\n",
+            "skipped with trailing text": _genuine(CE31, "skipped") + " extra\n",
+        }
+        for name, text in cases.items():
+            with self.subTest(name=name):
+                self.assertEqual(run_all_checks._outcome_for(text, CE31), "absent")
+        self.assertEqual(run_all_checks._outcome_for(_genuine(CE31, "skipped") + "\n", CE31), "skipped")
+
+    def test_a_genuine_single_line_result_is_ok(self):
+        self.assertEqual(run_all_checks._outcome_for(_genuine(CE31) + "\n", CE31), "ok")
+        self.assertEqual(run_all_checks._outcome_for(_genuine(CE31, "FAIL") + "\n", CE31), "FAIL")
+        self.assertEqual(run_all_checks._outcome_for(_genuine(CE31, "ERROR") + "\n", CE31), "ERROR")
+
+    def test_a_genuine_docstring_result_is_ok(self):
+        self.assertEqual(run_all_checks._outcome_for(CE31_CAPTURE, CE31), "ok")
+        failed = _multiline(CE31, "02 CE 3.1: spans [0, 4], [4, 8], one sound [0, 3/2]: g^G = 4, g^S = 1/2.", "FAIL")
+        self.assertEqual(run_all_checks._outcome_for(failed, CE31), "FAIL")
+
+    def test_a_different_result_header_is_not_borrowed(self):
+        other = "project02_uniform_fitting.tests.test_core.MasterExample.test_m_a4_skeletons"
+        text = _header(CE31) + "\n" + _genuine(other) + "\n"
+        self.assertEqual(run_all_checks._outcome_for(text, CE31), "absent")
+        self.assertEqual(run_all_checks._outcome_for(text, other), "ok")
+        text = f"diagnostic: examined {CE31}\n" + _genuine(other) + "\n"
+        self.assertEqual(run_all_checks._outcome_for(text, CE31), "absent")
+        self.assertEqual(run_all_checks._outcome_for(text, other), "ok")
+
+    def test_conflicting_genuine_results_are_not_a_pass(self):
+        text = _genuine(CE31) + "\n" + _genuine(CE31, "FAIL") + "\n"
+        self.assertEqual(run_all_checks._outcome_for(text, CE31), "conflict")
+        repeated = _genuine(CE31) + "\n" + _genuine(CE31) + "\n"
+        self.assertEqual(run_all_checks._outcome_for(repeated, CE31), "ok")
+
+    def test_similar_identifiers_are_absent(self):
+        for text in (CE31 + "_extra ... ok\n", "prefix_" + CE31 + " ... ok\n", _genuine(CE31 + "_extra") + "\n"):
+            with self.subTest(text=text):
+                self.assertEqual(run_all_checks._outcome_for(text, CE31), "absent")
+
+    def test_execute_rejects_a_simulated_diagnostic_pass(self):
+        def run_command(command):
+            suite = command[command.index("-s") + 1]
+            lines = ["Ran 3 tests in 0.001s", "OK"]
+            if suite == "project02_uniform_fitting/tests":
+                lines = [f"diagnostic: examined {CE31}", "unrelated recorder finished ... ok"]
+                for test_id in run_all_checks.CHECKPOINT_TESTS["A"]:
+                    if test_id != CE31:
+                        lines.append(_genuine(test_id))
+                lines.extend(("Ran 6 tests in 0.001s", "OK"))
+            return SimpleNamespace(returncode=0, stdout="\n".join(lines) + "\n", stderr="")
+
+        report = run_all_checks.execute("A", "source", run_command, root=_root_with_suites())
+        outcome = [item["outcome"] for item in report["mandatory_outcomes"] if item["test"] == CE31]
+        self.assertEqual(outcome, ["absent"])
+        others = [item for item in report["mandatory_outcomes"] if item["test"] != CE31]
+        self.assertTrue(others)
+        self.assertTrue(all(item["outcome"] == "ok" for item in others))
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["source_verification"], "failed")
+        self.assertTrue(any(item["kind"] == "required-test-not-passed" and item["test"] == CE31
+                            for item in report["failures"]))
 
 
 if __name__ == "__main__":

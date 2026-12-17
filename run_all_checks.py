@@ -209,26 +209,81 @@ def _skip_lines(output):
     return lines
 
 
-def _outcome_lines(output):
-    """Verbose unittest result lines. A mentioned name with no result is not an outcome."""
-    rows = []
-    for raw in output.splitlines():
-        line = raw.strip()
-        match = re.search(r" \.\.\. (ok|FAIL|ERROR|skipped)\b", line)
-        if match:
-            rows.append((line, match.group(1)))
-    return rows
+_ANSI = re.compile(r"\x1b\[[0-9;]*m")
+_RESULT_HEADER = re.compile(r"^(?:test_\w+ \(|[\w.]+\.test_\w+(?: \.\.\. |$))")
+_SKIPPED_STATUS = re.compile(r"\.\.\. skipped (['\"]).*\1\Z")
+
+
+def _normalize_output(output):
+    text = _ANSI.sub("", output.replace("\r\n", "\n").replace("\r", "\n"))
+    return text
+
+
+def _result_header(test_id):
+    """Unittest's ``method (identifier)`` label. The method is the final component."""
+    return f"{test_id.rsplit('.', 1)[-1]} ({test_id})"
+
+
+def _terminal_status(line):
+    """A status unittest prints at the end of a result line, with nothing after it."""
+    if line.endswith(" ... ok"):
+        return "ok"
+    if line.endswith(" ... FAIL"):
+        return "FAIL"
+    if line.endswith(" ... ERROR"):
+        return "ERROR"
+    skipped = line.rfind(" ... skipped ")
+    if skipped != -1 and _SKIPPED_STATUS.fullmatch(line[skipped + 1:]):
+        return "skipped"
+    return None
+
+
+def _immediate_status(rest):
+    """Status written immediately after a result header, not later in the line."""
+    if rest in ("... ok", "... FAIL", "... ERROR"):
+        return rest[4:]
+    if _SKIPPED_STATUS.fullmatch(rest):
+        return "skipped"
+    return None
 
 
 def _outcome_for(output, test_id):
-    outcomes = [outcome for line, outcome in _outcome_lines(output) if test_id in line]
-    if "ok" in outcomes and "skipped" not in outcomes:
-        return "ok"
-    if "skipped" in outcomes:
-        return "skipped"
-    if outcomes:
-        return outcomes[-1]
-    return "absent"
+    """Outcome of one mandatory identifier.
+
+    A status counts only on a unittest result for this exact identifier.
+    Without a docstring the result is ``method (identifier) ... status``.
+    With a docstring, that header is alone on the first line and the status
+    ends the docstring line. A following result header belongs to its own
+    test. Text after a status is not a result. Distinct statuses for one
+    identifier conflict and are not a pass.
+    """
+    lines = [line.strip() for line in _normalize_output(output).splitlines()]
+    header = _result_header(test_id)
+    found = []
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        if line == header:
+            if index + 1 < len(lines):
+                nxt = lines[index + 1]
+                status = None if _RESULT_HEADER.match(nxt) else _terminal_status(nxt)
+                if status is not None:
+                    found.append(status)
+                    index += 2
+                    continue
+            index += 1
+            continue
+        if line.startswith(header + " "):
+            status = _immediate_status(line[len(header) + 1:])
+            if status is not None:
+                found.append(status)
+        index += 1
+    distinct = list(dict.fromkeys(found))
+    if not distinct:
+        return "absent"
+    if len(distinct) > 1:
+        return "conflict"
+    return distinct[0]
 
 
 def _tests_for_suite(prefix, suite):
